@@ -953,6 +953,7 @@
         </form>
         <div style="margin-top:12px; font-size:11.5px; color:var(--muted); text-align:center;">
             حساب المدير الافتراضي: <strong>admin</strong> / كلمة المرور: <strong>1234</strong>
+            <div id="login-sync-status" style="margin-top:6px; font-weight:800;">جاري فحص الاتصال بالسحابة...</div>
         </div>
     </div>
 </div>
@@ -2147,19 +2148,37 @@
         document.getElementById('ribbon-user-badge').innerText = u.username;
     }
 
-    function handleLogin(e) {
+    async function handleLogin(e) {
         e.preventDefault();
+        const btn = e.target.querySelector('button[type="submit"]');
+        const origText = btn ? btn.innerText : 'دخول إلى النظام';
+        if (btn) { btn.disabled = true; btn.innerText = 'جاري جلب البيانات السحابية...'; }
+        try {
+            if (store.firebase && store.firebase.enabled) {
+                const ok = await syncFromFirebase(false);
+                if (!ok) {
+                    // Retry once in case WebView network woke up on login tap
+                    await new Promise(r => setTimeout(r, 400));
+                    await syncFromFirebase(false);
+                }
+            }
+        } finally {
+            if (btn) { btn.disabled = false; btn.innerText = origText; }
+        }
         const username = document.getElementById('login-username').value.trim();
         const password = document.getElementById('login-password').value;
         const found = store.users.find(u => u.username === username && u.password === password);
         if (!found) {
-            alert('اسم المستخدم أو كلمة المرور غير صحيحة.');
+            alert('اسم المستخدم أو كلمة المرور غير صحيحة. تأكد من الاتصال بالإنترنت لمزامنة الحسابات.');
             return;
         }
         store.currentUser = found.id;
         ensureUserBranchValid();
-        persist();
+        localStorage.setItem('mohammed_special_erp_fb_v2', JSON.stringify(store));
         showAppShell();
+        if (store.firebase && store.firebase.enabled) {
+            syncFromFirebase(false);
+        }
     }
 
     function logoutUser() {
@@ -2405,11 +2424,25 @@
         return `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(pid)}/databases/(default)/documents/mohammed_erp/main_store?key=${encodeURIComponent(key)}`;
     }
 
+    function updateSyncStatusBadge(statusText, isOk = true) {
+        const el = document.getElementById('sidebar-sync-badge');
+        if (el) {
+            el.innerText = statusText;
+            el.style.background = isOk ? '#dcfce7' : '#fee2e2';
+            el.style.color = isOk ? '#166534' : '#991b1b';
+        }
+        const loginNote = document.getElementById('login-sync-status');
+        if (loginNote) {
+            loginNote.innerText = statusText;
+            loginNote.style.color = isOk ? '#166534' : '#c83e37';
+        }
+    }
+
     async function pushToFirebase(showAlert = false) {
         const url = getFirestoreDocUrl();
         if (!url) {
             if (showAlert) alert('يرجى إدخال Project ID و API Key الخاص بـ Firebase أولاً.');
-            return;
+            return false;
         }
         try {
             const payload = {
@@ -2423,10 +2456,17 @@
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(payload)
             });
-            if (!res.ok) throw new Error('HTTP ' + res.status);
+            if (!res.ok) {
+                const errBody = await res.text();
+                throw new Error('HTTP ' + res.status + ': ' + errBody);
+            }
+            updateSyncStatusBadge('متصل ومزامن ✓', true);
             if (showAlert) alert('تمت مزامنة البيانات ورفعها إلى Firebase بنجاح.');
+            return true;
         } catch (err) {
-            if (showAlert) alert('تعذر الرفع إلى Firebase، تأكد من إعدادات المشروع وقواعد Firestore.');
+            updateSyncStatusBadge('خطأ اتصال السحابة!', false);
+            if (showAlert) alert('تعذر الرفع إلى Firebase:\n' + err.message + '\n\nتأكد من تفعيل Firestore Database وضبط القواعد (Rules) لتسمح بالقراءة والكتابة.');
+            return false;
         }
     }
 
@@ -2434,30 +2474,48 @@
         const url = getFirestoreDocUrl();
         if (!url) {
             if (showAlert) alert('يرجى إدخال Project ID و API Key الخاص بـ Firebase أولاً.');
-            return;
+            return false;
         }
         try {
-            const res = await fetch(url);
-            if (!res.ok) throw new Error('HTTP ' + res.status);
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), 8000);
+            const res = await fetch(url, { cache: 'no-store', signal: controller.signal });
+            clearTimeout(timer);
+
+            if (res.status === 404) {
+                updateSyncStatusBadge('سحابة فارغة (جاهزة)', true);
+                if (showAlert) alert('لا توجد بيانات محفوظة في السحابة بعد. قم برفع البيانات من الجهاز الأول أولاً.');
+                return false;
+            }
+            if (!res.ok) {
+                const errBody = await res.text();
+                throw new Error('HTTP ' + res.status + ': ' + errBody);
+            }
             const data = await res.json();
             const rawSnap = data?.fields?.snapshot?.stringValue;
             if (rawSnap) {
                 const parsed = JSON.parse(rawSnap);
                 const prevUser = store.currentUser;
                 const prevBranchId = store.activeBranchId;
-                store.branches = parsed.branches || store.branches;
-                store.users = parsed.users || store.users;
+                if (parsed.branches && parsed.branches.length) store.branches = parsed.branches;
+                if (parsed.users && parsed.users.length) store.users = parsed.users;
                 store.currentUser = prevUser;
                 const stillExists = store.branches.some(b => b.id === prevBranchId);
                 store.activeBranchId = stillExists ? prevBranchId : (parsed.activeBranchId || store.branches[0]?.id);
                 ensureUserBranchValid();
                 syncBranchReference();
                 localStorage.setItem('mohammed_special_erp_fb_v2', JSON.stringify(store));
-                renderAll();
+                if (getCurrentUser()) renderAll();
+                updateSyncStatusBadge('متصل ومزامن ✓', true);
                 if (showAlert) alert('تم تحديث البيانات من Firebase بنجاح.');
+                return true;
             }
+            return false;
         } catch (err) {
-            if (showAlert) alert('تعذر جلب البيانات من Firebase.');
+            const msg = err.name === 'AbortError' ? 'انتهت مهلة الاتصال بالسحابة (تحقق من الشبكة)' : err.message;
+            updateSyncStatusBadge('تعذر الجلب من السحابة!', false);
+            if (showAlert) alert('تعذر جلب البيانات من Firebase:\n' + msg + '\n\nتأكد من الاتصال بالإنترنت وقواعد Firestore Rules.');
+            return false;
         }
     }
 
@@ -3572,13 +3630,49 @@
     }
 
     function downloadBackupJSON() {
-        const blob = new Blob([JSON.stringify(store, null, 2)], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `نسخة_احتياطية_فروع_نظام_محمد_${new Date().toISOString().slice(0,10)}.json`;
-        a.click();
-        URL.revokeObjectURL(url);
+        const jsonStr = JSON.stringify(store, null, 2);
+        const fileName = `نسخة_احتياطية_فروع_نظام_محمد_${new Date().toISOString().slice(0,10)}.json`;
+        const blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8' });
+
+        // 1) Web Share API (works reliably in Android WebView / APK!)
+        if (navigator.share && navigator.canShare) {
+            try {
+                const file = new File([blob], fileName, { type: 'application/json' });
+                if (navigator.canShare({ files: [file] })) {
+                    navigator.share({
+                        title: fileName,
+                        text: 'نسخة احتياطية من النظام',
+                        files: [file]
+                    }).catch(() => {});
+                    return;
+                }
+            } catch (e) {}
+        }
+
+        // 2) Standard browser download link (keep URL alive briefly for slow Android WebViews)
+        try {
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = fileName;
+            document.body.appendChild(a);
+            a.click();
+            setTimeout(() => {
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            }, 4000);
+        } catch (e) {}
+
+        // 3) Fallback Data URI download if Blob download is blocked by WebView
+        try {
+            const dataUrl = 'data:application/json;charset=utf-8,' + encodeURIComponent(jsonStr);
+            const a2 = document.createElement('a');
+            a2.href = dataUrl;
+            a2.download = fileName;
+            document.body.appendChild(a2);
+            a2.click();
+            setTimeout(() => document.body.removeChild(a2), 1500);
+        } catch (e) {}
     }
 
     function restoreBackupJSON(event) {
@@ -4067,13 +4161,34 @@
         renderProfitsReport();
     }
 
+    function openPrintableInNewTab() {
+        const activeModal = document.querySelector('.modal-backdrop.open .printable-area');
+        const activeSec = document.querySelector('.section.active .printable-area');
+        const targetEl = activeModal || activeSec || document.querySelector('.printable-area');
+        if (!targetEl) return false;
+
+        const styles = Array.from(document.querySelectorAll('style')).map(s => s.outerHTML).join('\n');
+        const htmlDoc = `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>طباعة / PDF</title>${styles}<style>body{background:#fff!important;padding:12px!important;margin:0!important;}.no-print{display:none!important;}.print-doc-sheet,.printable-area{max-width:100%!important;max-height:none!important;overflow:visible!important;box-shadow:none!important;}</style></head><body><div class="printable-area">${targetEl.innerHTML}</div><script>setTimeout(function(){try{window.print();}catch(e){}},350);<\/script></body></html>`;
+        const blob = new Blob([htmlDoc], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const win = window.open(url, '_blank');
+        setTimeout(() => URL.revokeObjectURL(url), 15000);
+        return !!win;
+    }
+
     function triggerPrintReport() {
         try {
             window.focus();
             window.print();
-        } catch (e) {
-            alert('يرجى استخدام قائمة المتصفح أو التطبيق لاختيار الطباعة / حفظ كـ PDF.');
-        }
+        } catch (e) {}
+
+        // In many Android WebView wrappers, window.print() does nothing or throws.
+        // After a short delay, if still on the same view, open standalone printable view so Android browser / print service can print or save PDF.
+        setTimeout(() => {
+            if (document.hasFocus()) {
+                openPrintableInNewTab();
+            }
+        }, 450);
     }
 
     const todayStr = new Date().toISOString().slice(0, 10);
@@ -4082,18 +4197,26 @@
     document.getElementById('v-date').value = todayStr;
     document.getElementById('ribbon-date').innerText = new Date().toLocaleDateString('ar-YE', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
 
-    if (getCurrentUser()) {
-        showAppShell();
-    } else {
-        document.getElementById('login-screen').style.display = 'flex';
-        document.getElementById('app-shell').style.display = 'none';
-    }
+    (async function initAppSync() {
+        if (getCurrentUser()) {
+            showAppShell();
+            if (store.firebase && store.firebase.enabled) {
+                await syncFromFirebase(false);
+            }
+        } else {
+            document.getElementById('login-screen').style.display = 'flex';
+            document.getElementById('app-shell').style.display = 'none';
+            if (store.firebase && store.firebase.enabled) {
+                await syncFromFirebase(false);
+            }
+        }
+    })();
 
     setInterval(() => {
-        if (getCurrentUser() && store.firebase && store.firebase.enabled) {
+        if (store.firebase && store.firebase.enabled) {
             syncFromFirebase(false);
         }
-    }, 60000);
+    }, 30000);
 </script>
 
 </body>
