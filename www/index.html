@@ -901,21 +901,20 @@
                 margin: 0 !important;
                 padding: 0 !important;
             }
-            body * { visibility: hidden; }
-            .modal-backdrop.open {
+            body.printing-modal #app-shell,
+            body.printing-modal #login-screen,
+            body.printing-modal .modal-backdrop:not(.open) {
+                display: none !important;
+            }
+            body.printing-modal .modal-backdrop.open {
                 position: static !important;
                 display: block !important;
-                background: transparent !important;
+                background: #fff !important;
                 padding: 0 !important;
                 margin: 0 !important;
                 overflow: visible !important;
             }
-            .printable-area, .printable-area * {
-                visibility: visible !important;
-                -webkit-print-color-adjust: exact !important;
-                print-color-adjust: exact !important;
-            }
-            .printable-area {
+            body.printing-modal .modal-backdrop.open .printable-area {
                 position: static !important;
                 width: 100% !important;
                 max-width: 100% !important;
@@ -923,10 +922,42 @@
                 overflow: visible !important;
                 background: #fff !important;
                 color: #111 !important;
-                padding: 4px !important;
+                padding: 2px !important;
                 margin: 0 !important;
                 box-shadow: none !important;
                 border: none !important;
+            }
+            body:not(.printing-modal) #login-screen,
+            body:not(.printing-modal) .modal-backdrop,
+            body:not(.printing-modal) .top-bar,
+            body:not(.printing-modal) .sub-ribbon,
+            body:not(.printing-modal) .bottom-summary,
+            body:not(.printing-modal) .fab-plus,
+            body:not(.printing-modal) .section-nav-bar,
+            body:not(.printing-modal) .tabs,
+            body:not(.printing-modal) .sub-report-tabs,
+            body:not(.printing-modal) .section:not(.active),
+            body:not(.printing-modal) .sub-rep-panel[style*="display: none"],
+            body:not(.printing-modal) .sub-rep-panel[style*="display:none"] {
+                display: none !important;
+            }
+            body:not(.printing-modal) .container {
+                max-width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            .printable-area, .printable-area * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .printable-area table {
+                width: 100% !important;
+                border-collapse: collapse !important;
+            }
+            .printable-area thead { display: table-header-group !important; }
+            .printable-area tr {
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
             }
             .onyx-sigs { grid-template-columns: repeat(4, 1fr) !important; }
             .no-print, .no-print * { display: none !important; }
@@ -3234,7 +3265,12 @@
         document.getElementById('statement-modal').classList.add('open');
     }
 
-    function closeStatementModal() { document.getElementById('statement-modal').classList.remove('open'); }
+    function closeStatementModal() {
+        document.body.classList.remove('printing-modal');
+        const m = document.getElementById('statement-modal');
+        if (m) { m.classList.remove('open'); m.style.display = ''; }
+        activeStatementContext = null;
+    }
 
     function printOfficialInvoice(invId) {
         const inv = db.invoices.find(x => x.id === invId);
@@ -3282,7 +3318,11 @@
         document.getElementById('invoice-print-modal').classList.add('open');
     }
 
-    function closeInvPrintModal() { document.getElementById('invoice-print-modal').classList.remove('open'); }
+    function closeInvPrintModal() {
+        document.body.classList.remove('printing-modal');
+        const m = document.getElementById('invoice-print-modal');
+        if (m) { m.classList.remove('open'); m.style.display = ''; }
+    }
 
     function fillInvoiceParties() {
         const type = document.getElementById('inv-type').value;
@@ -4161,34 +4201,108 @@
         renderProfitsReport();
     }
 
-    function openPrintableInNewTab() {
-        const activeModal = document.querySelector('.modal-backdrop.open .printable-area');
-        const activeSec = document.querySelector('.section.active .printable-area');
-        const targetEl = activeModal || activeSec || document.querySelector('.printable-area');
-        if (!targetEl) return false;
+    function getActivePrintableTarget() {
+        const openModalArea = document.querySelector('.modal-backdrop.open .printable-area');
+        if (openModalArea) return openModalArea;
 
+        const activeSubRep = document.querySelector('.section.active .sub-rep-panel:not([style*="display: none"]):not([style*="display:none"])');
+        if (activeSubRep && activeSubRep.classList.contains('printable-area')) return activeSubRep;
+
+        const activeSecArea = document.querySelector('.section.active .printable-area');
+        if (activeSecArea) return activeSecArea;
+
+        return document.querySelector('.printable-area');
+    }
+
+    function downloadPrintableStandaloneFile(targetEl, titleText) {
         const styles = Array.from(document.querySelectorAll('style')).map(s => s.outerHTML).join('\n');
-        const htmlDoc = `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>طباعة / PDF</title>${styles}<style>body{background:#fff!important;padding:12px!important;margin:0!important;}.no-print{display:none!important;}.print-doc-sheet,.printable-area{max-width:100%!important;max-height:none!important;overflow:visible!important;box-shadow:none!important;}</style></head><body><div class="printable-area">${targetEl.innerHTML}</div><script>setTimeout(function(){try{window.print();}catch(e){}},350);<\/script></body></html>`;
+        const safeName = (titleText || 'كشف_حساب').replace(/[\\/:*?"<>|]+/g, '_');
+        const htmlDoc = `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>${safeName}</title>${styles}<style>
+            body{background:#f3f4f6!important;padding:10px!important;margin:0!important;color:#111!important;}
+            .standalone-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;background:#1f2937;color:#fff;padding:10px 14px;border-radius:8px;margin-bottom:12px;}
+            .standalone-bar button{padding:8px 14px;border-radius:6px;border:none;font-weight:800;cursor:pointer;font-size:13px;}
+            .btn-p{background:#1f6f8b;color:#fff;}
+            .btn-c{background:#c83e37;color:#fff;}
+            .print-doc-sheet,.printable-area{max-width:900px!important;width:100%!important;margin:0 auto!important;max-height:none!important;overflow:visible!important;box-shadow:0 4px 16px rgba(0,0,0,0.08)!important;background:#fff!important;color:#111!important;padding:18px!important;}
+            .onyx-sigs{grid-template-columns:repeat(4,1fr)!important;}
+            @media print{.standalone-bar,.no-print{display:none!important;}body{background:#fff!important;padding:0!important;}.print-doc-sheet,.printable-area{box-shadow:none!important;padding:4px!important;max-width:100%!important;}}
+        </style></head><body>
+            <div class="standalone-bar">
+                <strong>${safeName}</strong>
+                <div style="display:flex;gap:8px;">
+                    <button type="button" class="btn-p" onclick="window.print()">🖨️ حفظ PDF / طباعة</button>
+                    <button type="button" class="btn-c" onclick="window.close()">✕ إغلاق</button>
+                </div>
+            </div>
+            <div class="print-doc-sheet printable-area">${targetEl.innerHTML}</div>
+            <script>setTimeout(function(){try{window.print();}catch(e){}},400);<\/script>
+        <script>
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            closeStatementModal();
+            closeInvPrintModal();
+        }
+    });
+    document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
+        backdrop.addEventListener('click', function(e) {
+            if (e.target === backdrop) {
+                backdrop.classList.remove('open');
+                document.body.classList.remove('printing-modal');
+            }
+        });
+    });
+</script>
+</body></html>`;
         const blob = new Blob([htmlDoc], { type: 'text/html;charset=utf-8' });
         const url = URL.createObjectURL(blob);
-        const win = window.open(url, '_blank');
-        setTimeout(() => URL.revokeObjectURL(url), 15000);
-        return !!win;
+        let win = null;
+        try { win = window.open(url, '_blank'); } catch (e) {}
+        if (!win) {
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = safeName + '_طباعة.html';
+            document.body.appendChild(a);
+            a.click();
+            setTimeout(() => document.body.removeChild(a), 2000);
+        }
+        setTimeout(() => URL.revokeObjectURL(url), 20000);
     }
 
     function triggerPrintReport() {
+        const targetEl = getActivePrintableTarget();
+        if (!targetEl) return;
+
+        const hasOpenModal = !!document.querySelector('.modal-backdrop.open');
+        if (hasOpenModal) {
+            document.body.classList.add('printing-modal');
+        } else {
+            document.body.classList.remove('printing-modal');
+        }
+
+        const accName = (document.getElementById('st-acc-name')?.innerText || '').trim();
+        const repTitle = (document.getElementById('st-report-title')?.innerText || document.getElementById('p-inv-title')?.innerText || 'كشف_حساب').trim();
+        const docLabel = accName ? `${repTitle}_${accName}` : repTitle;
+
+        let printFired = false;
         try {
             window.focus();
             window.print();
-        } catch (e) {}
+            printFired = true;
+        } catch (e) {
+            printFired = false;
+        }
 
-        // In many Android WebView wrappers, window.print() does nothing or throws.
-        // After a short delay, if still on the same view, open standalone printable view so Android browser / print service can print or save PDF.
         setTimeout(() => {
-            if (document.hasFocus()) {
-                openPrintableInNewTab();
-            }
-        }, 450);
+            document.body.classList.remove('printing-modal');
+        }, 1200);
+
+        // If running inside an Android WebView where window.print() is ignored, offer standalone print/save
+        const isStandaloneWebView = /wv|Android.*Version\/[\d.]+/i.test(navigator.userAgent) && !/Chrome\/[\d.]+ Mobile/i.test(navigator.userAgent);
+        if (!printFired || isStandaloneWebView) {
+            setTimeout(() => {
+                downloadPrintableStandaloneFile(targetEl, docLabel);
+            }, 350);
+        }
     }
 
     const todayStr = new Date().toISOString().slice(0, 10);
