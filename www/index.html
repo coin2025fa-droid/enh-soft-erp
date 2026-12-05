@@ -2309,10 +2309,12 @@
             if (rawSnap) {
                 const parsed = JSON.parse(rawSnap);
                 const prevUser = store.currentUser;
+                const prevBranchId = store.activeBranchId;
                 store.branches = parsed.branches || store.branches;
-                store.activeBranchId = parsed.activeBranchId || store.activeBranchId;
                 store.users = parsed.users || store.users;
                 store.currentUser = prevUser;
+                const stillExists = store.branches.some(b => b.id === prevBranchId);
+                store.activeBranchId = stillExists ? prevBranchId : (parsed.activeBranchId || store.branches[0]?.id);
                 ensureUserBranchValid();
                 syncBranchReference();
                 localStorage.setItem('mohammed_special_erp_fb_v2', JSON.stringify(store));
@@ -2379,11 +2381,15 @@
             return;
         }
         store.activeBranchId = branchId;
+        localStorage.setItem('mohammed_special_erp_fb_v2', JSON.stringify(store));
         syncBranchReference();
         currentSection = 'sec-home';
         activeCustomIconId = null;
         closeBranchesModal();
         openSection('sec-home');
+        if (store.firebase && store.firebase.enabled) {
+            pushToFirebase(false);
+        }
     }
 
     function deleteBranch(branchId) {
@@ -3849,7 +3855,7 @@
         if (getCurrentUser() && store.firebase && store.firebase.enabled) {
             syncFromFirebase(false);
         }
-    }, 15000);
+    }, 60000);
 </script>
 
 </body>
