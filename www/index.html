@@ -736,6 +736,103 @@
             gap: 8px;
         }
 
+
+        /* تصميم كشف الحساب والتقارير مطابق لأونكس برو */
+        .onyx-doc-box {
+            border: 1.5px solid #333;
+            border-radius: 14px;
+            padding: 10px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 8px;
+            background: #fff;
+            color: #111;
+        }
+        .onyx-title-center {
+            text-align: center;
+            font-size: 16px;
+            font-weight: 800;
+            margin: 6px 0 4px;
+            color: #111;
+        }
+        .onyx-date-range {
+            text-align: center;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #111;
+        }
+        .onyx-acc-bar {
+            border: 1.5px solid #333;
+            border-radius: 10px 10px 0 0;
+            padding: 7px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            font-weight: 800;
+            background: #fff;
+            color: #111;
+            border-bottom: none;
+        }
+        .onyx-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12.5px;
+            color: #111;
+            background: #fff;
+        }
+        .onyx-table th {
+            background: #c6d9e6 !important;
+            color: #111 !important;
+            border: 1.2px solid #333 !important;
+            text-align: center !important;
+            padding: 5px 6px !important;
+            font-weight: 800;
+        }
+        .onyx-table td {
+            border: 1px solid #444 !important;
+            padding: 5px 6px !important;
+            color: #111 !important;
+            background: #fff !important;
+            font-weight: 600;
+            vertical-align: middle;
+        }
+        .onyx-table tr.onyx-opening-row td {
+            background: #f5f7f9 !important;
+            font-weight: 800;
+        }
+        .onyx-table tr.onyx-summary-row td {
+            background: #eef4f8 !important;
+            font-weight: 800;
+            border-top: 1.5px solid #333 !important;
+        }
+        .onyx-disclaimer {
+            text-align: center;
+            font-size: 11.5px;
+            font-weight: 700;
+            margin: 10px 0 22px;
+            color: #222;
+        }
+        .onyx-sigs {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            text-align: center;
+            font-size: 12.5px;
+            font-weight: 800;
+            color: #111;
+            margin-top: 18px;
+        }
+        .onyx-sigs div::after {
+            content: '';
+            display: block;
+            width: 70%;
+            margin: 26px auto 0;
+            border-bottom: 1px dotted #555;
+        }
+
         /* قالب الطباعة الرسمي */
         .print-doc-sheet {
             background: #fff;
@@ -1735,15 +1832,14 @@
             </div>
         </div>
 
-        <div class="doc-header-box">
+        <div class="onyx-doc-box">
             <div class="doc-header-ar">
-                <div>نظام محمد الخاص - <span id="p-inv-branch">الفرع الرئيسي</span></div>
-                <div>الإدارة المالية والمبيعات</div>
-                <div style="font-size:11.5px; color:#444;">تطوير المهندس / ابراهيم الكامل</div>
+                <div>إسناد للمشتقات النفطية - <span id="p-inv-branch">المركز الرئيسي</span></div>
+                <div>جدة</div>
             </div>
             <div class="doc-header-en">
-                <div>MOHAMMED SPECIAL SYSTEM</div>
-                <div>BRANCH MANAGEMENT</div>
+                <div>SUPPORT FOR PETROLEUM DERIVATIVI</div>
+                <div>jdah</div>
             </div>
         </div>
 
@@ -1811,66 +1907,68 @@
     </div>
 </div>
 
-<!-- نافذة طباعة كشف الحساب الرسمي -->
+<!-- نافذة طباعة كشف الحساب الرسمي (مطابق لتصميم أونكس برو) -->
 <div id="statement-modal" class="modal-backdrop">
     <div class="print-doc-sheet printable-area">
-        <div class="doc-toolbar no-print">
-            <strong>معاينة طباعة كشف الحساب</strong>
-            <div style="display:flex; gap:8px;">
+        <div class="doc-toolbar no-print" style="flex-wrap:wrap; gap:8px;">
+            <strong>كشف الحساب التحليلي</strong>
+            <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+                <label style="font-size:12px; font-weight:700;">من: <input type="date" id="st-filter-from" onchange="refreshCurrentStatement()" style="padding:3px 6px; border:1px solid #999; border-radius:4px;"></label>
+                <label style="font-size:12px; font-weight:700;">إلى: <input type="date" id="st-filter-to" onchange="refreshCurrentStatement()" style="padding:3px 6px; border:1px solid #999; border-radius:4px;"></label>
                 <button class="btn btn-teal" onclick="window.print()">🖨️ طباعة الكشف</button>
                 <button class="btn btn-red" onclick="closeStatementModal()">🔙 رجوع / إغلاق</button>
             </div>
         </div>
 
-        <div class="doc-header-box">
+        <div class="onyx-doc-box">
             <div class="doc-header-ar">
-                <div>نظام محمد الخاص - <span id="st-branch-name">الفرع الرئيسي</span></div>
-                <div>قسم الحسابات والمراجعة</div>
-                <div style="font-size:11.5px; color:#444;">تطوير المهندس / ابراهيم الكامل</div>
+                <div>إسناد للمشتقات النفطية - <span id="st-branch-name">المركز الرئيسي</span></div>
+                <div>جدة</div>
             </div>
             <div class="doc-header-en">
-                <div>MOHAMMED SPECIAL SYSTEM</div>
-                <div>ACCOUNT STATEMENT</div>
+                <div>SUPPORT FOR PETROLEUM DERIVATIVI</div>
+                <div>jdah</div>
             </div>
         </div>
 
-        <div class="doc-center-title">كشف حساب تفصيلي</div>
-
-        <div class="doc-meta-box">
-            <div class="doc-meta-grid" style="grid-template-columns: repeat(3, 1fr);">
-                <div>اسم الحساب : <span id="st-acc-name"></span></div>
-                <div>رقم الهاتف : <span id="st-acc-phone"></span></div>
-                <div>تاريخ الطباعة : <span id="st-print-date"></span></div>
-            </div>
+        <div class="onyx-title-center" id="st-report-title">كشف حساب تحليلي - رصيد نهاية التقرير</div>
+        <div class="onyx-date-range">
+            من تاريخ : <span id="st-range-from">01/01/2026</span> &nbsp;&nbsp;&nbsp;&nbsp; إلى تاريخ : <span id="st-range-to">31/12/2026</span>
         </div>
 
-        <table class="doc-table">
+        <div class="onyx-acc-bar">
+            <div>رقم الحساب : <span id="st-acc-num">1</span></div>
+            <div id="st-acc-name">اسم الحساب</div>
+            <div>العملة : <span id="st-currency">SAR &nbsp; ريال سعودي</span></div>
+        </div>
+
+        <table class="onyx-table">
             <thead>
                 <tr>
-                    <th>التاريخ</th>
-                    <th>المستند</th>
-                    <th>البيان</th>
-                    <th>مدين (عليه)</th>
-                    <th>دائن (له)</th>
-                    <th>الرصيد</th>
+                    <th rowspan="2" style="width:11%;">التاريخ</th>
+                    <th rowspan="2" style="width:13%;">نوع المستند</th>
+                    <th rowspan="2" style="width:8%;">رقم المستند</th>
+                    <th rowspan="2" style="width:36%;">البيان</th>
+                    <th rowspan="2" style="width:10%;">رقم المرجع</th>
+                    <th colspan="2" style="width:22%;">المبلغ</th>
+                </tr>
+                <tr>
+                    <th style="width:11%;">مدين</th>
+                    <th style="width:11%;">دائن</th>
                 </tr>
             </thead>
             <tbody id="st-tbody"></tbody>
         </table>
 
-        <table class="doc-totals-table">
-            <tr>
-                <td style="width:55%; text-align:right;" id="st-words"></td>
-                <td style="width:22%; text-align:center; background:#eef4f8;">الرصيد النهائي :</td>
-                <td style="width:23%; text-align:left; background:#eef4f8;" id="st-final"></td>
-            </tr>
-        </table>
+        <div class="onyx-disclaimer">
+            يعتبر هذا الكشف صحيحاً وموافقاً عليه من قبلكم مالم يصلنا أي اعتراض خطي خلال مدة 15 يوم
+        </div>
 
-        <div class="doc-signatures" style="grid-template-columns: repeat(4, 1fr);">
-            <div>صاحب الحساب</div>
+        <div class="onyx-sigs">
             <div>المحاسب</div>
             <div>المراجع</div>
-            <div>مدير الحسابات</div>
+            <div>المدير المالي</div>
+            <div>المدير العام</div>
         </div>
     </div>
 </div>
@@ -2527,13 +2625,45 @@
         });
     }
 
-    function printSystemAccountStatement(accId, accName) {
-        if (!hasPerm('viewStatements')) { alert('ليس لديك صلاحية استعراض الكشوفات.'); return; }
-        document.getElementById('st-branch-name').innerText = getActiveBranch().name;
-        document.getElementById('st-acc-name').innerText = accName;
-        document.getElementById('st-acc-phone').innerText = '-';
-        document.getElementById('st-print-date').innerText = new Date().toLocaleDateString('en-GB');
+    let activeStatementContext = null;
 
+    function fmtDateDMY(isoDate) {
+        if (!isoDate || isoDate === '-') return '-';
+        const parts = isoDate.split('-');
+        return parts.length === 3 ? `${parts[2]}/${parts[1]}/${parts[0]}` : isoDate;
+    }
+
+    function refreshCurrentStatement() {
+        if (!activeStatementContext) return;
+        if (activeStatementContext.mode === 'system') {
+            renderOnyxStatementData({
+                accNum: activeStatementContext.accNum,
+                accName: activeStatementContext.accName,
+                reportTitle: activeStatementContext.accId === 'acc_bank'
+                    ? 'حركة البنوك قبل الترحيل تحليلي - رصيد نهاية التقرير'
+                    : 'حركة الصناديق والحسابات تحليلي - رصيد نهاية التقرير',
+                openingDebit: 0,
+                openingCredit: 0,
+                allRows: getSystemAccountRawRows(activeStatementContext.accId)
+            });
+        } else {
+            const { category, id, customIconId } = activeStatementContext;
+            const list = getAccountArray(category, customIconId);
+            const idx = list.findIndex(x => x.id === id);
+            const acc = list[idx];
+            if (!acc) return;
+            renderOnyxStatementData({
+                accNum: idx + 1,
+                accName: acc.name,
+                reportTitle: 'كشف حساب تحليلي - رصيد نهاية التقرير',
+                openingDebit: acc.openingSide === 'debit' ? (parseFloat(acc.openingAmt) || 0) : 0,
+                openingCredit: acc.openingSide === 'credit' ? (parseFloat(acc.openingAmt) || 0) : 0,
+                allRows: getEntityAccountRawRows(acc.id)
+            });
+        }
+    }
+
+    function getSystemAccountRawRows(accId) {
         const rows = [];
         if (accId === 'acc_cash') {
             db.invoices.forEach(inv => {
@@ -2542,45 +2672,161 @@
                     const isIn = (inv.type === 'sale' || inv.type === 'purchase_return');
                     rows.push({
                         date: inv.date,
-                        doc: `${getInvoiceTypeLabel(inv.type)} نقدي #${inv.num}`,
+                        docType: 'فاتورة ' + getInvoiceTypeLabel(inv.type),
+                        docNum: inv.num,
                         note: inv.note || '',
+                        ref: inv.ref || '',
                         debit: isIn ? net : 0,
                         credit: isIn ? 0 : net
                     });
                 }
             });
         }
-
         db.journals.forEach(j => {
             if (j.debit === accId || j.credit === accId) {
+                const isReceipt = (j.debit === 'acc_cash' || j.debit === 'acc_bank');
+                const isPayment = (j.credit === 'acc_cash' || j.credit === 'acc_bank');
+                let docType = 'قيد يومية';
+                if (isReceipt && !isPayment) docType = 'سند قبض';
+                else if (isPayment && !isReceipt) docType = 'سند صرف';
                 rows.push({
                     date: j.date,
-                    doc: `قيد / سند #${j.num}`,
+                    docType,
+                    docNum: j.num,
                     note: j.note || '',
-                    debit: j.debit === accId ? parseFloat(j.amount) : 0,
-                    credit: j.credit === accId ? parseFloat(j.amount) : 0
+                    ref: j.ref || '',
+                    debit: j.debit === accId ? (parseFloat(j.amount) || 0) : 0,
+                    credit: j.credit === accId ? (parseFloat(j.amount) || 0) : 0
                 });
             }
         });
+        return rows.sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+    }
 
-        let running = 0;
+    function getEntityAccountRawRows(accId) {
+        const rows = [];
+        db.invoices.forEach(inv => {
+            if (inv.partyId === accId) {
+                const net = (inv.qty * inv.price) - (inv.discount || 0);
+                const isDebit = (inv.type === 'sale' || inv.type === 'purchase_return');
+                rows.push({
+                    date: inv.date,
+                    docType: 'فاتورة ' + getInvoiceTypeLabel(inv.type),
+                    docNum: inv.num,
+                    note: inv.note || '',
+                    ref: inv.ref || '',
+                    debit: isDebit ? net : 0,
+                    credit: isDebit ? 0 : net
+                });
+            }
+        });
+        db.journals.forEach(j => {
+            if (j.debit === accId || j.credit === accId) {
+                const isReceipt = (j.debit === 'acc_cash' || j.debit === 'acc_bank');
+                const isPayment = (j.credit === 'acc_cash' || j.credit === 'acc_bank');
+                let docType = 'قيد يومية';
+                if (isReceipt && !isPayment) docType = 'سند قبض';
+                else if (isPayment && !isReceipt) docType = 'سند صرف';
+                rows.push({
+                    date: j.date,
+                    docType,
+                    docNum: j.num,
+                    note: j.note || '',
+                    ref: j.ref || '',
+                    debit: j.debit === accId ? (parseFloat(j.amount) || 0) : 0,
+                    credit: j.credit === accId ? (parseFloat(j.amount) || 0) : 0
+                });
+            }
+        });
+        return rows.sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+    }
+
+    function renderOnyxStatementData({ accNum, accName, reportTitle, openingDebit, openingCredit, allRows }) {
+        const fromInput = document.getElementById('st-filter-from');
+        const toInput = document.getElementById('st-filter-to');
+        const fromDate = fromInput.value || '2026-01-01';
+        const toDate = toInput.value || '2026-12-31';
+
+        document.getElementById('st-branch-name').innerText = getActiveBranch().name;
+        document.getElementById('st-report-title').innerText = reportTitle;
+        document.getElementById('st-range-from').innerText = fmtDateDMY(fromDate);
+        document.getElementById('st-range-to').innerText = fmtDateDMY(toDate);
+        document.getElementById('st-acc-num').innerText = accNum;
+        document.getElementById('st-acc-name').innerText = accName;
+
+        let openDeb = openingDebit || 0;
+        let openCred = openingCredit || 0;
+        const periodRows = [];
+
+        allRows.forEach(r => {
+            if ((r.date || '') < fromDate) {
+                openDeb += r.debit;
+                openCred += r.credit;
+            } else if ((r.date || '') <= toDate) {
+                periodRows.push(r);
+            }
+        });
+
+        const netOpen = openDeb - openCred;
         const tbody = document.getElementById('st-tbody');
         tbody.innerHTML = '';
-        rows.forEach(r => {
-            running += (r.debit - r.credit);
+
+        // صف الرصيد الافتتاحي كما في أونكس برو
+        tbody.innerHTML += `
+            <tr class="onyx-opening-row">
+                <td colspan="5" style="text-align:center;">الرصيد الافتتاحي</td>
+                <td style="text-align:left;">${netOpen > 0 ? netOpen.toFixed(2) : ''}</td>
+                <td style="text-align:left;">${netOpen < 0 ? Math.abs(netOpen).toFixed(2) : (netOpen === 0 ? '0.00' : '')}</td>
+            </tr>`;
+
+        let sumDebit = netOpen > 0 ? netOpen : 0;
+        let sumCredit = netOpen < 0 ? Math.abs(netOpen) : 0;
+
+        periodRows.forEach(r => {
+            sumDebit += r.debit;
+            sumCredit += r.credit;
+            const noteText = r.note ? `${r.docNum} &nbsp; ${r.note}` : `${r.docNum}`;
             tbody.innerHTML += `
                 <tr>
-                    <td>${r.date}</td>
-                    <td>${r.doc}</td>
-                    <td style="text-align:right !important;">${r.note}</td>
-                    <td>${r.debit ? r.debit.toFixed(2) : '0.00'}</td>
-                    <td>${r.credit ? r.credit.toFixed(2) : '0.00'}</td>
-                    <td style="font-weight:800;">${running.toFixed(2)}</td>
+                    <td style="text-align:center;">${fmtDateDMY(r.date)}</td>
+                    <td style="text-align:center;">${r.docType}</td>
+                    <td style="text-align:center;">${r.docNum}</td>
+                    <td style="text-align:right;">${noteText}</td>
+                    <td style="text-align:center;">${r.ref || ''}</td>
+                    <td style="text-align:left;">${r.debit ? r.debit.toFixed(2) : ''}</td>
+                    <td style="text-align:left;">${r.credit ? r.credit.toFixed(2) : ''}</td>
                 </tr>`;
         });
 
-        document.getElementById('st-final').innerText = running.toFixed(2);
-        document.getElementById('st-words').innerText = numberToArabicWords(running, 'SAR');
+        const finalBalance = sumDebit - sumCredit;
+        const balSideLabel = finalBalance >= 0 ? 'إجمالي الرصيد عليكم' : 'إجمالي الرصيد لكم';
+        const wordsText = numberToArabicWords(Math.abs(finalBalance), 'SAR').replace(' فقط لا غير', '');
+
+        // صفا الإجماليات والتفقيط أسفل الجدول مطابق للصورة تماماً
+        tbody.innerHTML += `
+            <tr class="onyx-summary-row">
+                <td colspan="2" style="text-align:right;">العدد : ${periodRows.length}</td>
+                <td colspan="3" style="text-align:center;">إجمالي العمليات &nbsp;&nbsp; SAR</td>
+                <td style="text-align:left;">${sumDebit.toFixed(2)}</td>
+                <td style="text-align:left;">${sumCredit.toFixed(2)}</td>
+            </tr>
+            <tr class="onyx-summary-row">
+                <td colspan="2" style="text-align:right;">${balSideLabel}</td>
+                <td colspan="3" style="text-align:center;">${wordsText}</td>
+                <td style="text-align:left;">${finalBalance >= 0 ? finalBalance.toFixed(2) : ''}</td>
+                <td style="text-align:left;">${finalBalance < 0 ? Math.abs(finalBalance).toFixed(2) : ''}</td>
+            </tr>`;
+    }
+
+    function printSystemAccountStatement(accId, accName) {
+        if (!hasPerm('viewStatements')) { alert('ليس لديك صلاحية استعراض الكشوفات.'); return; }
+        const sysIdx = systemHiddenAccounts.findIndex(x => x.id === accId);
+        activeStatementContext = { mode: 'system', accId, accName, accNum: sysIdx >= 0 ? sysIdx + 1 : 1 };
+        if (!document.getElementById('st-filter-from').value) {
+            document.getElementById('st-filter-from').value = new Date().toISOString().slice(0, 8) + '01';
+            document.getElementById('st-filter-to').value = new Date().toISOString().slice(0, 10);
+        }
+        refreshCurrentStatement();
         document.getElementById('statement-modal').classList.add('open');
     }
 
@@ -2884,66 +3130,12 @@
         const acc = getAccountArray(category, customIconId).find(x => x.id === id);
         if (!acc) return;
 
-        document.getElementById('st-branch-name').innerText = getActiveBranch().name;
-        document.getElementById('st-acc-name').innerText = acc.name;
-        document.getElementById('st-acc-phone').innerText = acc.phone || '-';
-        document.getElementById('st-print-date').innerText = new Date().toLocaleDateString('en-GB');
-
-        const rows = [];
-        if (acc.openingAmt > 0) {
-            rows.push({
-                date: '-',
-                doc: 'رصيد افتتاحي',
-                note: acc.note || '',
-                debit: acc.openingSide === 'debit' ? acc.openingAmt : 0,
-                credit: acc.openingSide === 'credit' ? acc.openingAmt : 0
-            });
+        activeStatementContext = { mode: 'entity', category, id, customIconId };
+        if (!document.getElementById('st-filter-from').value) {
+            document.getElementById('st-filter-from').value = new Date().toISOString().slice(0, 8) + '01';
+            document.getElementById('st-filter-to').value = new Date().toISOString().slice(0, 10);
         }
-
-        db.invoices.forEach(inv => {
-            if (inv.partyId === acc.id) {
-                const net = (inv.qty * inv.price) - (inv.discount || 0);
-                const isDebit = (inv.type === 'sale' || inv.type === 'purchase_return');
-                rows.push({
-                    date: inv.date,
-                    doc: `${getInvoiceTypeLabel(inv.type)} #${inv.num}`,
-                    note: inv.note || '',
-                    debit: isDebit ? net : 0,
-                    credit: isDebit ? 0 : net
-                });
-            }
-        });
-
-        db.journals.forEach(j => {
-            if (j.debit === acc.id || j.credit === acc.id) {
-                rows.push({
-                    date: j.date,
-                    doc: `قيد / سند #${j.num}`,
-                    note: j.note || '',
-                    debit: j.debit === acc.id ? parseFloat(j.amount) : 0,
-                    credit: j.credit === acc.id ? parseFloat(j.amount) : 0
-                });
-            }
-        });
-
-        let running = 0;
-        const tbody = document.getElementById('st-tbody');
-        tbody.innerHTML = '';
-        rows.forEach(r => {
-            running += (r.debit - r.credit);
-            tbody.innerHTML += `
-                <tr>
-                    <td>${r.date}</td>
-                    <td>${r.doc}</td>
-                    <td style="text-align:right !important;">${r.note}</td>
-                    <td>${r.debit ? r.debit.toFixed(2) : '0.00'}</td>
-                    <td>${r.credit ? r.credit.toFixed(2) : '0.00'}</td>
-                    <td style="font-weight:800;">${running.toFixed(2)}</td>
-                </tr>`;
-        });
-
-        document.getElementById('st-final').innerText = running.toFixed(2);
-        document.getElementById('st-words').innerText = numberToArabicWords(running, 'SAR');
+        refreshCurrentStatement();
         document.getElementById('statement-modal').classList.add('open');
     }
 
