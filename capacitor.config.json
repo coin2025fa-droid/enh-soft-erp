@@ -1,0 +1,8 @@
+{
+  "appId": "com.enhsoft.erp",
+  "appName": "ENH SOFT",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
