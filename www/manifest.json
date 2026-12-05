@@ -1,0 +1,11 @@
+{
+  "name": "ENH SOFT",
+  "short_name": "ENH SOFT",
+  "id": "com.enhsoft.erp",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f131a",
+  "theme_color": "#0f131a",
+  "dir": "rtl",
+  "lang": "ar"
+}
