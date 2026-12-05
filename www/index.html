@@ -1,261 +1,3856 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ENH SOFT</title>
-  <link rel="manifest" href="./manifest.json" />
-  <meta name="theme-color" content="#0f131a" />
-  <style>
-    :root {
-      --bg: #0f131a;
-      --card: #171d28;
-      --gold: #d4af37;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
-      --border: #2a3344;
-    }
-    * { box-sizing: border-box; font-family: Tahoma, Arial, sans-serif; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      padding: 16px;
-    }
-    .header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 18px;
-      margin-bottom: 16px;
-    }
-    .brand {
-      font-size: 20px;
-      font-weight: bold;
-      color: var(--gold);
-    }
-    .badge {
-      font-size: 12px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(212, 175, 55, 0.15);
-      color: var(--gold);
-      border: 1px solid rgba(212, 175, 55, 0.35);
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-    }
-    .card h3 {
-      margin: 0 0 10px;
-      color: var(--gold);
-      font-size: 16px;
-    }
-    label {
-      display: block;
-      font-size: 13px;
-      color: var(--muted);
-      margin-top: 8px;
-      margin-bottom: 4px;
-    }
-    input, select, button {
-      width: 100%;
-      padding: 10px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: #0f131a;
-      color: var(--text);
-      font-size: 14px;
-    }
-    button {
-      margin-top: 12px;
-      background: var(--gold);
-      color: #111;
-      font-weight: bold;
-      cursor: pointer;
-      border: none;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 10px;
-      font-size: 13px;
-    }
-    th, td {
-      border-bottom: 1px solid var(--border);
-      padding: 8px 6px;
-      text-align: right;
-    }
-    th { color: var(--gold); }
-    .status {
-      margin-top: 10px;
-      font-size: 12px;
-      color: var(--muted);
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0f131a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>ENH SOFT</title>
+    <style>
+        :root {
+            --erp-bg: #d8dce0;
+            --erp-panel: #eceff2;
+            --erp-field: #f7f9fa;
+            --erp-border: #9aa3ac;
+            --erp-header-bg: #c6d9e6;
+            --slate-dark: #434a52;
+            --slate-mid: #616a73;
+            --teal-petrol: #1f6f8b;
+            --teal-hover: #17566c;
+            --crimson: #c83e37;
+            --crimson-hover: #a62f29;
+            --text: #1f2429;
+            --muted: #525b64;
+            --green: #166534;
+            --table-bg: #ffffff;
+            --table-alt: #f8fafb;
+            --gold: #d4af37;
+        }
+
+        body.dark-mode {
+            --erp-bg: #0f131a;
+            --erp-panel: #171c26;
+            --erp-field: #1e2532;
+            --erp-border: #2e3748;
+            --erp-header-bg: #1f2a3c;
+            --slate-dark: #10141c;
+            --slate-mid: #8b96a8;
+            --teal-petrol: #1d7896;
+            --crimson: #d6453d;
+            --text: #eef2f6;
+            --muted: #9aa5b4;
+            --green: #34d399;
+            --table-bg: #151a24;
+            --table-alt: #1b2230;
+        }
+
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body {
+            margin: 0;
+            background-color: var(--erp-bg);
+            color: var(--text);
+            padding-bottom: 85px;
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        /* شاشة الدخول */
+        #login-screen {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            background: linear-gradient(135deg, #2b323b 0%, #163a47 100%);
+        }
+        .login-card {
+            background: var(--erp-panel);
+            color: var(--text);
+            width: 100%;
+            max-width: 400px;
+            border-radius: 10px;
+            padding: 22px;
+            border: 1px solid var(--erp-border);
+            border-top: 4px solid var(--crimson);
+            box-shadow: 0 14px 35px rgba(0,0,0,0.35);
+        }
+        .login-title { text-align: center; font-size: 19px; font-weight: 800; margin-bottom: 4px; }
+        .login-sub { text-align: center; font-size: 12px; color: var(--muted); margin-bottom: 16px; font-weight: 700; }
+
+        #app-shell { display: none; }
+
+        /* الشريط العلوي */
+        .top-bar {
+            background: linear-gradient(180deg, #525a63 0%, #3d434a 100%);
+            color: #fff;
+            padding: 10px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 3px solid var(--crimson);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+        body.dark-mode .top-bar {
+            background: linear-gradient(180deg, #1b2230 0%, #111620 100%);
+            border-bottom-color: var(--gold);
+        }
+        .top-bar .title-group { display: flex; align-items: center; gap: 8px; min-width: 0; }
+        .top-bar h1 { margin: 0; font-size: 16px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .sub-ribbon {
+            background: var(--teal-petrol);
+            color: #fff;
+            padding: 5px 16px;
+            font-size: 12px;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            border-bottom: 1px solid #134a5e;
+        }
+        .branch-pill {
+            background: rgba(255,255,255,0.18);
+            border: 1px solid rgba(255,255,255,0.35);
+            color: #fff;
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .dev-credit { color: #fde68a; font-weight: 800; }
+        .icon-btn {
+            background: rgba(255,255,255,0.14);
+            border: 1px solid rgba(255,255,255,0.28);
+            color: #fff;
+            border-radius: 4px;
+            padding: 5px 9px;
+            cursor: pointer;
+            font-size: 12.5px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+        .icon-btn:hover { background: rgba(255,255,255,0.25); }
+        .back-top-btn {
+            background: var(--crimson);
+            border: 1px solid #fff;
+            color: #fff;
+            border-radius: 4px;
+            padding: 5px 10px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 800;
+            display: none;
+            white-space: nowrap;
+        }
+        .back-top-btn:hover { background: var(--crimson-hover); }
+
+        /* القائمة الجانبية */
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 20, 26, 0.58);
+            z-index: 250;
+        }
+        .sidebar-overlay.open { display: block; }
+        .sidebar-drawer {
+            position: fixed;
+            top: 0;
+            right: -320px;
+            width: 300px;
+            max-width: 86vw;
+            height: 100vh;
+            background: var(--erp-panel);
+            border-left: 3px solid var(--teal-petrol);
+            box-shadow: -6px 0 20px rgba(0,0,0,0.3);
+            z-index: 260;
+            transition: right 0.25s ease;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+        .sidebar-drawer.open { right: 0; }
+        .sidebar-header {
+            background: var(--slate-dark);
+            color: #fff;
+            padding: 14px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid var(--crimson);
+        }
+        .sidebar-header h2 { margin: 0; font-size: 15px; font-weight: 800; }
+        .sidebar-sec-title {
+            background: var(--erp-header-bg);
+            color: var(--text);
+            padding: 7px 14px;
+            font-size: 12.5px;
+            font-weight: 800;
+            border-top: 1px solid var(--erp-border);
+            border-bottom: 1px solid var(--erp-border);
+        }
+        .sidebar-acc-item {
+            background: var(--table-bg);
+            border-bottom: 1px solid var(--erp-border);
+            padding: 11px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+        .sidebar-acc-item:hover { filter: brightness(0.96); }
+        .sidebar-acc-name { font-size: 13.5px; font-weight: 800; color: var(--text); }
+        .sidebar-acc-sub { font-size: 11px; color: var(--muted); }
+        .sidebar-acc-bal { font-size: 13.5px; font-weight: 800; color: var(--teal-petrol); }
+        .sidebar-acc-bal.neg { color: var(--crimson); }
+        .sidebar-footer {
+            margin-top: auto;
+            padding: 12px 14px;
+            background: var(--slate-dark);
+            color: #fde68a;
+            text-align: center;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .section-nav-bar {
+            background: var(--erp-panel);
+            border: 1px solid var(--erp-border);
+            border-right: 4px solid var(--crimson);
+            border-radius: 6px;
+            padding: 8px 12px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+        .section-nav-bar strong { font-size: 14px; color: var(--text); }
+        .btn-back-sec {
+            background: var(--slate-dark);
+            color: #fff;
+            border: 1px solid var(--erp-border);
+            border-radius: 4px;
+            padding: 6px 12px;
+            font-size: 12.5px;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+        }
+        .btn-back-sec:hover { background: var(--crimson); }
+
+        .container { max-width: 1180px; margin: 14px auto; padding: 0 12px; }
+
+        .quick-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 14px;
+            align-items: stretch;
+        }
+        .q-btn {
+            background: linear-gradient(180deg, #f8fafc 0%, #dde3e8 100%);
+            color: #1f2429;
+            border: 1px solid var(--erp-border);
+            border-radius: 5px;
+            height: 48px;
+            padding: 5px 8px;
+            font-size: 12.5px;
+            line-height: 1.25;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+            width: 100%;
+        }
+        body.dark-mode .q-btn {
+            background: linear-gradient(180deg, #222b3a 0%, #19202c 100%);
+            color: #eef2f6;
+        }
+        .q-btn.teal { background: var(--teal-petrol); color: #fff; border-color: #155268; }
+        .q-btn.crimson { background: var(--crimson); color: #fff; border-color: #9b2a24; }
+        .q-btn:hover { filter: brightness(0.95); }
+
+        .main-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+        .acc-card {
+            background: var(--erp-panel);
+            border: 1.5px solid var(--erp-border);
+            border-top: 3px solid var(--teal-petrol);
+            border-radius: 8px;
+            padding: 10px 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.15s, box-shadow 0.15s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+            position: relative;
+        }
+        .acc-card:hover { transform: translateY(-2px); box-shadow: 0 4px 10px rgba(0,0,0,0.14); border-color: var(--teal-petrol); }
+        .acc-avatar {
+            width: 54px; height: 54px;
+            margin: 0 auto 6px;
+            border-radius: 50%;
+            background: var(--erp-header-bg);
+            border: 1.5px solid var(--slate-mid);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+        }
+        .acc-card h3 { margin: 0 0 4px; font-size: 14px; color: var(--text); font-weight: 800; }
+        .acc-card .bal { font-size: 13.5px; font-weight: 800; color: var(--teal-petrol); }
+        .acc-card .bal.neg { color: var(--crimson); }
+        .del-custom-icon {
+            position: absolute;
+            top: 6px;
+            left: 6px;
+            background: #fee2e2;
+            color: var(--crimson);
+            border: 1px solid #f5b7b4;
+            border-radius: 4px;
+            width: 20px;
+            height: 20px;
+            font-size: 10px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .section { display: none; }
+        .section.active { display: block; }
+
+        .filter-panel {
+            background: var(--erp-panel);
+            border: 1px solid var(--erp-border);
+            border-radius: 6px;
+            padding: 10px;
+            margin-bottom: 12px;
+            font-size: 13px;
+        }
+        .filter-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+        .filter-row:last-child { margin-bottom: 0; }
+        .radio-group { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+        .radio-group label { display: flex; align-items: center; gap: 4px; cursor: pointer; font-weight: 600; }
+
+        .entity-card {
+            background: var(--erp-panel);
+            border: 1px solid var(--erp-border);
+            border-right: 4px solid var(--teal-petrol);
+            border-radius: 6px;
+            padding: 11px 14px;
+            margin-bottom: 9px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+        }
+        .entity-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+        .entity-bal { font-size: 15px; font-weight: 800; color: var(--crimson); }
+        .entity-bal.pos { color: var(--teal-petrol); }
+        .entity-title-box { text-align: right; }
+        .entity-name {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--text);
+            cursor: pointer;
+            text-decoration: underline;
+            text-decoration-color: var(--teal-petrol);
+        }
+        .entity-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+        .phone-circle {
+            width: 34px; height: 34px;
+            border-radius: 50%;
+            background: var(--teal-petrol);
+            color: #fff;
+            border: 1.5px solid var(--slate-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            text-decoration: none;
+        }
+        .entity-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 9px;
+            padding-top: 7px;
+            border-top: 1px solid var(--erp-border);
+        }
+        .act-icon {
+            background: var(--table-bg);
+            border: 1px solid var(--erp-border);
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12.5px;
+            padding: 3px 8px;
+            font-weight: 700;
+            color: var(--text);
+        }
+        .plus-badge {
+            width: 24px; height: 24px;
+            border-radius: 4px;
+            background: var(--teal-petrol);
+            color: #fff;
+            border: none;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .count-pill {
+            background: var(--slate-dark);
+            color: #fff;
+            border-radius: 4px;
+            padding: 2px 7px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .bottom-summary {
+            position: fixed;
+            bottom: 0; left: 0; right: 0;
+            background: var(--slate-dark);
+            color: #fff;
+            padding: 7px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 90;
+            font-size: 12px;
+            font-weight: 700;
+            border-top: 2px solid var(--crimson);
+        }
+        .summary-lines { text-align: center; flex: 1; line-height: 1.5; }
+
+        .fab-plus {
+            position: fixed;
+            bottom: 62px;
+            left: 18px;
+            width: 50px; height: 50px;
+            border-radius: 50%;
+            background: var(--crimson);
+            color: #fff;
+            border: 2px solid #fff;
+            font-size: 26px;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.28);
+            cursor: pointer;
+            z-index: 95;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .fab-plus:hover { background: var(--crimson-hover); }
+
+        .box-card {
+            background: var(--erp-panel);
+            border: 1px solid var(--erp-border);
+            border-radius: 6px;
+            padding: 14px;
+            margin-bottom: 14px;
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 9px;
+            align-items: end;
+        }
+        .field { display: flex; flex-direction: column; gap: 3px; }
+        .field label { font-size: 12px; font-weight: 700; color: var(--text); }
+        .field input, .field select {
+            padding: 6px 8px;
+            border: 1px solid var(--erp-border);
+            border-radius: 3px;
+            font-size: 13px;
+            background: var(--table-bg);
+            color: var(--text);
+        }
+
+        .btn {
+            border: 1px solid transparent;
+            border-radius: 4px;
+            padding: 7px 13px;
+            font-weight: 700;
+            font-size: 12px;
+            cursor: pointer;
+            color: #fff;
+        }
+        .btn-slate { background: var(--slate-dark); border-color: var(--erp-border); }
+        .btn-teal { background: var(--teal-petrol); color: #fff; }
+        .btn-green { background: var(--green); }
+        .btn-red { background: var(--crimson); }
+        .btn-outline { background: var(--table-bg); color: var(--text); border: 1px solid var(--erp-border); }
+        .btn-sm { padding: 4px 8px; font-size: 11px; }
+
+        table { width: 100%; border-collapse: collapse; background: var(--table-bg); color: var(--text); font-size: 12.5px; border: 1px solid var(--erp-border); }
+        th, td { padding: 8px 9px; border: 1px solid var(--erp-border); text-align: right; }
+        th { background: var(--erp-header-bg); color: var(--text); font-weight: 800; }
+        tr:nth-child(even) { background: var(--table-alt); }
+        tr.day-subtotal-row td { background: #e6f2f7 !important; color: #1f2429 !important; font-weight: 800; }
+        body.dark-mode tr.day-subtotal-row td { background: #1e3142 !important; color: #e2f1f8 !important; }
+
+        .tabs { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+        .tab-btn {
+            background: var(--erp-panel);
+            color: var(--text);
+            border: 1px solid var(--erp-border);
+            border-radius: 4px;
+            padding: 7px 14px;
+            font-weight: 700;
+            font-size: 12.5px;
+            cursor: pointer;
+        }
+        .tab-btn.active { background: var(--teal-petrol); color: #fff; border-color: var(--teal-petrol); }
+
+        .sub-report-tabs { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+        .sub-tab-btn {
+            background: var(--table-bg);
+            color: var(--text);
+            border: 1px solid var(--erp-border);
+            border-radius: 4px;
+            padding: 6px 12px;
+            font-weight: 700;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        .sub-tab-btn.active { background: var(--slate-dark); color: #fff; border-color: var(--erp-border); }
+
+        .liter-badge {
+            display: inline-block;
+            background: #e6f2f7;
+            color: #1f6f8b;
+            border: 1px solid #9cc4d4;
+            border-radius: 4px;
+            padding: 2px 7px;
+            font-weight: 800;
+        }
+
+        .branch-active-badge {
+            display: inline-block;
+            background: #dcfce7;
+            color: #166534;
+            border: 1px solid #86efac;
+            border-radius: 4px;
+            padding: 2px 8px;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .stock-hint {
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--teal-petrol);
+            margin-top: 2px;
+        }
+
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(25,30,36,0.62);
+            z-index: 200;
+            justify-content: center;
+            align-items: center;
+            padding: 12px;
+        }
+        .modal-backdrop.open { display: flex; }
+        .modal-sheet {
+            background: var(--erp-panel);
+            color: var(--text);
+            width: 100%;
+            max-width: 520px;
+            max-height: 92vh;
+            overflow-y: auto;
+            border-radius: 8px;
+            padding: 16px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+            border: 1px solid var(--erp-border);
+        }
+        .modal-header-title {
+            text-align: center;
+            font-size: 17px;
+            font-weight: 800;
+            color: var(--text);
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--erp-border);
+        }
+        .underline-input-row {
+            display: flex;
+            align-items: center;
+            border-bottom: 1.5px solid var(--erp-border);
+            padding: 5px 4px;
+            margin-bottom: 10px;
+            gap: 8px;
+            background: var(--table-bg);
+            border-radius: 4px;
+        }
+        .underline-input-row input {
+            flex: 1;
+            border: none;
+            outline: none;
+            text-align: center;
+            font-size: 13.5px;
+            background: transparent;
+            color: var(--text);
+        }
+        .mic-icon { color: var(--teal-petrol); font-size: 15px; }
+        .contact-pick-btn {
+            background: var(--teal-petrol);
+            color: #fff;
+            border-radius: 4px;
+            padding: 4px 8px;
+            font-size: 13px;
+            border: none;
+            cursor: pointer;
+        }
+        .switch-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 7px 0;
+            font-size: 12.5px;
+            font-weight: 700;
+            gap: 8px;
+        }
+        .switch-toggle {
+            width: 40px; height: 20px;
+            background: #9aa3ac;
+            border-radius: 20px;
+            position: relative;
+            cursor: pointer;
+            transition: 0.2s;
+            border: none;
+            flex-shrink: 0;
+        }
+        .switch-toggle.on { background: var(--teal-petrol); }
+        .switch-toggle::after {
+            content: '';
+            width: 16px; height: 16px;
+            background: #fff;
+            border-radius: 50%;
+            position: absolute;
+            top: 2px; right: 2px;
+            transition: 0.2s;
+        }
+        .switch-toggle.on::after { right: 22px; }
+
+        .perm-box {
+            background: var(--table-bg);
+            border: 1px solid var(--erp-border);
+            border-radius: 6px;
+            padding: 10px;
+            margin-bottom: 10px;
+        }
+        .perm-box-title {
+            font-size: 12.5px;
+            font-weight: 800;
+            color: var(--teal-petrol);
+            margin-bottom: 6px;
+        }
+        .branch-toggle-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 6px;
+        }
+        .branch-chip-btn {
+            padding: 5px 10px;
+            border-radius: 14px;
+            border: 1px solid var(--erp-border);
+            background: var(--erp-panel);
+            color: var(--text);
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .branch-chip-btn.active {
+            background: var(--teal-petrol);
+            color: #fff;
+            border-color: var(--teal-petrol);
+        }
+
+        .option-box {
+            background: var(--table-bg);
+            border: 1px solid var(--erp-border);
+            border-radius: 6px;
+            padding: 7px 10px;
+            margin-bottom: 10px;
+        }
+        .option-box-title {
+            font-size: 11.5px;
+            color: var(--muted);
+            text-align: center;
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+        .option-choices {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            font-size: 12.5px;
+            font-weight: 700;
+        }
+        .modal-footer-btns {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-top: 14px;
+        }
+        .modal-footer-btns .btn { flex: 1; padding: 9px; font-size: 14px; border-radius: 5px; }
+
+        .branch-item-card {
+            background: var(--table-bg);
+            border: 1px solid var(--erp-border);
+            border-radius: 6px;
+            padding: 10px 12px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* قالب الطباعة الرسمي */
+        .print-doc-sheet {
+            background: #fff;
+            width: 100%;
+            max-width: 900px;
+            max-height: 94vh;
+            overflow-y: auto;
+            padding: 20px 24px;
+            border-radius: 6px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            color: #111;
+        }
+        .doc-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #eceff2;
+            color: #111;
+            border: 1px solid #9aa3ac;
+            padding: 8px 12px;
+            border-radius: 5px;
+            margin-bottom: 14px;
+        }
+        .doc-header-box {
+            border: 1.5px solid #555;
+            border-radius: 14px;
+            padding: 10px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+        .doc-header-ar { text-align: right; font-weight: 800; font-size: 14px; line-height: 1.6; }
+        .doc-header-en { text-align: left; font-weight: 800; font-size: 13px; line-height: 1.6; direction: ltr; }
+        .doc-center-title { text-align: center; font-size: 17px; font-weight: 800; margin: 6px 0 10px; color: #111; }
+        .doc-meta-box { border: 1.5px solid #555; border-radius: 12px; padding: 10px 16px; margin-bottom: 8px; background: #fafafa; }
+        .doc-meta-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; font-size: 13px; font-weight: 700; text-align: center; }
+        .doc-party-line { text-align: center; font-size: 14px; font-weight: 800; margin-top: 8px; padding-top: 6px; border-top: 1px dashed #bbb; }
+        .doc-table { width: 100%; border-collapse: collapse; margin-bottom: 0; font-size: 12.5px; }
+        .doc-table th { background: #c6d9e6 !important; color: #111 !important; border: 1px solid #444 !important; text-align: center !important; padding: 6px 5px !important; font-weight: 800; }
+        .doc-table td { border: 1px solid #444 !important; text-align: center !important; padding: 6px 5px !important; font-weight: 600; background: #fff !important; color: #111 !important; }
+        .doc-totals-table { width: 100%; border-collapse: collapse; margin-top: -1px; font-size: 12.5px; }
+        .doc-totals-table td { border: 1px solid #444; padding: 6px 10px; font-weight: 800; background: #fff; color: #111; }
+        .doc-signatures { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 28px; padding-top: 10px; text-align: center; font-size: 12px; font-weight: 800; color: #222; }
+        .doc-signatures div::after { content: ''; display: block; margin: 24px auto 0; width: 75%; border-bottom: 1px dotted #666; }
+
+        @media print {
+            body * { visibility: hidden; }
+            .printable-area, .printable-area * { visibility: visible; }
+            .printable-area {
+                position: absolute;
+                inset: 0;
+                width: 100%;
+                max-width: 100%;
+                background: #fff;
+                color: #111;
+                padding: 10px;
+                box-shadow: none;
+            }
+            .no-print { display: none !important; }
+        }
+    </style>
 </head>
 <body>
-  <div class="header">
-    <div class="brand">ENH SOFT</div>
-    <div class="badge" id="syncStatus">Firebase: enh-soft-erp</div>
-  </div>
 
-  <div class="grid">
-    <div class="card">
-      <h3>إضافة حركة / قيد جديد</h3>
-      <label>البيان / الوصف</label>
-      <input type="text" id="descInput" placeholder="مثال: مبيعات نقدية أو توريد مخزون" />
+<!-- شاشة تسجيل الدخول -->
+<div id="login-screen">
+    <div class="login-card">
+        <div class="login-title">نظام محمد الخاص</div>
+        <div class="login-sub">تسجيل الدخول • تطوير المهندس / ابراهيم الكامل</div>
+        <form onsubmit="handleLogin(event)" class="form-grid" style="grid-template-columns: 1fr; gap: 12px;">
+            <div class="field">
+                <label>اسم المستخدم</label>
+                <input type="text" id="login-username" placeholder="مثال: admin" required>
+            </div>
+            <div class="field">
+                <label>كلمة المرور</label>
+                <input type="password" id="login-password" placeholder="••••••••" required>
+            </div>
+            <button type="submit" class="btn btn-teal" style="padding:10px; font-size:14px;">دخول إلى النظام</button>
+        </form>
+        <div style="margin-top:12px; font-size:11.5px; color:var(--muted); text-align:center;">
+            حساب المدير الافتراضي: <strong>admin</strong> / كلمة المرور: <strong>1234</strong>
+        </div>
+    </div>
+</div>
 
-      <label>النوع</label>
-      <select id="typeInput">
-        <option value="إيراد / مبيعات">إيراد / مبيعات</option>
-        <option value="مصروف / مشتريات">مصروف / مشتريات</option>
-        <option value="مخزون">مخزون</option>
-      </select>
+<!-- واجهة النظام الرئيسية -->
+<div id="app-shell">
 
-      <label>المبلغ / القيمة</label>
-      <input type="number" id="amountInput" placeholder="0.00" step="0.01" />
+    <!-- القائمة الجانبية -->
+    <div id="sidebar-overlay" class="sidebar-overlay no-print" onclick="closeSidebar()"></div>
+    <aside id="sidebar-drawer" class="sidebar-drawer no-print">
+        <div class="sidebar-header">
+            <h2>☰ الحسابات والنظام</h2>
+            <button class="icon-btn" onclick="closeSidebar()">✕</button>
+        </div>
 
-      <button type="button" id="saveBtn">حفظ ومزامنة</button>
-      <div class="status" id="msgBox">جاهز للإدخال</div>
+        <div class="sidebar-sec-title">المستخدم والصلاحيات</div>
+        <div class="sidebar-acc-item" style="cursor:default;">
+            <div>
+                <div class="sidebar-acc-name" id="sidebar-user-name">المدير</div>
+                <div class="sidebar-acc-sub" id="sidebar-user-role">صلاحية كاملة</div>
+            </div>
+            <button type="button" class="btn btn-red btn-sm" onclick="logoutUser()">خروج</button>
+        </div>
+        <div class="sidebar-acc-item" data-perm="manageUsers" onclick="closeSidebar(); openUsersModal();">
+            <span class="sidebar-acc-name">👤 إدارة المستخدمين والصلاحيات</span>
+            <span class="liter-badge">إدارة</span>
+        </div>
+        <div class="sidebar-acc-item" data-perm="manageSync" onclick="closeSidebar(); openFirebaseModal();">
+            <span class="sidebar-acc-name">🔥 مزامنة Firebase السحابية</span>
+            <span class="liter-badge" id="sidebar-sync-badge">محلي</span>
+        </div>
+
+        <div class="sidebar-sec-title">الفروع والتبديل السريع</div>
+        <div class="sidebar-acc-item" onclick="closeSidebar(); openBranchesModal();">
+            <div>
+                <div class="sidebar-acc-name">🏢 الفروع المتاحة لك</div>
+                <div class="sidebar-acc-sub" id="sidebar-active-branch-sub">الفرع الحالي: الفرع الرئيسي</div>
+            </div>
+            <span class="liter-badge">تبديل</span>
+        </div>
+
+        <div class="sidebar-sec-title" data-perm="viewStatements">الصناديق والبنوك والحسابات العامة</div>
+        <div id="sidebar-hidden-accounts" data-perm="viewStatements"></div>
+
+        <div class="sidebar-sec-title">إعدادات العرض والنظام</div>
+        <div class="sidebar-acc-item" onclick="toggleDarkMode()">
+            <span class="sidebar-acc-name" id="dark-mode-label">🌙 تفعيل الوضع الداكن</span>
+            <span class="liter-badge">مظهر</span>
+        </div>
+
+        <div class="sidebar-sec-title">التنقل السريع</div>
+        <div class="sidebar-acc-item" onclick="closeSidebar(); goHome();">
+            <span class="sidebar-acc-name">🏠 الشاشة الرئيسية</span>
+        </div>
+        <div class="sidebar-acc-item" data-perm="viewStatements" onclick="closeSidebar(); openSection('sec-customers');">
+            <span class="sidebar-acc-name">👥 المبيعات (العملاء)</span>
+        </div>
+        <div class="sidebar-acc-item" data-perm="viewStatements" onclick="closeSidebar(); openSection('sec-suppliers');">
+            <span class="sidebar-acc-name">🧔 المشتريات (الموردين)</span>
+        </div>
+        <div class="sidebar-acc-item" data-perm="viewStatements" onclick="closeSidebar(); openSection('sec-employees');">
+            <span class="sidebar-acc-name">👔 الموظفين</span>
+        </div>
+        <div class="sidebar-acc-item" data-perm="manageInvoices" onclick="closeSidebar(); openSection('sec-invoices');">
+            <span class="sidebar-acc-name">🧾 الفواتير والمرتجعات</span>
+        </div>
+        <div class="sidebar-acc-item" data-perm="manageWarehouses" onclick="closeSidebar(); openSection('sec-warehouses');">
+            <span class="sidebar-acc-name">🏢 المخازن وتقاريرها</span>
+        </div>
+        <div class="sidebar-acc-item" data-perm="manageJournal" onclick="closeSidebar(); openSection('sec-journal');">
+            <span class="sidebar-acc-name">⚖️ قيود وسندات القبض والصرف</span>
+        </div>
+
+        <div class="sidebar-footer">
+            تطوير المهندس / ابراهيم الكامل
+        </div>
+    </aside>
+
+    <!-- الشريط العلوي -->
+    <div class="top-bar no-print">
+        <div class="title-group">
+            <button class="icon-btn" onclick="toggleSidebar()" title="القائمة الجانبية">☰</button>
+            <button class="back-top-btn" id="top-back-btn" onclick="goHome()" title="رجوع للرئيسية">🔙 رجوع</button>
+            <h1 id="page-title">نظام محمد الخاص</h1>
+        </div>
+        <div style="display:flex; gap:6px; align-items:center;">
+            <button class="icon-btn" onclick="openBranchesModal()" title="تبديل أو إضافة فرع">🏢 <span id="top-branch-name">الفرع الرئيسي</span></button>
+            <button class="icon-btn" data-perm="manageSync" onclick="openFirebaseModal()" title="مزامنة Firebase">🔥</button>
+            <button class="icon-btn" onclick="toggleDarkMode()" title="الوضع الليلي/النهاري">🌓</button>
+            <button class="icon-btn" onclick="window.print()" title="طباعة">🖨️</button>
+            <button class="icon-btn" onclick="logoutUser()" title="تسجيل الخروج">🚪</button>
+        </div>
+    </div>
+    <div class="sub-ribbon no-print">
+        <span>
+            الفرع: <button type="button" class="branch-pill" id="ribbon-branch-pill" onclick="openBranchesModal()">الفرع الرئيسي</button>
+            | <span id="ribbon-user-badge"></span>
+        </span>
+        <span class="dev-credit">تطوير المهندس / ابراهيم الكامل</span>
+        <span id="ribbon-date"></span>
     </div>
 
-    <div class="card">
-      <h3>السجل والعمليات الحديثة</h3>
-      <table>
-        <thead>
-          <tr>
-            <th>البيان</th>
-            <th>النوع</th>
-            <th>المبلغ</th>
-          </tr>
-        </thead>
-        <tbody id="recordsBody">
-          <tr>
-            <td colspan="3" style="text-align:center; color:#9ca3af;">لا توجد قيود مسجلة بعد</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getFirestore, collection, addDoc, getDocs, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    <div class="container">
 
-    const firebaseConfig = {
-      apiKey: "AIzaSyBuO6htxDAKg-U2_0ZFGtwZS57Qo51gHhY",
-      authDomain: "enh-soft-erp.firebaseapp.com",
-      projectId: "enh-soft-erp",
-      storageBucket: "enh-soft-erp.appspot.com",
-      messagingSenderId: "000000000000",
-      appId: "1:000000000000:web:enhsofterp"
+        <!-- الشاشة الرئيسية -->
+        <div id="sec-home" class="section">
+            <div class="quick-grid">
+                <button class="q-btn" data-perm="manageAccounts" onclick="openAccountModal('customers')">إضافة عميل</button>
+                <button class="q-btn" onclick="openBranchesModal()">تبديل / فروع</button>
+                <button class="q-btn" data-perm="viewStatements" onclick="openSection('sec-customers')">كشف حساب عميل</button>
+
+                <button class="q-btn teal" data-perm="manageJournal" onclick="openSection('sec-journal')">قيود وسندات</button>
+                <button class="q-btn teal" data-perm="manageInvoices" onclick="openSection('sec-invoices')">فواتير ومرتجعات</button>
+                <button class="q-btn teal" data-perm="manageWarehouses" onclick="openSection('sec-warehouses')">المخازن والتقارير</button>
+
+                <button class="q-btn crimson" data-perm="manageInvoices" onclick="openSection('sec-invoices')">فاتورة جديدة</button>
+                <button class="q-btn" data-perm="manageUsers" onclick="openUsersModal()">المستخدمين والصلاحيات</button>
+                <button class="q-btn" data-perm="manageSync" onclick="openFirebaseModal()">مزامنة Firebase</button>
+            </div>
+
+            <div class="main-cards-grid" id="home-cards-grid">
+                <div class="acc-card" data-perm="viewStatements" onclick="openSection('sec-customers')">
+                    <div class="acc-avatar">👥</div>
+                    <h3>المبيعات (العملاء)</h3>
+                    <div class="bal" id="home-bal-customers">0.00</div>
+                </div>
+
+                <div class="acc-card" data-perm="viewStatements" onclick="openSection('sec-suppliers')">
+                    <div class="acc-avatar">🧔</div>
+                    <h3>المشتريات (الموردين)</h3>
+                    <div class="bal" id="home-bal-suppliers">0.00</div>
+                </div>
+
+                <div class="acc-card" data-perm="viewStatements" onclick="openSection('sec-employees')">
+                    <div class="acc-avatar">👔</div>
+                    <h3>الموظفين</h3>
+                    <div class="bal" id="home-bal-employees">0.00</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- قسم الأيقونة المخصصة -->
+        <div id="sec-custom-icon" class="section">
+            <div class="section-nav-bar">
+                <strong id="custom-sec-heading">القسم المخصص</strong>
+                <button class="btn-back-sec" onclick="goHome()">🔙 رجوع للرئيسية</button>
+            </div>
+            <div id="custom-accounts-list"></div>
+        </div>
+
+        <!-- قسم 1: العملاء -->
+        <div id="sec-customers" class="section">
+            <div class="section-nav-bar">
+                <strong>👥 المبيعات (العملاء)</strong>
+                <button class="btn-back-sec" onclick="goHome()">🔙 رجوع للرئيسية</button>
+            </div>
+            <div class="filter-panel">
+                <div class="filter-row">
+                    <select id="c-sort" onchange="renderEntities('customers')">
+                        <option value="name">ترتيب حسب الاسم</option>
+                        <option value="balance">ترتيب حسب الرصيد</option>
+                    </select>
+                    <div class="radio-group">
+                        <label><input type="radio" name="c-dir" value="asc" onchange="renderEntities('customers')"> تصاعدي</label>
+                        <label><input type="radio" name="c-dir" value="desc" checked onchange="renderEntities('customers')"> تنازلي</label>
+                    </div>
+                </div>
+            </div>
+            <div id="customers-list"></div>
+        </div>
+
+        <!-- قسم 2: الموردين -->
+        <div id="sec-suppliers" class="section">
+            <div class="section-nav-bar">
+                <strong>🧔 المشتريات (الموردين)</strong>
+                <button class="btn-back-sec" onclick="goHome()">🔙 رجوع للرئيسية</button>
+            </div>
+            <div id="suppliers-list"></div>
+        </div>
+
+        <!-- قسم 3: الموظفين -->
+        <div id="sec-employees" class="section">
+            <div class="section-nav-bar">
+                <strong>👔 الموظفين</strong>
+                <button class="btn-back-sec" onclick="goHome()">🔙 رجوع للرئيسية</button>
+            </div>
+            <div id="employees-list"></div>
+        </div>
+
+        <!-- قسم 4: الفواتير والمرتجعات -->
+        <div id="sec-invoices" class="section">
+            <div class="section-nav-bar">
+                <strong>🧾 فواتير المبيعات والمشتريات والمرتجعات</strong>
+                <button class="btn-back-sec" onclick="goHome()">🔙 رجوع للرئيسية</button>
+            </div>
+
+            <div class="box-card">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; border-bottom:1px solid var(--erp-border); padding-bottom:8px; margin-bottom:10px;">
+                    <h3 style="margin:0; color:var(--text);">إدخال / تعديل فاتورة أو مرتجع</h3>
+                    <div class="switch-row" style="margin:0; gap:10px;">
+                        <span>السماح بالبيع بكمية تتجاوز المتوفر / صفرية</span>
+                        <button type="button" class="switch-toggle" id="sw-allow-zero-sale" onclick="toggleAllowZeroSale()"></button>
+                    </div>
+                </div>
+
+                <form id="invoice-form" class="form-grid" onsubmit="saveInvoice(event)">
+                    <input type="hidden" id="inv-id">
+                    <div class="field">
+                        <label>نوع المستند</label>
+                        <select id="inv-type" onchange="fillInvoiceParties(); updateStockHint();" required>
+                            <option value="sale">فاتورة مبيعات</option>
+                            <option value="purchase">فاتورة مشتريات</option>
+                            <option value="sale_return">مرتجع مبيعات</option>
+                            <option value="purchase_return">مرتجع مشتريات</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>طريقة الدفع</label>
+                        <select id="inv-paytype">
+                            <option value="آجل">آجل</option>
+                            <option value="نقدي">نقدي</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>التاريخ</label>
+                        <input type="date" id="inv-date" required>
+                    </div>
+                    <div class="field">
+                        <label>رقم المرجع</label>
+                        <input type="text" id="inv-ref">
+                    </div>
+                    <div class="field">
+                        <label>العملة</label>
+                        <select id="inv-currency">
+                            <option value="SAR">SAR (ريال سعودي)</option>
+                            <option value="YER">YER (ريال يمني)</option>
+                            <option value="USD">USD (دولار)</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>الطرف (عميل / مورد)</label>
+                        <select id="inv-party" required></select>
+                    </div>
+                    <div class="field">
+                        <label>المخزن</label>
+                        <select id="inv-wh" required></select>
+                    </div>
+                    <div class="field">
+                        <label>الصنف</label>
+                        <select id="inv-item" onchange="fillInvoicePrice(); updateStockHint();" required></select>
+                        <div class="stock-hint" id="inv-stock-hint">الكمية المتوفرة: 0</div>
+                    </div>
+                    <div class="field">
+                        <label>الوحدة</label>
+                        <input type="text" id="inv-unit" value="لتر">
+                    </div>
+                    <div class="field">
+                        <label>الكمية</label>
+                        <input type="number" id="inv-qty" min="0.01" step="any" required>
+                    </div>
+                    <div class="field">
+                        <label>ك. المجاني</label>
+                        <input type="number" id="inv-free" min="0" step="any" value="0">
+                    </div>
+                    <div class="field">
+                        <label>السعر</label>
+                        <input type="number" id="inv-price" min="0" step="any" required>
+                    </div>
+                    <div class="field">
+                        <label>الخصم</label>
+                        <input type="number" id="inv-discount" min="0" step="any" value="0">
+                    </div>
+                    <div class="field" style="grid-column: span 2;">
+                        <label>البيان</label>
+                        <input type="text" id="inv-note" placeholder="اكتب البيان كما تريد...">
+                    </div>
+                    <div style="display:flex; gap:6px;">
+                        <button type="submit" class="btn btn-teal">حفظ الفاتورة</button>
+                        <button type="button" class="btn btn-outline" onclick="resetInvoiceForm()">جديد</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="box-card" style="display:flex; gap:20px; flex-wrap:wrap; font-weight:800;">
+                <div>صافي المبيعات: <span id="sum-sales" style="color:var(--green);">0.00</span></div>
+                <div>صافي المشتريات: <span id="sum-purchases" style="color:var(--crimson);">0.00</span></div>
+                <div>الصافي: <span id="sum-net-inv">0.00</span></div>
+            </div>
+
+            <div style="overflow-x:auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>رقم الفاتورة</th>
+                            <th>النوع</th>
+                            <th>التاريخ</th>
+                            <th>المرجع</th>
+                            <th>الطرف</th>
+                            <th>الصنف</th>
+                            <th>الكمية</th>
+                            <th>السعر</th>
+                            <th>الخصم</th>
+                            <th>الصافي</th>
+                            <th>البيان</th>
+                            <th>إجراءات وطباعة</th>
+                        </tr>
+                    </thead>
+                    <tbody id="invoices-tbody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- قسم 5: المخازن وتقاريرها -->
+        <div id="sec-warehouses" class="section">
+            <div class="section-nav-bar">
+                <strong>🏢 المخازن وتقاريرها</strong>
+                <button class="btn-back-sec" onclick="goHome()">🔙 رجوع للرئيسية</button>
+            </div>
+            <div class="tabs">
+                <button class="tab-btn active" onclick="switchWhTab('tab-wh', this)">بيانات المخازن</button>
+                <button class="tab-btn" onclick="switchWhTab('tab-items', this)">بيانات الأصناف</button>
+                <button class="tab-btn" onclick="switchWhTab('tab-rep', this)">تقارير المخزون الشاملة</button>
+            </div>
+
+            <div id="tab-wh" class="wh-panel">
+                <div class="box-card">
+                    <form class="form-grid" onsubmit="saveWarehouse(event)">
+                        <input type="hidden" id="wh-id">
+                        <div class="field">
+                            <label>رقم / اسم المخزن</label>
+                            <input type="text" id="wh-name" required>
+                        </div>
+                        <div class="field">
+                            <label>الموقع / المسؤول</label>
+                            <input type="text" id="wh-loc">
+                        </div>
+                        <button type="submit" class="btn btn-teal">حفظ المخزن</button>
+                    </form>
+                </div>
+                <table>
+                    <thead><tr><th>#</th><th>المخزن</th><th>الموقع</th><th>إجراءات</th></tr></thead>
+                    <tbody id="wh-tbody"></tbody>
+                </table>
+            </div>
+
+            <div id="tab-items" class="wh-panel" style="display:none;">
+                <div class="box-card">
+                    <form class="form-grid" onsubmit="saveItem(event)">
+                        <input type="hidden" id="item-id">
+                        <div class="field">
+                            <label>رقم الصنف (الكود)</label>
+                            <input type="text" id="item-code" placeholder="مثال: 63.D.1" required>
+                        </div>
+                        <div class="field">
+                            <label>اسم الصنف</label>
+                            <input type="text" id="item-name" required>
+                        </div>
+                        <div class="field">
+                            <label>الوحدة</label>
+                            <input type="text" id="item-unit" value="لتر">
+                        </div>
+                        <div class="field">
+                            <label>المخزن</label>
+                            <select id="item-wh" required></select>
+                        </div>
+                        <div class="field">
+                            <label>الكمية</label>
+                            <input type="number" id="item-qty" value="0" step="any" required>
+                        </div>
+                        <div class="field">
+                            <label>سعر الشراء</label>
+                            <input type="number" id="item-buy" step="any" required>
+                        </div>
+                        <div class="field">
+                            <label>سعر البيع</label>
+                            <input type="number" id="item-sell" step="any" required>
+                        </div>
+                        <button type="submit" class="btn btn-teal">حفظ الصنف</button>
+                    </form>
+                </div>
+                <table>
+                    <thead><tr><th>رقم الصنف</th><th>اسم الصنف</th><th>الوحدة</th><th>المخزن</th><th>الكمية</th><th>الشراء</th><th>البيع</th><th>إجراءات</th></tr></thead>
+                    <tbody id="items-tbody"></tbody>
+                </table>
+            </div>
+
+            <div id="tab-rep" class="wh-panel" style="display:none;">
+                <div class="sub-report-tabs no-print">
+                    <button class="sub-tab-btn active" onclick="switchSubReport('sub-liters-summary', this)">تقرير المبيعات والمشتريات باللتر</button>
+                    <button class="sub-tab-btn" onclick="switchSubReport('sub-party-statement', this)">كشف سحبيات عميل / مورد باللتر</button>
+                    <button class="sub-tab-btn" onclick="switchSubReport('sub-profits-disc', this)">تقرير الأرباح والخصومات</button>
+                    <button class="sub-tab-btn" onclick="switchSubReport('sub-stock-valuation', this)">أرصدة المخزون والنسخ الاحتياطي</button>
+                </div>
+
+                <div id="sub-liters-summary" class="sub-rep-panel printable-area">
+                    <div class="box-card">
+                        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+                            <h3 style="margin:0; color:var(--text);">تقرير المبيعات والمشتريات باللتر والفارق</h3>
+                            <div style="display:flex; gap:6px; flex-wrap:wrap;" class="no-print">
+                                <button type="button" class="btn btn-green" onclick="exportLitersCSV()">📊 تصدير Excel (CSV)</button>
+                                <button type="button" class="btn btn-slate" onclick="window.print()">🖨️ طباعة التقرير</button>
+                            </div>
+                        </div>
+                        <div class="form-grid no-print">
+                            <div class="field">
+                                <label>من تاريخ</label>
+                                <input type="date" id="lit-from" value="2026-01-01" onchange="renderLiterReports()">
+                            </div>
+                            <div class="field">
+                                <label>إلى تاريخ</label>
+                                <input type="date" id="lit-to" value="2026-12-31" onchange="renderLiterReports()">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="box-card">
+                        <h4 style="margin:0 0 8px; color:var(--green);">أولاً: المبيعات باللتر</h4>
+                        <div style="overflow-x:auto;">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>الحساب المتأثر (العميل)</th>
+                                        <th>تاريخ قيد الفاتورة</th>
+                                        <th>رقم الفاتورة</th>
+                                        <th>الصنف</th>
+                                        <th>البيان</th>
+                                        <th>الكمية باللتر</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="rep-sales-liters-tbody"></tbody>
+                                <tfoot>
+                                    <tr style="background:#e8f5e9; color:#111; font-weight:800;">
+                                        <td colspan="5" style="text-align:center;">إجمالي المبيعات</td>
+                                        <td id="rep-sales-liters-total">0 لتر</td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="box-card">
+                        <h4 style="margin:0 0 8px; color:var(--crimson);">ثانياً: المشتريات باللتر</h4>
+                        <div style="overflow-x:auto;">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>الحساب المتأثر (المورد)</th>
+                                        <th>تاريخ قيد الفاتورة</th>
+                                        <th>رقم الفاتورة</th>
+                                        <th>الصنف</th>
+                                        <th>البيان</th>
+                                        <th>الكمية باللتر</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="rep-purch-liters-tbody"></tbody>
+                                <tfoot>
+                                    <tr style="background:#fdecea; color:#111; font-weight:800;">
+                                        <td colspan="5" style="text-align:center;">إجمالي المشتريات</td>
+                                        <td id="rep-purch-liters-total">0 لتر</td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="box-card" style="border-right:4px solid var(--teal-petrol);">
+                        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; font-weight:800; font-size:14px;">
+                            <span>الفارق باللتر بين المشتريات والمبيعات (المشتريات − المبيعات):</span>
+                            <span id="rep-liters-diff" class="liter-badge" style="font-size:14px;">0 لتر</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="sub-party-statement" class="sub-rep-panel printable-area" style="display:none;">
+                    <div class="box-card">
+                        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+                            <h3 style="margin:0; color:var(--text);">كشف سحبيات وحركة حساب باللتر (مع تجميع يومي)</h3>
+                            <button type="button" class="btn btn-teal no-print" onclick="window.print()">🖨️ طباعة الكشف</button>
+                        </div>
+                        <div class="form-grid no-print">
+                            <div class="field">
+                                <label>نوع الحساب</label>
+                                <select id="ps-type" onchange="fillPartyStatementSelect()">
+                                    <option value="sale">عميل (فواتير المبيعات)</option>
+                                    <option value="purchase">مورد (فواتير المشتريات)</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label>اختر الحساب</label>
+                                <select id="ps-party" onchange="renderPartyLitersStatement()"></select>
+                            </div>
+                            <div class="field">
+                                <label>من تاريخ</label>
+                                <input type="date" id="ps-from" value="2026-12-01" onchange="renderPartyLitersStatement()">
+                            </div>
+                            <div class="field">
+                                <label>إلى تاريخ</label>
+                                <input type="date" id="ps-to" value="2026-12-31" onchange="renderPartyLitersStatement()">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="box-card">
+                        <div id="ps-header-info" style="font-weight:800; margin-bottom:10px; color:var(--text);"></div>
+                        <div style="overflow-x:auto;">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>اليوم / التاريخ</th>
+                                        <th>رقم الفاتورة</th>
+                                        <th>الصنف</th>
+                                        <th>البيان</th>
+                                        <th>الكمية باللتر</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="ps-tbody"></tbody>
+                                <tfoot>
+                                    <tr style="background:#eef4f8; color:#111; font-weight:800;">
+                                        <td colspan="4" style="text-align:center;">الإجمالي الكلي باللتر</td>
+                                        <td id="ps-total-liters">0 لتر</td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="sub-profits-disc" class="sub-rep-panel printable-area" style="display:none;">
+                    <div class="box-card">
+                        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+                            <h3 style="margin:0; color:var(--text);">تقرير الأرباح والخصومات</h3>
+                            <button type="button" class="btn btn-slate no-print" onclick="window.print()">🖨️ طباعة</button>
+                        </div>
+                        <div class="form-grid" style="text-align:center; font-weight:800;">
+                            <div class="box-card" style="margin:0;">
+                                <div style="color:var(--muted); font-size:12px;">إجمالي المبيعات</div>
+                                <div id="rep-prof-sales" style="color:var(--green); font-size:16px; margin-top:4px;">0.00</div>
+                            </div>
+                            <div class="box-card" style="margin:0;">
+                                <div style="color:var(--muted); font-size:12px;">تكلفة البضاعة المباعة</div>
+                                <div id="rep-prof-cogs" style="color:var(--crimson); font-size:16px; margin-top:4px;">0.00</div>
+                            </div>
+                            <div class="box-card" style="margin:0;">
+                                <div style="color:var(--muted); font-size:12px;">إجمالي الخصومات</div>
+                                <div id="rep-prof-disc" style="color:var(--teal-petrol); font-size:16px; margin-top:4px;">0.00</div>
+                            </div>
+                            <div class="box-card" style="margin:0;">
+                                <div style="color:var(--muted); font-size:12px;">صافي الربح التقديري</div>
+                                <div id="rep-prof-net" style="font-size:16px; margin-top:4px;">0.00</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="sub-stock-valuation" class="sub-rep-panel printable-area" style="display:none;">
+                    <div class="box-card no-print" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                        <strong>النسخ الاحتياطي واستعادة البيانات (JSON)</strong>
+                        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                            <button type="button" class="btn btn-teal" onclick="downloadBackupJSON()">💾 حفظ نسخة احتياطية</button>
+                            <label class="btn btn-outline" style="cursor:pointer;">
+                                📂 استعادة نسخة
+                                <input type="file" accept=".json" style="display:none;" onchange="restoreBackupJSON(event)">
+                            </label>
+                            <button type="button" class="btn btn-slate" onclick="window.print()">🖨️ طباعة</button>
+                        </div>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>رقم الصنف</th>
+                                <th>الصنف</th>
+                                <th>المخزن</th>
+                                <th>الكمية المتوفرة</th>
+                                <th>تكلفة الوحدة</th>
+                                <th>إجمالي التكلفة</th>
+                                <th>قيمة البيع المتوقعة</th>
+                            </tr>
+                        </thead>
+                        <tbody id="wh-rep-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- قسم 6: قيود يومية وسندات القبض والصرف -->
+        <div id="sec-journal" class="section">
+            <div class="section-nav-bar">
+                <strong>⚖️ قيود يومية وسندات القبض والصرف</strong>
+                <button class="btn-back-sec" onclick="goHome()">🔙 رجوع للرئيسية</button>
+            </div>
+
+            <div class="box-card">
+                <h3 style="margin-top:0; color:var(--text); border-bottom:1px solid var(--erp-border); padding-bottom:6px;">
+                    سند قبض / سند صرف مباشر
+                </h3>
+                <form id="voucher-form" class="form-grid" onsubmit="saveVoucher(event)">
+                    <div class="field">
+                        <label>نوع السند</label>
+                        <select id="v-type">
+                            <option value="receipt">سند قبض (إيداع في الصندوق/البنك)</option>
+                            <option value="payment">سند صرف (دفع من الصندوق/البنك)</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>التاريخ</label>
+                        <input type="date" id="v-date" required>
+                    </div>
+                    <div class="field">
+                        <label>الصندوق / البنك</label>
+                        <select id="v-cashbox">
+                            <option value="acc_cash">الصندوق الرئيسي</option>
+                            <option value="acc_bank">حساب البنك</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>الحساب المقابل</label>
+                        <select id="v-party" required></select>
+                    </div>
+                    <div class="field">
+                        <label>المبلغ</label>
+                        <input type="number" id="v-amount" step="any" min="0.01" required>
+                    </div>
+                    <div class="field" style="grid-column: span 2;">
+                        <label>البيان</label>
+                        <input type="text" id="v-note" placeholder="اكتب بيان السند..." required>
+                    </div>
+                    <button type="submit" class="btn btn-green">ترحيل السند</button>
+                </form>
+            </div>
+
+            <div class="box-card">
+                <h3 style="margin-top:0; color:var(--text); border-bottom:1px solid var(--erp-border); padding-bottom:6px;">
+                    قيد يومية (من حساب إلى حساب)
+                </h3>
+                <form id="journal-form" class="form-grid" onsubmit="saveJournal(event)">
+                    <input type="hidden" id="j-id">
+                    <div class="field">
+                        <label>التاريخ</label>
+                        <input type="date" id="j-date" required>
+                    </div>
+                    <div class="field">
+                        <label>من حساب (مدين)</label>
+                        <select id="j-debit" required></select>
+                    </div>
+                    <div class="field">
+                        <label>إلى حساب (دائن)</label>
+                        <select id="j-credit" required></select>
+                    </div>
+                    <div class="field">
+                        <label>المبلغ</label>
+                        <input type="number" id="j-amount" step="any" min="0.01" required>
+                    </div>
+                    <div class="field" style="grid-column: span 2;">
+                        <label>البيان</label>
+                        <input type="text" id="j-note" placeholder="اكتب البيان كما تريد..." required>
+                    </div>
+                    <div style="display:flex; gap:6px;">
+                        <button type="submit" class="btn btn-teal">حفظ القيد</button>
+                        <button type="button" class="btn btn-outline" onclick="resetJournalForm()">جديد</button>
+                    </div>
+                </form>
+            </div>
+
+            <div style="overflow-x:auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>التاريخ</th>
+                            <th>من حساب (مدين)</th>
+                            <th>إلى حساب (دائن)</th>
+                            <th>المبلغ</th>
+                            <th>البيان</th>
+                            <th>إجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="journal-tbody"></tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- الزر العائم (+) -->
+    <button class="fab-plus no-print" data-perm="manageAccounts" onclick="onFabPlusClick()" title="إضافة">+</button>
+
+    <!-- شريط الإجماليات السفلي -->
+    <div class="bottom-summary no-print">
+        <button class="icon-btn" onclick="toggleSidebar()" title="القائمة الجانبية">☰</button>
+        <div class="summary-lines" id="bottom-summary-text">
+            عليه : 0.00 &nbsp; له : 0.00<br>
+            الرصيد : 0.00
+        </div>
+        <button class="plus-badge" data-perm="manageAccounts" onclick="onFabPlusClick()">+</button>
+    </div>
+
+</div>
+
+<!-- نافذة إدارة المستخدمين والصلاحيات -->
+<div id="users-modal" class="modal-backdrop">
+    <div class="modal-sheet">
+        <div class="modal-header-title">👤 إدارة المستخدمين والصلاحيات</div>
+        <form onsubmit="addUserAccount(event)" style="margin-bottom:14px;">
+            <div class="form-grid" style="grid-template-columns: 1fr 1fr; margin-bottom:10px;">
+                <div class="field">
+                    <label>اسم المستخدم</label>
+                    <input type="text" id="u-name" placeholder="مثال: علي" required>
+                </div>
+                <div class="field">
+                    <label>كلمة المرور</label>
+                    <input type="text" id="u-pass" placeholder="مثال: 1122" required>
+                </div>
+            </div>
+
+            <div class="perm-box">
+                <div class="perm-box-title">1. صلاحية الفروع (اختر فرعاً أو أكثر أو فعّل كل الفروع):</div>
+                <div class="switch-row">
+                    <span>السماح بكل الفروع</span>
+                    <button type="button" class="switch-toggle" id="perm-draft-allBranches" onclick="toggleDraftPerm('allBranches')"></button>
+                </div>
+                <div class="branch-toggle-grid" id="draft-branches-chips"></div>
+            </div>
+
+            <div class="perm-box">
+                <div class="perm-box-title">2. صلاحيات الأقسام والعمليات (بنقرة زر):</div>
+                <div class="switch-row"><span>استعراض الكشوفات والأرصدة</span><button type="button" class="switch-toggle on" id="perm-draft-viewStatements" onclick="toggleDraftPerm('viewStatements')"></button></div>
+                <div class="switch-row"><span>إضافة / تعديل / حذف الحسابات</span><button type="button" class="switch-toggle" id="perm-draft-manageAccounts" onclick="toggleDraftPerm('manageAccounts')"></button></div>
+                <div class="switch-row"><span>الفواتير والمرتجعات</span><button type="button" class="switch-toggle" id="perm-draft-manageInvoices" onclick="toggleDraftPerm('manageInvoices')"></button></div>
+                <div class="switch-row"><span>قيود وسندات القبض والصرف</span><button type="button" class="switch-toggle" id="perm-draft-manageJournal" onclick="toggleDraftPerm('manageJournal')"></button></div>
+                <div class="switch-row"><span>المخازن والأصناف والتقارير</span><button type="button" class="switch-toggle" id="perm-draft-manageWarehouses" onclick="toggleDraftPerm('manageWarehouses')"></button></div>
+                <div class="switch-row"><span>إدارة الفروع</span><button type="button" class="switch-toggle" id="perm-draft-manageBranches" onclick="toggleDraftPerm('manageBranches')"></button></div>
+                <div class="switch-row"><span>إدارة المستخدمين والصلاحيات</span><button type="button" class="switch-toggle" id="perm-draft-manageUsers" onclick="toggleDraftPerm('manageUsers')"></button></div>
+                <div class="switch-row"><span>مزامنة Firebase السحابية</span><button type="button" class="switch-toggle" id="perm-draft-manageSync" onclick="toggleDraftPerm('manageSync')"></button></div>
+            </div>
+
+            <button type="submit" class="btn btn-teal" style="width:100%; padding:9px;">+ حفظ الموظف بصلاحياته</button>
+        </form>
+
+        <div id="users-list-container"></div>
+
+        <div class="modal-footer-btns">
+            <button type="button" class="btn btn-outline" onclick="closeUsersModal()">🔙 رجوع / إغلاق</button>
+        </div>
+    </div>
+</div>
+
+<!-- نافذة إعدادات ومزامنة Firebase -->
+<div id="firebase-modal" class="modal-backdrop">
+    <div class="modal-sheet">
+        <div class="modal-header-title">🔥 مزامنة Firebase السحابية</div>
+        <form onsubmit="saveFirebaseConfig(event)" style="display:flex; flex-direction:column; gap:10px;">
+            <div class="field">
+                <label>Firebase Project ID</label>
+                <input type="text" id="fb-project-id" placeholder="مثال: mohammed-erp-12345">
+            </div>
+            <div class="field">
+                <label>Firebase Web API Key</label>
+                <input type="text" id="fb-api-key" placeholder="مثال: AIzaSy...">
+            </div>
+            <div class="switch-row">
+                <span>تفعيل المزامنة السحابية التلقائية</span>
+                <button type="button" class="switch-toggle" id="sw-fb-enabled" onclick="toggleFirebaseEnabled()"></button>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="submit" class="btn btn-teal" style="flex:1;">حفظ الإعدادات</button>
+                <button type="button" class="btn btn-green" onclick="pushToFirebase(true)">⬆️ رفع للسحابة</button>
+                <button type="button" class="btn btn-slate" onclick="syncFromFirebase(true)">⬇️ جلب من السحابة</button>
+            </div>
+        </form>
+        <div id="fb-status-msg" style="margin-top:10px; font-size:12px; color:var(--muted); text-align:center;"></div>
+        <div class="modal-footer-btns">
+            <button type="button" class="btn btn-outline" onclick="closeFirebaseModal()">🔙 رجوع / إغلاق</button>
+        </div>
+    </div>
+</div>
+
+<!-- نافذة إدارة وتبديل الفروع -->
+<div id="branches-modal" class="modal-backdrop">
+    <div class="modal-sheet">
+        <div class="modal-header-title">🏢 الفروع وإدارتها</div>
+
+        <form onsubmit="addNewBranch(event)" data-perm="manageBranches" style="display:flex; gap:8px; margin-bottom:14px;">
+            <input type="text" id="new-branch-name" placeholder="اسم الفرع الجديد (مثال: فرع رقم ٢)" required style="flex:1; padding:8px; border:1px solid var(--erp-border); border-radius:4px; background:var(--table-bg); color:var(--text);">
+            <button type="submit" class="btn btn-teal">+ إضافة فرع</button>
+        </form>
+
+        <div id="branches-list-container"></div>
+
+        <div class="modal-footer-btns">
+            <button type="button" class="btn btn-outline" onclick="closeBranchesModal()">🔙 رجوع / إغلاق</button>
+        </div>
+    </div>
+</div>
+
+<!-- نافذة إضافة أيقونة جديدة -->
+<div id="add-icon-modal" class="modal-backdrop">
+    <div class="modal-sheet">
+        <div class="modal-header-title">إضافة أيقونة جديدة للصفحة الرئيسية</div>
+        <form onsubmit="saveNewHomeIcon(event)">
+            <div class="field" style="margin-bottom:12px;">
+                <label>اسم الأيقونة الجديدة</label>
+                <input type="text" id="new-icon-name" placeholder="مثال: الصندوق، العهد، الشحن..." required>
+            </div>
+            <div class="field" style="margin-bottom:12px;">
+                <label>اختر رمز / إيموجي للأيقونة</label>
+                <select id="new-icon-emoji">
+                    <option value="💰">💰 أموال / صندوق</option>
+                    <option value="📦">📦 طرود / مخزون</option>
+                    <option value="🚚">🚚 نقل / شحن</option>
+                    <option value="🏦">🏦 بنك / حسابات</option>
+                    <option value="📋">📋 عهد / مستندات</option>
+                    <option value="⚡">⚡ خدمات / فواتير</option>
+                    <option value="⭐">⭐ مخصص</option>
+                </select>
+            </div>
+            <div class="modal-footer-btns">
+                <button type="button" class="btn btn-outline" onclick="closeNewIconModal()">🔙 رجوع / إلغاء</button>
+                <button type="submit" class="btn btn-teal">إضافة الأيقونة</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- نافذة إضافة / تعديل حساب -->
+<div id="add-account-modal" class="modal-backdrop">
+    <div class="modal-sheet">
+        <div class="modal-header-title" id="acc-modal-title">إضافة حساب جديد</div>
+        <form id="account-form" onsubmit="saveAccountModal(event)">
+            <input type="hidden" id="acc-edit-id">
+            <input type="hidden" id="acc-category">
+            <input type="hidden" id="acc-custom-icon-id">
+
+            <div class="underline-input-row">
+                <span class="mic-icon">🎤</span>
+                <input type="text" id="acc-name" placeholder="ادخل الاسم" required>
+                <button type="button" class="contact-pick-btn" title="اختيار">👤</button>
+            </div>
+
+            <div class="underline-input-row">
+                <input type="text" id="acc-phone" placeholder="ادخل رقم التلفون">
+            </div>
+
+            <div class="underline-input-row">
+                <input type="text" id="acc-tax" placeholder="ادخل الرقم الضريبي">
+            </div>
+
+            <div class="switch-row">
+                <span>إضافة سقف مديونية للحساب</span>
+                <button type="button" class="switch-toggle" id="sw-credit-limit" onclick="toggleSwitch('sw-credit-limit', 'credit-limit-box')"></button>
+            </div>
+            <div id="credit-limit-box" style="display:none; margin-bottom:10px;">
+                <input type="number" step="0.01" id="acc-credit-limit" placeholder="قيمة سقف المديونية" style="width:100%; padding:7px; border:1px solid var(--erp-border); border-radius:4px;">
+            </div>
+
+            <div class="underline-input-row">
+                <span class="mic-icon">🎤</span>
+                <input type="text" id="acc-note" placeholder="اكتب ملاحظة">
+            </div>
+
+            <div class="field" style="margin-bottom:12px;">
+                <label style="color:var(--muted); font-size:12px;">الصندوق النقدي الافتراضي</label>
+                <select id="acc-cashbox" style="padding:8px; border:1px solid var(--erp-border); border-radius:5px; font-weight:700;">
+                    <option value="auto">تلقائي (حسب الحساب الرئيسي / النظام)</option>
+                    <option value="cash">الصندوق الرئيسي</option>
+                    <option value="bank">حساب البنك</option>
+                </select>
+            </div>
+
+            <div class="option-box">
+                <div class="option-box-title">طريقة ارسال الرسائل</div>
+                <div class="option-choices">
+                    <label><input type="radio" name="msg-method" value="sms" checked> SMS</label>
+                    <label><input type="radio" name="msg-method" value="whatsapp"> واتساب</label>
+                </div>
+            </div>
+
+            <div class="option-box">
+                <div class="option-box-title">ارسال الرسائل</div>
+                <div class="option-choices">
+                    <label><input type="radio" name="msg-timing" value="auto"> تلقائي</label>
+                    <label><input type="radio" name="msg-timing" value="confirm"> بعد التأكيد</label>
+                    <label><input type="radio" name="msg-timing" value="none" checked> لا ترسل</label>
+                </div>
+            </div>
+
+            <div class="switch-row">
+                <span>إضافة رصيد افتتاحي او رصيد سابق</span>
+                <button type="button" class="switch-toggle" id="sw-opening" onclick="toggleSwitch('sw-opening', 'opening-box')"></button>
+            </div>
+            <div id="opening-box" style="display:none; margin-bottom:10px; gap:8px;">
+                <input type="number" step="0.01" id="acc-opening-amt" placeholder="المبلغ الافتتاحي" style="flex:1; padding:7px; border:1px solid var(--erp-border); border-radius:4px;">
+                <select id="acc-opening-side" style="padding:7px; border:1px solid var(--erp-border); border-radius:4px;">
+                    <option value="debit">عليه (مدين)</option>
+                    <option value="credit">له (دائن)</option>
+                </select>
+            </div>
+
+            <div class="modal-footer-btns">
+                <button type="button" class="btn btn-outline" onclick="closeAccountModal()">🔙 رجوع / الغاء</button>
+                <button type="submit" class="btn btn-teal">حفظ</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- نافذة طباعة الفاتورة الرسمية -->
+<div id="invoice-print-modal" class="modal-backdrop">
+    <div class="print-doc-sheet printable-area" id="inv-print-area">
+        <div class="doc-toolbar no-print">
+            <strong>معاينة طباعة الفاتورة</strong>
+            <div style="display:flex; gap:8px;">
+                <button class="btn btn-teal" onclick="window.print()">🖨️ طباعة الآن</button>
+                <button class="btn btn-red" onclick="closeInvPrintModal()">🔙 رجوع / إغلاق</button>
+            </div>
+        </div>
+
+        <div class="doc-header-box">
+            <div class="doc-header-ar">
+                <div>نظام محمد الخاص - <span id="p-inv-branch">الفرع الرئيسي</span></div>
+                <div>الإدارة المالية والمبيعات</div>
+                <div style="font-size:11.5px; color:#444;">تطوير المهندس / ابراهيم الكامل</div>
+            </div>
+            <div class="doc-header-en">
+                <div>MOHAMMED SPECIAL SYSTEM</div>
+                <div>BRANCH MANAGEMENT</div>
+            </div>
+        </div>
+
+        <div class="doc-center-title" id="p-inv-title">فاتورة المبيعات</div>
+
+        <div class="doc-meta-box">
+            <div class="doc-meta-grid">
+                <div>رقم الفاتورة : <span id="p-inv-num"></span></div>
+                <div>نوع الفاتورة : <span id="p-inv-pay"></span></div>
+                <div>التاريخ : <span id="p-inv-date"></span></div>
+                <div>رقم المرجع : <span id="p-inv-ref"></span></div>
+            </div>
+            <div style="text-align:left; font-size:12px; font-weight:800; margin-top:4px;">
+                العملة : <span id="p-inv-curr">SAR</span>
+            </div>
+            <div class="doc-party-line">
+                <span id="p-inv-party-label">اسم العميل</span> : <span id="p-inv-party"></span>
+            </div>
+            <div id="p-inv-note-line" style="text-align:center; font-size:13px; font-weight:700; margin-top:5px;"></div>
+        </div>
+
+        <table class="doc-table">
+            <thead>
+                <tr>
+                    <th>رقم الصنف</th>
+                    <th>اسم الصنف</th>
+                    <th>الوحدة</th>
+                    <th>مخزن</th>
+                    <th>الكمية</th>
+                    <th>ك. المجاني</th>
+                    <th>السعر</th>
+                    <th>الإجمالي</th>
+                </tr>
+            </thead>
+            <tbody id="p-inv-tbody"></tbody>
+        </table>
+
+        <table class="doc-totals-table">
+            <tr>
+                <td style="width:45%; text-align:right;" id="p-inv-words" rowspan="3"></td>
+                <td style="width:20%; text-align:center;">الإجمالي :</td>
+                <td style="width:15%; text-align:center;" id="p-inv-tot-qty"></td>
+                <td style="width:20%; text-align:left;" id="p-inv-sub"></td>
+            </tr>
+            <tr>
+                <td style="text-align:center;">الخصم :</td>
+                <td></td>
+                <td style="text-align:left;" id="p-inv-disc"></td>
+            </tr>
+            <tr>
+                <td style="text-align:center; background:#eef4f8;">الصافي المستحق :</td>
+                <td style="background:#eef4f8;"></td>
+                <td style="text-align:left; background:#eef4f8;" id="p-inv-net"></td>
+            </tr>
+        </table>
+
+        <div class="doc-signatures">
+            <div>العميل</div>
+            <div>المحاسب</div>
+            <div>مندوب المبيعات</div>
+            <div>المخازن</div>
+            <div>مدير الحسابات</div>
+            <div>مدير المبيعات</div>
+        </div>
+    </div>
+</div>
+
+<!-- نافذة طباعة كشف الحساب الرسمي -->
+<div id="statement-modal" class="modal-backdrop">
+    <div class="print-doc-sheet printable-area">
+        <div class="doc-toolbar no-print">
+            <strong>معاينة طباعة كشف الحساب</strong>
+            <div style="display:flex; gap:8px;">
+                <button class="btn btn-teal" onclick="window.print()">🖨️ طباعة الكشف</button>
+                <button class="btn btn-red" onclick="closeStatementModal()">🔙 رجوع / إغلاق</button>
+            </div>
+        </div>
+
+        <div class="doc-header-box">
+            <div class="doc-header-ar">
+                <div>نظام محمد الخاص - <span id="st-branch-name">الفرع الرئيسي</span></div>
+                <div>قسم الحسابات والمراجعة</div>
+                <div style="font-size:11.5px; color:#444;">تطوير المهندس / ابراهيم الكامل</div>
+            </div>
+            <div class="doc-header-en">
+                <div>MOHAMMED SPECIAL SYSTEM</div>
+                <div>ACCOUNT STATEMENT</div>
+            </div>
+        </div>
+
+        <div class="doc-center-title">كشف حساب تفصيلي</div>
+
+        <div class="doc-meta-box">
+            <div class="doc-meta-grid" style="grid-template-columns: repeat(3, 1fr);">
+                <div>اسم الحساب : <span id="st-acc-name"></span></div>
+                <div>رقم الهاتف : <span id="st-acc-phone"></span></div>
+                <div>تاريخ الطباعة : <span id="st-print-date"></span></div>
+            </div>
+        </div>
+
+        <table class="doc-table">
+            <thead>
+                <tr>
+                    <th>التاريخ</th>
+                    <th>المستند</th>
+                    <th>البيان</th>
+                    <th>مدين (عليه)</th>
+                    <th>دائن (له)</th>
+                    <th>الرصيد</th>
+                </tr>
+            </thead>
+            <tbody id="st-tbody"></tbody>
+        </table>
+
+        <table class="doc-totals-table">
+            <tr>
+                <td style="width:55%; text-align:right;" id="st-words"></td>
+                <td style="width:22%; text-align:center; background:#eef4f8;">الرصيد النهائي :</td>
+                <td style="width:23%; text-align:left; background:#eef4f8;" id="st-final"></td>
+            </tr>
+        </table>
+
+        <div class="doc-signatures" style="grid-template-columns: repeat(4, 1fr);">
+            <div>صاحب الحساب</div>
+            <div>المحاسب</div>
+            <div>المراجع</div>
+            <div>مدير الحسابات</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let currentSection = 'sec-home';
+    let activeCustomIconId = null;
+
+    function allPermissionsMap() {
+        return {
+            allBranches: true,
+            allowedBranches: [],
+            viewStatements: true,
+            manageAccounts: true,
+            manageInvoices: true,
+            manageJournal: true,
+            manageWarehouses: true,
+            manageBranches: true,
+            manageUsers: true,
+            manageSync: true
+        };
+    }
+
+    function createEmptyBranchData() {
+        return {
+            allowZeroSale: false,
+            customers: [
+                { id: 'c_' + Math.random().toString(36).slice(2,7), name: 'عميل 1', phone: '0500000001', tax: '', creditLimit: 0, note: '', cashbox: 'auto', msgMethod: 'sms', msgTiming: 'none', openingAmt: 0, openingSide: 'debit' }
+            ],
+            suppliers: [
+                { id: 's_' + Math.random().toString(36).slice(2,7), name: 'مورد 1', phone: '0550000001', tax: '', creditLimit: 0, note: '', cashbox: 'auto', msgMethod: 'sms', msgTiming: 'none', openingAmt: 0, openingSide: 'credit' }
+            ],
+            employees: [
+                { id: 'e_' + Math.random().toString(36).slice(2,7), name: 'موظف 1', phone: '0560000001', tax: '', creditLimit: 0, note: 'راتب شهري', cashbox: 'auto', msgMethod: 'sms', msgTiming: 'none', openingAmt: 0, openingSide: 'credit' }
+            ],
+            warehouses: [
+                { id: 'w_' + Math.random().toString(36).slice(2,7), name: '1', loc: 'المخزن الرئيسي' }
+            ],
+            items: [
+                { id: 'i_' + Math.random().toString(36).slice(2,7), code: '63.D.1', name: 'ديزل', unit: 'لتر', whId: 'w1', qty: 5000, buyPrice: 1.50, sellPrice: 1.82 }
+            ],
+            invoices: [],
+            journals: [],
+            customIcons: []
+        };
+    }
+
+    function loadInitialStore() {
+        const saved = JSON.parse(localStorage.getItem('mohammed_special_erp_fb_v2'));
+        if (saved && saved.branches && saved.activeBranchId) {
+            saved.firebase = saved.firebase || {};
+            if (!saved.firebase.projectId) saved.firebase.projectId = 'enh-soft-erp';
+            if (!saved.firebase.apiKey) saved.firebase.apiKey = 'AIzaSyBuO6htxDAKg-U2_0ZFGtwZS57Qo51gHhY';
+            if (saved.firebase.enabled === undefined) saved.firebase.enabled = true;
+            return saved;
+        }
+        const prev = JSON.parse(localStorage.getItem('mohammed_special_erp_fb_v1'));
+        const branches = (prev && prev.branches && prev.branches.length)
+            ? prev.branches
+            : [{ id: 'branch_main', name: 'الفرع الرئيسي', data: createEmptyBranchData() }];
+
+        return {
+            darkMode: !!(prev && prev.darkMode),
+            activeBranchId: (prev && prev.activeBranchId) || branches[0].id,
+            branches,
+            users: [
+                { id: 'u_admin', username: 'admin', password: '1234', perms: allPermissionsMap() }
+            ],
+            currentUser: null,
+            firebase: (() => {
+                const rawFb = (prev && prev.firebase) || {};
+                const defaultProjectId = 'enh-soft-erp';
+                const defaultApiKey = 'AIzaSyBuO6htxDAKg-U2_0ZFGtwZS57Qo51gHhY';
+                return {
+                    enabled: rawFb.enabled !== undefined ? !!rawFb.enabled : true,
+                    projectId: (rawFb.projectId && rawFb.projectId.trim()) ? rawFb.projectId.trim() : defaultProjectId,
+                    apiKey: (rawFb.apiKey && rawFb.apiKey.trim()) ? rawFb.apiKey.trim() : defaultApiKey
+                };
+            })()
+        };
+    }
+
+    let store = loadInitialStore();
+    let db = getActiveBranch().data;
+
+    let draftPerms = {
+        allBranches: false,
+        allowedBranches: [],
+        viewStatements: true,
+        manageAccounts: false,
+        manageInvoices: false,
+        manageJournal: false,
+        manageWarehouses: false,
+        manageBranches: false,
+        manageUsers: false,
+        manageSync: false
     };
 
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
-    const recordsRef = collection(db, "enh_soft_records");
-
-    const descInput = document.getElementById("descInput");
-    const typeInput = document.getElementById("typeInput");
-    const amountInput = document.getElementById("amountInput");
-    const saveBtn = document.getElementById("saveBtn");
-    const msgBox = document.getElementById("msgBox");
-    const recordsBody = document.getElementById("recordsBody");
-    const syncStatus = document.getElementById("syncStatus");
-
-    let localRecords = JSON.parse(localStorage.getItem("enh_soft_records_cache") || "[]");
-
-    function renderRecords(list) {
-      if (!list || list.length === 0) {
-        recordsBody.innerHTML = '<tr><td colspan="3" style="text-align:center; color:#9ca3af;">لا توجد قيود مسجلة بعد</td></tr>';
-        return;
-      }
-      recordsBody.innerHTML = list.map(item => `
-        <tr>
-          <td>${escapeHtml(item.desc || "")}</td>
-          <td>${escapeHtml(item.type || "")}</td>
-          <td>${Number(item.amount || 0).toFixed(2)}</td>
-        </tr>
-      `).join("");
+    function getCurrentUser() {
+        return store.users.find(u => u.id === store.currentUser) || null;
     }
 
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+    function hasPerm(permKey) {
+        const u = getCurrentUser();
+        if (!u) return true;
+        if (u.id === 'u_admin') return true;
+        return !!(u.perms && u.perms[permKey]);
     }
 
-    async function loadRecords() {
-      renderRecords(localRecords);
-      try {
-        const q = query(recordsRef, orderBy("createdAt", "desc"));
-        const snap = await getDocs(q);
-        const cloudList = [];
-        snap.forEach(doc => cloudList.push(doc.data()));
-        if (cloudList.length > 0) {
-          localRecords = cloudList;
-          localStorage.setItem("enh_soft_records_cache", JSON.stringify(localRecords));
-          renderRecords(localRecords);
+    function getAllowedBranches() {
+        const u = getCurrentUser();
+        if (!u || u.id === 'u_admin' || (u.perms && u.perms.allBranches)) {
+            return store.branches;
         }
-        syncStatus.textContent = "Firebase: متصل";
-      } catch (e) {
-        syncStatus.textContent = "وضع محلي نشط";
-      }
+        const allowedIds = (u.perms && u.perms.allowedBranches) || [];
+        return store.branches.filter(b => allowedIds.includes(b.id));
     }
 
-    saveBtn.addEventListener("click", async () => {
-      const desc = descInput.value.trim();
-      const type = typeInput.value;
-      const amount = parseFloat(amountInput.value);
-
-      if (!desc || isNaN(amount)) {
-        msgBox.textContent = "يرجى إدخال البيان والمبلغ بشكل صحيح";
-        return;
-      }
-
-      const entry = {
-        desc,
-        type,
-        amount,
-        createdAt: Date.now()
-      };
-
-      localRecords.unshift(entry);
-      localStorage.setItem("enh_soft_records_cache", JSON.stringify(localRecords));
-      renderRecords(localRecords);
-
-      descInput.value = "";
-      amountInput.value = "";
-      msgBox.textContent = "تم الحفظ محلياً وجاري المزامنة...";
-
-      try {
-        await addDoc(recordsRef, entry);
-        msgBox.textContent = "تم الحفظ والمزامنة بنجاح";
-        syncStatus.textContent = "Firebase: متصل";
-      } catch (e) {
-        msgBox.textContent = "تم الحفظ محلياً (سيتم المزامنة عند توفر الاتصال)";
-      }
-    });
-
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./manifest.json").catch(() => {});
-      });
+    function ensureUserBranchValid() {
+        const allowed = getAllowedBranches();
+        if (!allowed.length) return;
+        if (!allowed.some(b => b.id === store.activeBranchId)) {
+            store.activeBranchId = allowed[0].id;
+            syncBranchReference();
+        }
     }
 
-    loadRecords();
-  </script>
+    function applyPermissionsToUI() {
+        const u = getCurrentUser();
+        if (!u) return;
+        document.querySelectorAll('[data-perm]').forEach(el => {
+            const key = el.getAttribute('data-perm');
+            el.style.display = hasPerm(key) ? '' : 'none';
+        });
+        const permCount = Object.entries(u.perms || {})
+            .filter(([k, v]) => typeof v === 'boolean' && v).length;
+        document.getElementById('sidebar-user-name').innerText = u.username;
+        document.getElementById('sidebar-user-role').innerText = u.id === 'u_admin' ? 'مدير النظام (صلاحيات كاملة)' : `مستخدم مخصص (${permCount} صلاحيات مفعلة)`;
+        document.getElementById('ribbon-user-badge').innerText = u.username;
+    }
+
+    function handleLogin(e) {
+        e.preventDefault();
+        const username = document.getElementById('login-username').value.trim();
+        const password = document.getElementById('login-password').value;
+        const found = store.users.find(u => u.username === username && u.password === password);
+        if (!found) {
+            alert('اسم المستخدم أو كلمة المرور غير صحيحة.');
+            return;
+        }
+        store.currentUser = found.id;
+        ensureUserBranchValid();
+        persist();
+        showAppShell();
+    }
+
+    function logoutUser() {
+        store.currentUser = null;
+        localStorage.setItem('mohammed_special_erp_fb_v2', JSON.stringify(store));
+        document.getElementById('app-shell').style.display = 'none';
+        document.getElementById('login-screen').style.display = 'flex';
+        document.getElementById('login-password').value = '';
+    }
+
+    function showAppShell() {
+        const u = getCurrentUser();
+        if (!u) {
+            document.getElementById('app-shell').style.display = 'none';
+            document.getElementById('login-screen').style.display = 'flex';
+            return;
+        }
+        ensureUserBranchValid();
+        document.getElementById('login-screen').style.display = 'none';
+        document.getElementById('app-shell').style.display = 'block';
+        applyPermissionsToUI();
+        openSection('sec-home');
+    }
+
+    function resetDraftPerms() {
+        const defaultBranch = store.branches[0] ? [store.branches[0].id] : [];
+        draftPerms = {
+            allBranches: false,
+            allowedBranches: defaultBranch,
+            viewStatements: true,
+            manageAccounts: false,
+            manageInvoices: false,
+            manageJournal: false,
+            manageWarehouses: false,
+            manageBranches: false,
+            manageUsers: false,
+            manageSync: false
+        };
+        syncDraftPermSwitches();
+    }
+
+    function syncDraftPermSwitches() {
+        ['allBranches','viewStatements','manageAccounts','manageInvoices','manageJournal','manageWarehouses','manageBranches','manageUsers','manageSync'].forEach(k => {
+            const btn = document.getElementById('perm-draft-' + k);
+            if (btn) btn.classList.toggle('on', !!draftPerms[k]);
+        });
+        renderDraftBranchChips();
+    }
+
+    function toggleDraftPerm(key) {
+        draftPerms[key] = !draftPerms[key];
+        syncDraftPermSwitches();
+    }
+
+    function toggleDraftBranchId(branchId) {
+        if (draftPerms.allBranches) return;
+        if (draftPerms.allowedBranches.includes(branchId)) {
+            draftPerms.allowedBranches = draftPerms.allowedBranches.filter(id => id !== branchId);
+        } else {
+            draftPerms.allowedBranches.push(branchId);
+        }
+        renderDraftBranchChips();
+    }
+
+    function renderDraftBranchChips() {
+        const wrap = document.getElementById('draft-branches-chips');
+        wrap.innerHTML = '';
+        store.branches.forEach(b => {
+            const isSel = draftPerms.allBranches || draftPerms.allowedBranches.includes(b.id);
+            const chip = document.createElement('button');
+            chip.type = 'button';
+            chip.className = 'branch-chip-btn ' + (isSel ? 'active' : '');
+            chip.innerText = b.name;
+            chip.onclick = () => toggleDraftBranchId(b.id);
+            wrap.appendChild(chip);
+        });
+    }
+
+    function openUsersModal() {
+        if (!hasPerm('manageUsers')) { alert('ليس لديك صلاحية إدارة المستخدمين.'); return; }
+        document.getElementById('u-name').value = '';
+        document.getElementById('u-pass').value = '';
+        resetDraftPerms();
+        renderUsersList();
+        document.getElementById('users-modal').classList.add('open');
+    }
+
+    function closeUsersModal() {
+        document.getElementById('users-modal').classList.remove('open');
+    }
+
+    function addUserAccount(e) {
+        e.preventDefault();
+        const username = document.getElementById('u-name').value.trim();
+        const password = document.getElementById('u-pass').value;
+        if (store.users.some(u => u.username === username)) {
+            alert('اسم المستخدم موجود مسبقاً.');
+            return;
+        }
+        store.users.push({
+            id: 'u_' + Date.now(),
+            username,
+            password,
+            perms: JSON.parse(JSON.stringify(draftPerms))
+        });
+        persist();
+        renderUsersList();
+        document.getElementById('u-name').value = '';
+        document.getElementById('u-pass').value = '';
+        resetDraftPerms();
+    }
+
+    function changeUserPassword(userId) {
+        const u = store.users.find(x => x.id === userId);
+        if (!u) return;
+        const newPass = prompt(`أدخل كلمة المرور الجديدة للمستخدم (${u.username}):`);
+        if (newPass === null) return;
+        const trimmed = newPass.trim();
+        if (!trimmed) {
+            alert('لا يمكن أن تكون كلمة المرور فارغة.');
+            return;
+        }
+        u.password = trimmed;
+        persist();
+        renderUsersList();
+        alert(`تم تحديث كلمة المرور للمستخدم (${u.username}) بنجاح.`);
+    }
+
+    function toggleExistingUserPerm(userId, permKey) {
+        const u = store.users.find(x => x.id === userId);
+        if (!u || u.id === 'u_admin') return;
+        u.perms = u.perms || allPermissionsMap();
+        u.perms[permKey] = !u.perms[permKey];
+        persist();
+        renderUsersList();
+    }
+
+    function toggleExistingUserBranch(userId, branchId) {
+        const u = store.users.find(x => x.id === userId);
+        if (!u || u.id === 'u_admin') return;
+        u.perms = u.perms || allPermissionsMap();
+        if (u.perms.allBranches) return;
+        u.perms.allowedBranches = u.perms.allowedBranches || [];
+        if (u.perms.allowedBranches.includes(branchId)) {
+            u.perms.allowedBranches = u.perms.allowedBranches.filter(id => id !== branchId);
+        } else {
+            u.perms.allowedBranches.push(branchId);
+        }
+        persist();
+        renderUsersList();
+    }
+
+    function deleteUserAccount(userId) {
+        if (userId === 'u_admin') {
+            alert('لا يمكن حذف حساب المدير الأساسي.');
+            return;
+        }
+        store.users = store.users.filter(u => u.id !== userId);
+        persist();
+        renderUsersList();
+    }
+
+    const permLabelsList = [
+        ['allBranches', 'كل الفروع'],
+        ['viewStatements', 'كشوفات'],
+        ['manageAccounts', 'حسابات'],
+        ['manageInvoices', 'فواتير'],
+        ['manageJournal', 'قيود/سندات'],
+        ['manageWarehouses', 'مخازن'],
+        ['manageBranches', 'إدارة فروع'],
+        ['manageUsers', 'مستخدمين'],
+        ['manageSync', 'مزامنة']
+    ];
+
+    function renderUsersList() {
+        const box = document.getElementById('users-list-container');
+        box.innerHTML = '';
+        store.users.forEach(u => {
+            const p = u.perms || allPermissionsMap();
+            let buttonsHtml = '';
+            if (u.id !== 'u_admin') {
+                buttonsHtml = permLabelsList.map(([k, lbl]) => {
+                    const active = !!p[k];
+                    return `<button type="button" class="branch-chip-btn ${active ? 'active' : ''}" onclick="toggleExistingUserPerm('${u.id}', '${k}')">${active ? '✓' : '+'} ${lbl}</button>`;
+                }).join('');
+
+                if (!p.allBranches) {
+                    const branchButtons = store.branches.map(b => {
+                        const hasB = (p.allowedBranches || []).includes(b.id);
+                        return `<button type="button" class="branch-chip-btn ${hasB ? 'active' : ''}" onclick="toggleExistingUserBranch('${u.id}', '${b.id}')">فرع: ${b.name}</button>`;
+                    }).join('');
+                    buttonsHtml += `<div class="branch-toggle-grid" style="margin-top:6px;">${branchButtons}</div>`;
+                }
+            }
+
+            box.innerHTML += `
+                <div class="perm-box">
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:6px;">
+                        <div>
+                            <strong>${u.username}</strong>
+                            <span style="font-size:11.5px; color:var(--muted);">(${u.id === 'u_admin' ? 'مدير كامل • ' : ''}كلمة المرور: ${u.password})</span>
+                        </div>
+                        <div style="display:flex; gap:6px;">
+                            <button type="button" class="btn btn-teal btn-sm" onclick="changeUserPassword('${u.id}')">🔑 تغيير كلمة المرور</button>
+                            ${u.id !== 'u_admin' ? `<button type="button" class="btn btn-red btn-sm" onclick="deleteUserAccount('${u.id}')">حذف</button>` : ''}
+                        </div>
+                    </div>
+                    ${u.id !== 'u_admin' ? `<div class="branch-toggle-grid">${buttonsHtml}</div>` : ''}
+                </div>`;
+        });
+    }
+
+    function openFirebaseModal() {
+        if (!hasPerm('manageSync')) { alert('ليس لديك صلاحية مزامنة Firebase.'); return; }
+        document.getElementById('fb-project-id').value = store.firebase.projectId || '';
+        document.getElementById('fb-api-key').value = store.firebase.apiKey || '';
+        document.getElementById('sw-fb-enabled').classList.toggle('on', !!store.firebase.enabled);
+        document.getElementById('fb-status-msg').innerText = store.firebase.enabled ? 'المزامنة السحابية مفعلة' : 'العمل محلي حالياً';
+        document.getElementById('firebase-modal').classList.add('open');
+    }
+
+    function closeFirebaseModal() {
+        document.getElementById('firebase-modal').classList.remove('open');
+    }
+
+    function toggleFirebaseEnabled() {
+        store.firebase.enabled = !store.firebase.enabled;
+        document.getElementById('sw-fb-enabled').classList.toggle('on', !!store.firebase.enabled);
+    }
+
+    function saveFirebaseConfig(e) {
+        e.preventDefault();
+        store.firebase.projectId = document.getElementById('fb-project-id').value.trim();
+        store.firebase.apiKey = document.getElementById('fb-api-key').value.trim();
+        persist();
+        document.getElementById('fb-status-msg').innerText = 'تم حفظ إعدادات Firebase.';
+    }
+
+    function getFirestoreDocUrl() {
+        const pid = (store.firebase.projectId || '').trim();
+        const key = (store.firebase.apiKey || '').trim();
+        if (!pid || !key) return null;
+        return `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(pid)}/databases/(default)/documents/mohammed_erp/main_store?key=${encodeURIComponent(key)}`;
+    }
+
+    async function pushToFirebase(showAlert = false) {
+        const url = getFirestoreDocUrl();
+        if (!url) {
+            if (showAlert) alert('يرجى إدخال Project ID و API Key الخاص بـ Firebase أولاً.');
+            return;
+        }
+        try {
+            const payload = {
+                fields: {
+                    snapshot: { stringValue: JSON.stringify({ branches: store.branches, activeBranchId: store.activeBranchId, users: store.users }) },
+                    updatedAt: { stringValue: new Date().toISOString() }
+                }
+            };
+            const res = await fetch(url, {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            if (showAlert) alert('تمت مزامنة البيانات ورفعها إلى Firebase بنجاح.');
+        } catch (err) {
+            if (showAlert) alert('تعذر الرفع إلى Firebase، تأكد من إعدادات المشروع وقواعد Firestore.');
+        }
+    }
+
+    async function syncFromFirebase(showAlert = false) {
+        const url = getFirestoreDocUrl();
+        if (!url) {
+            if (showAlert) alert('يرجى إدخال Project ID و API Key الخاص بـ Firebase أولاً.');
+            return;
+        }
+        try {
+            const res = await fetch(url);
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            const data = await res.json();
+            const rawSnap = data?.fields?.snapshot?.stringValue;
+            if (rawSnap) {
+                const parsed = JSON.parse(rawSnap);
+                const prevUser = store.currentUser;
+                store.branches = parsed.branches || store.branches;
+                store.activeBranchId = parsed.activeBranchId || store.activeBranchId;
+                store.users = parsed.users || store.users;
+                store.currentUser = prevUser;
+                ensureUserBranchValid();
+                syncBranchReference();
+                localStorage.setItem('mohammed_special_erp_fb_v2', JSON.stringify(store));
+                renderAll();
+                if (showAlert) alert('تم تحديث البيانات من Firebase بنجاح.');
+            }
+        } catch (err) {
+            if (showAlert) alert('تعذر جلب البيانات من Firebase.');
+        }
+    }
+
+    function getActiveBranch() {
+        const allowed = getAllowedBranches();
+        let b = allowed.find(x => x.id === store.activeBranchId) || allowed[0] || store.branches[0];
+        store.activeBranchId = b.id;
+        return b;
+    }
+
+    function syncBranchReference() {
+        db = getActiveBranch().data;
+        if (!db.warehouses || !db.warehouses.length) {
+            db.warehouses = [{ id: 'w_' + Date.now(), name: '1', loc: 'المخزن الرئيسي' }];
+        }
+        if (db.items && db.items.length) {
+            const firstWhId = db.warehouses[0].id;
+            db.items.forEach(it => {
+                if (!db.warehouses.some(w => w.id === it.whId)) it.whId = firstWhId;
+            });
+        }
+    }
+
+    function openBranchesModal() {
+        document.getElementById('new-branch-name').value = '';
+        renderBranchesList();
+        document.getElementById('branches-modal').classList.add('open');
+    }
+
+    function closeBranchesModal() {
+        document.getElementById('branches-modal').classList.remove('open');
+    }
+
+    function addNewBranch(e) {
+        e.preventDefault();
+        if (!hasPerm('manageBranches')) { alert('ليس لديك صلاحية إضافة فرع.'); return; }
+        const name = document.getElementById('new-branch-name').value.trim();
+        if (!name) return;
+        const newBranch = {
+            id: 'branch_' + Date.now(),
+            name,
+            data: createEmptyBranchData()
+        };
+        store.branches.push(newBranch);
+        store.activeBranchId = newBranch.id;
+        syncBranchReference();
+        currentSection = 'sec-home';
+        closeBranchesModal();
+        persist();
+    }
+
+    function switchBranch(branchId) {
+        const allowed = getAllowedBranches();
+        if (!allowed.some(b => b.id === branchId)) {
+            alert('ليس لديك صلاحية الدخول إلى هذا الفرع.');
+            return;
+        }
+        store.activeBranchId = branchId;
+        syncBranchReference();
+        currentSection = 'sec-home';
+        activeCustomIconId = null;
+        closeBranchesModal();
+        openSection('sec-home');
+    }
+
+    function deleteBranch(branchId) {
+        if (!hasPerm('manageBranches')) { alert('ليس لديك صلاحية حذف فرع.'); return; }
+        if (store.branches.length <= 1) {
+            alert('يجب أن يبقى فرع واحد على الأقل في النظام.');
+            return;
+        }
+        if (confirm('هل أنت متأكد من حذف هذا الفرع وجميع حساباته وفواتيره؟')) {
+            store.branches = store.branches.filter(b => b.id !== branchId);
+            if (store.activeBranchId === branchId) {
+                store.activeBranchId = store.branches[0].id;
+            }
+            syncBranchReference();
+            persist();
+            renderBranchesList();
+        }
+    }
+
+    function renderBranchesList() {
+        const container = document.getElementById('branches-list-container');
+        container.innerHTML = '';
+        const allowed = getAllowedBranches();
+        allowed.forEach(b => {
+            const isCurrent = b.id === store.activeBranchId;
+            const cCount = (b.data.customers || []).length;
+            const invCount = (b.data.invoices || []).length;
+            container.innerHTML += `
+                <div class="branch-item-card">
+                    <div>
+                        <div style="font-weight:800; font-size:14px;">${b.name} ${isCurrent ? '<span class="branch-active-badge">نشط حالياً</span>' : ''}</div>
+                        <div style="font-size:11.5px; color:var(--muted);">العملاء: ${cCount} | الفواتير: ${invCount}</div>
+                    </div>
+                    <div style="display:flex; gap:6px;">
+                        ${!isCurrent ? `<button type="button" class="btn btn-teal btn-sm" onclick="switchBranch('${b.id}')">دخول الفرع</button>` : ''}
+                        ${(hasPerm('manageBranches') && store.branches.length > 1) ? `<button type="button" class="btn btn-red btn-sm" onclick="deleteBranch('${b.id}')">حذف</button>` : ''}
+                    </div>
+                </div>`;
+        });
+    }
+
+    const systemHiddenAccounts = [
+        { id: 'acc_cash', name: 'الصندوق الرئيسي', sub: 'حساب نقدي رئيسي' },
+        { id: 'acc_bank', name: 'حساب البنك', sub: 'حساب بنكي' },
+        { id: 'acc_exp', name: 'الصرفيات / المصروفات', sub: 'مصروفات عامة' },
+        { id: 'acc_rev', name: 'إيرادات متنوعة', sub: 'إيرادات أخرى' }
+    ];
+
+    function persist() {
+        localStorage.setItem('mohammed_special_erp_fb_v2', JSON.stringify(store));
+        renderAll();
+        if (store.firebase && store.firebase.enabled) {
+            pushToFirebase(false);
+        }
+    }
+
+    function applyTheme() {
+        if (store.darkMode) {
+            document.body.classList.add('dark-mode');
+            document.getElementById('dark-mode-label').innerText = '☀️ تفعيل الوضع الفاتح';
+        } else {
+            document.body.classList.remove('dark-mode');
+            document.getElementById('dark-mode-label').innerText = '🌙 تفعيل الوضع الداكن';
+        }
+    }
+
+    function toggleDarkMode() {
+        store.darkMode = !store.darkMode;
+        applyTheme();
+        persist();
+    }
+
+    function toggleAllowZeroSale() {
+        if (!hasPerm('manageInvoices')) return;
+        db.allowZeroSale = !db.allowZeroSale;
+        persist();
+    }
+
+    function toggleSidebar() {
+        renderSidebarHiddenAccounts();
+        applyPermissionsToUI();
+        document.getElementById('sidebar-overlay').classList.add('open');
+        document.getElementById('sidebar-drawer').classList.add('open');
+    }
+
+    function closeSidebar() {
+        document.getElementById('sidebar-overlay').classList.remove('open');
+        document.getElementById('sidebar-drawer').classList.remove('open');
+    }
+
+    function getInvoiceTypeLabel(type) {
+        const map = {
+            'sale': 'مبيعات',
+            'purchase': 'مشتريات',
+            'sale_return': 'مرتجع مبيعات',
+            'purchase_return': 'مرتجع مشتريات'
+        };
+        return map[type] || type;
+    }
+
+    function calcSystemAccountBalance(accId) {
+        let debit = 0, credit = 0;
+
+        db.invoices.forEach(inv => {
+            if (inv.payType === 'نقدي') {
+                const net = (inv.qty * inv.price) - (inv.discount || 0);
+                if (accId === 'acc_cash') {
+                    if (inv.type === 'sale' || inv.type === 'purchase_return') debit += net;
+                    if (inv.type === 'purchase' || inv.type === 'sale_return') credit += net;
+                }
+            }
+        });
+
+        db.journals.forEach(j => {
+            if (j.debit === accId) debit += parseFloat(j.amount) || 0;
+            if (j.credit === accId) credit += parseFloat(j.amount) || 0;
+        });
+
+        return { debit, credit, net: debit - credit };
+    }
+
+    function renderSidebarHiddenAccounts() {
+        const container = document.getElementById('sidebar-hidden-accounts');
+        container.innerHTML = '';
+        systemHiddenAccounts.forEach(acc => {
+            const bal = calcSystemAccountBalance(acc.id);
+            container.innerHTML += `
+                <div class="sidebar-acc-item" onclick="closeSidebar(); printSystemAccountStatement('${acc.id}', '${acc.name}');">
+                    <div>
+                        <div class="sidebar-acc-name">${acc.name}</div>
+                        <div class="sidebar-acc-sub">${acc.sub} (اضغط لكشف الحساب)</div>
+                    </div>
+                    <div class="sidebar-acc-bal ${bal.net < 0 ? 'neg' : ''}">${bal.net.toFixed(2)}</div>
+                </div>`;
+        });
+    }
+
+    function printSystemAccountStatement(accId, accName) {
+        if (!hasPerm('viewStatements')) { alert('ليس لديك صلاحية استعراض الكشوفات.'); return; }
+        document.getElementById('st-branch-name').innerText = getActiveBranch().name;
+        document.getElementById('st-acc-name').innerText = accName;
+        document.getElementById('st-acc-phone').innerText = '-';
+        document.getElementById('st-print-date').innerText = new Date().toLocaleDateString('en-GB');
+
+        const rows = [];
+        if (accId === 'acc_cash') {
+            db.invoices.forEach(inv => {
+                if (inv.payType === 'نقدي') {
+                    const net = (inv.qty * inv.price) - (inv.discount || 0);
+                    const isIn = (inv.type === 'sale' || inv.type === 'purchase_return');
+                    rows.push({
+                        date: inv.date,
+                        doc: `${getInvoiceTypeLabel(inv.type)} نقدي #${inv.num}`,
+                        note: inv.note || '',
+                        debit: isIn ? net : 0,
+                        credit: isIn ? 0 : net
+                    });
+                }
+            });
+        }
+
+        db.journals.forEach(j => {
+            if (j.debit === accId || j.credit === accId) {
+                rows.push({
+                    date: j.date,
+                    doc: `قيد / سند #${j.num}`,
+                    note: j.note || '',
+                    debit: j.debit === accId ? parseFloat(j.amount) : 0,
+                    credit: j.credit === accId ? parseFloat(j.amount) : 0
+                });
+            }
+        });
+
+        let running = 0;
+        const tbody = document.getElementById('st-tbody');
+        tbody.innerHTML = '';
+        rows.forEach(r => {
+            running += (r.debit - r.credit);
+            tbody.innerHTML += `
+                <tr>
+                    <td>${r.date}</td>
+                    <td>${r.doc}</td>
+                    <td style="text-align:right !important;">${r.note}</td>
+                    <td>${r.debit ? r.debit.toFixed(2) : '0.00'}</td>
+                    <td>${r.credit ? r.credit.toFixed(2) : '0.00'}</td>
+                    <td style="font-weight:800;">${running.toFixed(2)}</td>
+                </tr>`;
+        });
+
+        document.getElementById('st-final').innerText = running.toFixed(2);
+        document.getElementById('st-words').innerText = numberToArabicWords(running, 'SAR');
+        document.getElementById('statement-modal').classList.add('open');
+    }
+
+    function numberToArabicWords(num, currencyCode = 'SAR') {
+        const currNames = {
+            'SAR': ['ريال سعودي', 'هللة'],
+            'YER': ['ريال يمني', 'فلس'],
+            'USD': ['دولار أمريكي', 'سنت']
+        };
+        const [mainCurr, subCurr] = currNames[currencyCode] || ['ريال', 'هللة'];
+        const absVal = Math.abs(Number(num) || 0);
+        const intPart = Math.floor(absVal);
+        const fracPart = Math.round((absVal - intPart) * 100);
+
+        const ones = ['', 'واحد', 'اثنان', 'ثلاثة', 'أربعة', 'خمسة', 'ستة', 'سبعة', 'ثمانية', 'تسعة',
+                      'عشرة', 'أحد عشر', 'اثنا عشر', 'ثلاثة عشر', 'أربعة عشر', 'خمسة عشر', 'ستة عشر', 'سبعة عشر', 'ثمانية عشر', 'تسعة عشر'];
+        const tens = ['', '', 'عشرون', 'ثلاثون', 'أربعون', 'خمسون', 'ستون', 'سبعون', 'ثمانون', 'تسعون'];
+        const hundreds = ['', 'مائة', 'مائتان', 'ثلاثمائة', 'أربعمائة', 'خمسمائة', 'ستمائة', 'سبعمائة', 'ثمانمائة', 'تسعمائة'];
+
+        function convertBelow1000(n) {
+            if (n === 0) return '';
+            let parts = [];
+            const h = Math.floor(n / 100);
+            const rem = n % 100;
+            if (h > 0) parts.push(hundreds[h]);
+            if (rem > 0) {
+                if (rem < 20) parts.push(ones[rem]);
+                else {
+                    const t = Math.floor(rem / 10);
+                    const o = rem % 10;
+                    if (o > 0) parts.push(`${ones[o]} و ${tens[t]}`);
+                    else parts.push(tens[t]);
+                }
+            }
+            return parts.join(' و ');
+        }
+
+        function convertInt(n) {
+            if (n === 0) return 'صفر';
+            let parts = [];
+            const millions = Math.floor(n / 1000000);
+            const thousands = Math.floor((n % 1000000) / 1000);
+            const rest = n % 1000;
+
+            if (millions > 0) {
+                if (millions === 1) parts.push('مليون');
+                else if (millions === 2) parts.push('مليونان');
+                else if (millions <= 10) parts.push(`${convertBelow1000(millions)} ملايين`);
+                else parts.push(`${convertBelow1000(millions)} مليون`);
+            }
+            if (thousands > 0) {
+                if (thousands === 1) parts.push('ألف');
+                else if (thousands === 2) parts.push('ألفان');
+                else if (thousands <= 10) parts.push(`${convertBelow1000(thousands)} آلاف`);
+                else parts.push(`${convertBelow1000(thousands)} ألف`);
+            }
+            if (rest > 0) parts.push(convertBelow1000(rest));
+            return parts.join(' و ');
+        }
+
+        let result = `${convertInt(intPart)} ${mainCurr}`;
+        if (fracPart > 0) result += ` و ${convertInt(fracPart)} ${subCurr}`;
+        return result + ' فقط لا غير';
+    }
+
+    const sectionTitles = {
+        'sec-home': 'نظام محمد الخاص',
+        'sec-customers': 'المبيعات (العملاء)',
+        'sec-suppliers': 'المشتريات (الموردين)',
+        'sec-employees': 'الموظفين',
+        'sec-invoices': 'الفواتير والمرتجعات',
+        'sec-warehouses': 'المخازن وتقاريرها',
+        'sec-journal': 'قيود وسندات',
+        'sec-custom-icon': 'قسم مخصص'
+    };
+
+    const sectionRequiredPerm = {
+        'sec-home': null,
+        'sec-customers': 'viewStatements',
+        'sec-suppliers': 'viewStatements',
+        'sec-employees': 'viewStatements',
+        'sec-custom-icon': 'viewStatements',
+        'sec-invoices': 'manageInvoices',
+        'sec-warehouses': 'manageWarehouses',
+        'sec-journal': 'manageJournal'
+    };
+
+    function openSection(secId) {
+        const req = sectionRequiredPerm[secId];
+        if (req && !hasPerm(req)) {
+            alert('ليس لديك صلاحية الدخول إلى هذا القسم.');
+            return;
+        }
+        currentSection = secId;
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.getElementById(secId).classList.add('active');
+        const branchName = getActiveBranch().name;
+        const baseTitle = sectionTitles[secId] || 'نظام محمد الخاص';
+        document.getElementById('page-title').innerText = `${baseTitle} - ${branchName}`;
+        document.getElementById('top-back-btn').style.display = secId === 'sec-home' ? 'none' : 'inline-block';
+        renderAll();
+    }
+
+    function goHome() {
+        openSection('sec-home');
+    }
+
+    function onFabPlusClick() {
+        if (!hasPerm('manageAccounts')) return;
+        if (currentSection === 'sec-home') openNewIconModal();
+        else if (currentSection === 'sec-suppliers') openAccountModal('suppliers');
+        else if (currentSection === 'sec-employees') openAccountModal('employees');
+        else if (currentSection === 'sec-custom-icon' && activeCustomIconId) openAccountModal('custom', null, activeCustomIconId);
+        else if (currentSection === 'sec-invoices') resetInvoiceForm();
+        else if (currentSection === 'sec-journal') resetJournalForm();
+        else openAccountModal('customers');
+    }
+
+    function openNewIconModal() {
+        document.getElementById('new-icon-name').value = '';
+        document.getElementById('new-icon-emoji').value = '💰';
+        document.getElementById('add-icon-modal').classList.add('open');
+    }
+
+    function closeNewIconModal() { document.getElementById('add-icon-modal').classList.remove('open'); }
+
+    function saveNewHomeIcon(e) {
+        e.preventDefault();
+        db.customIcons.push({
+            id: 'icon_' + Date.now(),
+            name: document.getElementById('new-icon-name').value.trim(),
+            emoji: document.getElementById('new-icon-emoji').value,
+            accounts: []
+        });
+        closeNewIconModal();
+        persist();
+    }
+
+    function deleteCustomIcon(event, iconId) {
+        event.stopPropagation();
+        if (confirm('هل تريد حذف هذه الأيقونة وجميع حساباتها؟')) {
+            db.customIcons = db.customIcons.filter(x => x.id !== iconId);
+            if (activeCustomIconId === iconId) { activeCustomIconId = null; goHome(); }
+            else persist();
+        }
+    }
+
+    function openCustomIconSection(iconId) {
+        activeCustomIconId = iconId;
+        const icon = db.customIcons.find(x => x.id === iconId);
+        if (!icon) return;
+        sectionTitles['sec-custom-icon'] = `${icon.emoji} ${icon.name}`;
+        document.getElementById('custom-sec-heading').innerText = `${icon.emoji} ${icon.name}`;
+        openSection('sec-custom-icon');
+    }
+
+    function openAccountModal(category, editId = null, customIconId = null) {
+        if (!hasPerm('manageAccounts')) { alert('ليس لديك صلاحية إدارة الحسابات.'); return; }
+        document.getElementById('acc-category').value = category;
+        document.getElementById('acc-edit-id').value = editId || '';
+        document.getElementById('acc-custom-icon-id').value = customIconId || '';
+
+        let label = 'حساب';
+        if (category === 'customers') label = 'عميل';
+        else if (category === 'suppliers') label = 'مورد';
+        else if (category === 'employees') label = 'موظف';
+        else if (category === 'custom') {
+            const ic = db.customIcons.find(x => x.id === customIconId);
+            label = ic ? `حساب في ${ic.name}` : 'حساب';
+        }
+
+        document.getElementById('acc-modal-title').innerText = editId ? `تعديل ${label}` : `إضافة ${label}`;
+        document.getElementById('acc-name').value = '';
+        document.getElementById('acc-phone').value = '';
+        document.getElementById('acc-tax').value = '';
+        document.getElementById('acc-credit-limit').value = '';
+        document.getElementById('acc-note').value = '';
+        document.getElementById('acc-cashbox').value = 'auto';
+        document.querySelector('input[name="msg-method"][value="sms"]').checked = true;
+        document.querySelector('input[name="msg-timing"][value="none"]').checked = true;
+        document.getElementById('acc-opening-amt').value = '';
+        document.getElementById('acc-opening-side').value = 'debit';
+        setSwitch('sw-credit-limit', 'credit-limit-box', false);
+        setSwitch('sw-opening', 'opening-box', false);
+
+        if (editId) {
+            const acc = getAccountArray(category, customIconId).find(x => x.id === editId);
+            if (acc) {
+                document.getElementById('acc-name').value = acc.name;
+                document.getElementById('acc-phone').value = acc.phone || '';
+                document.getElementById('acc-tax').value = acc.tax || '';
+                document.getElementById('acc-note').value = acc.note || '';
+                document.getElementById('acc-cashbox').value = acc.cashbox || 'auto';
+                if (acc.creditLimit > 0) {
+                    setSwitch('sw-credit-limit', 'credit-limit-box', true);
+                    document.getElementById('acc-credit-limit').value = acc.creditLimit;
+                }
+                if (acc.openingAmt > 0) {
+                    setSwitch('sw-opening', 'opening-box', true);
+                    document.getElementById('acc-opening-amt').value = acc.openingAmt;
+                    document.getElementById('acc-opening-side').value = acc.openingSide || 'debit';
+                }
+            }
+        }
+        document.getElementById('add-account-modal').classList.add('open');
+    }
+
+    function getAccountArray(category, customIconId = null) {
+        if (category === 'custom') {
+            const ic = db.customIcons.find(x => x.id === customIconId);
+            if (ic && !ic.accounts) ic.accounts = [];
+            return ic ? ic.accounts : [];
+        }
+        return db[category] || [];
+    }
+
+    function closeAccountModal() { document.getElementById('add-account-modal').classList.remove('open'); }
+
+    function toggleSwitch(btnId, boxId) {
+        const btn = document.getElementById(btnId);
+        setSwitch(btnId, boxId, !btn.classList.contains('on'));
+    }
+
+    function setSwitch(btnId, boxId, isOn) {
+        const btn = document.getElementById(btnId);
+        const box = document.getElementById(boxId);
+        if (isOn) {
+            btn.classList.add('on');
+            box.style.display = boxId === 'opening-box' ? 'flex' : 'block';
+        } else {
+            btn.classList.remove('on');
+            box.style.display = 'none';
+        }
+    }
+
+    function saveAccountModal(e) {
+        e.preventDefault();
+        const category = document.getElementById('acc-category').value;
+        const editId = document.getElementById('acc-edit-id').value;
+        const customIconId = document.getElementById('acc-custom-icon-id').value;
+        const hasLimit = document.getElementById('sw-credit-limit').classList.contains('on');
+        const hasOpening = document.getElementById('sw-opening').classList.contains('on');
+
+        const record = {
+            id: editId || (category[0] + Date.now()),
+            name: document.getElementById('acc-name').value.trim(),
+            phone: document.getElementById('acc-phone').value.trim(),
+            tax: document.getElementById('acc-tax').value.trim(),
+            creditLimit: hasLimit ? (parseFloat(document.getElementById('acc-credit-limit').value) || 0) : 0,
+            note: document.getElementById('acc-note').value.trim(),
+            cashbox: document.getElementById('acc-cashbox').value,
+            msgMethod: document.querySelector('input[name="msg-method"]:checked').value,
+            msgTiming: document.querySelector('input[name="msg-timing"]:checked').value,
+            openingAmt: hasOpening ? (parseFloat(document.getElementById('acc-opening-amt').value) || 0) : 0,
+            openingSide: document.getElementById('acc-opening-side').value
+        };
+
+        const list = getAccountArray(category, customIconId);
+        if (editId) {
+            const idx = list.findIndex(x => x.id === editId);
+            list[idx] = record;
+        } else list.push(record);
+
+        closeAccountModal();
+        persist();
+    }
+
+    function deleteAccount(category, id, customIconId = null) {
+        if (!hasPerm('manageAccounts')) { alert('ليس لديك صلاحية حذف الحسابات.'); return; }
+        if (confirm('هل أنت متأكد من حذف هذا الحساب؟')) {
+            if (category === 'custom') {
+                const ic = db.customIcons.find(x => x.id === customIconId);
+                if (ic) ic.accounts = (ic.accounts || []).filter(x => x.id !== id);
+            } else db[category] = db[category].filter(x => x.id !== id);
+            persist();
+        }
+    }
+
+    function calcAccountBalance(acc) {
+        let debit = acc.openingSide === 'debit' ? (acc.openingAmt || 0) : 0;
+        let credit = acc.openingSide === 'credit' ? (acc.openingAmt || 0) : 0;
+
+        db.invoices.forEach(inv => {
+            if (inv.partyId === acc.id) {
+                const net = (inv.qty * inv.price) - (inv.discount || 0);
+                if (inv.type === 'sale' || inv.type === 'purchase_return') debit += net;
+                if (inv.type === 'purchase' || inv.type === 'sale_return') credit += net;
+            }
+        });
+
+        db.journals.forEach(j => {
+            if (j.debit === acc.id) debit += parseFloat(j.amount);
+            if (j.credit === acc.id) credit += parseFloat(j.amount);
+        });
+
+        return { debit, credit, net: debit - credit };
+    }
+
+    function printAccountStatement(category, id, customIconId = null) {
+        if (!hasPerm('viewStatements')) { alert('ليس لديك صلاحية استعراض الكشوفات.'); return; }
+        const acc = getAccountArray(category, customIconId).find(x => x.id === id);
+        if (!acc) return;
+
+        document.getElementById('st-branch-name').innerText = getActiveBranch().name;
+        document.getElementById('st-acc-name').innerText = acc.name;
+        document.getElementById('st-acc-phone').innerText = acc.phone || '-';
+        document.getElementById('st-print-date').innerText = new Date().toLocaleDateString('en-GB');
+
+        const rows = [];
+        if (acc.openingAmt > 0) {
+            rows.push({
+                date: '-',
+                doc: 'رصيد افتتاحي',
+                note: acc.note || '',
+                debit: acc.openingSide === 'debit' ? acc.openingAmt : 0,
+                credit: acc.openingSide === 'credit' ? acc.openingAmt : 0
+            });
+        }
+
+        db.invoices.forEach(inv => {
+            if (inv.partyId === acc.id) {
+                const net = (inv.qty * inv.price) - (inv.discount || 0);
+                const isDebit = (inv.type === 'sale' || inv.type === 'purchase_return');
+                rows.push({
+                    date: inv.date,
+                    doc: `${getInvoiceTypeLabel(inv.type)} #${inv.num}`,
+                    note: inv.note || '',
+                    debit: isDebit ? net : 0,
+                    credit: isDebit ? 0 : net
+                });
+            }
+        });
+
+        db.journals.forEach(j => {
+            if (j.debit === acc.id || j.credit === acc.id) {
+                rows.push({
+                    date: j.date,
+                    doc: `قيد / سند #${j.num}`,
+                    note: j.note || '',
+                    debit: j.debit === acc.id ? parseFloat(j.amount) : 0,
+                    credit: j.credit === acc.id ? parseFloat(j.amount) : 0
+                });
+            }
+        });
+
+        let running = 0;
+        const tbody = document.getElementById('st-tbody');
+        tbody.innerHTML = '';
+        rows.forEach(r => {
+            running += (r.debit - r.credit);
+            tbody.innerHTML += `
+                <tr>
+                    <td>${r.date}</td>
+                    <td>${r.doc}</td>
+                    <td style="text-align:right !important;">${r.note}</td>
+                    <td>${r.debit ? r.debit.toFixed(2) : '0.00'}</td>
+                    <td>${r.credit ? r.credit.toFixed(2) : '0.00'}</td>
+                    <td style="font-weight:800;">${running.toFixed(2)}</td>
+                </tr>`;
+        });
+
+        document.getElementById('st-final').innerText = running.toFixed(2);
+        document.getElementById('st-words').innerText = numberToArabicWords(running, 'SAR');
+        document.getElementById('statement-modal').classList.add('open');
+    }
+
+    function closeStatementModal() { document.getElementById('statement-modal').classList.remove('open'); }
+
+    function printOfficialInvoice(invId) {
+        const inv = db.invoices.find(x => x.id === invId);
+        if (!inv) return;
+
+        const isCustomerSide = (inv.type === 'sale' || inv.type === 'sale_return');
+        const party = (isCustomerSide ? db.customers : db.suppliers).find(p => p.id === inv.partyId);
+        const wh = db.warehouses.find(w => w.id === inv.whId);
+        const item = db.items.find(i => i.id === inv.itemId);
+
+        const subTotal = inv.qty * inv.price;
+        const discount = parseFloat(inv.discount) || 0;
+        const netTotal = subTotal - discount;
+        const curr = inv.currency || 'SAR';
+
+        document.getElementById('p-inv-branch').innerText = getActiveBranch().name;
+        document.getElementById('p-inv-title').innerText = getInvoiceTypeLabel(inv.type);
+        document.getElementById('p-inv-num').innerText = inv.num;
+        document.getElementById('p-inv-pay').innerText = inv.payType || 'آجل';
+        document.getElementById('p-inv-date').innerText = inv.date.split('-').reverse().join('/');
+        document.getElementById('p-inv-ref').innerText = inv.ref || '-';
+        document.getElementById('p-inv-curr').innerText = curr;
+        document.getElementById('p-inv-party-label').innerText = isCustomerSide ? 'اسم العميل' : 'اسم المورد';
+        document.getElementById('p-inv-party').innerText = party ? party.name : '-';
+        document.getElementById('p-inv-note-line').innerText = inv.note ? `البيان : ${inv.note}` : '';
+
+        document.getElementById('p-inv-tbody').innerHTML = `
+            <tr>
+                <td>${item ? (item.code || '-') : '-'}</td>
+                <td>${item ? item.name : '-'}</td>
+                <td>${inv.unit || (item ? item.unit : 'لتر')}</td>
+                <td>${wh ? wh.name : '1'}</td>
+                <td>${inv.qty}</td>
+                <td>${inv.freeQty || 0}</td>
+                <td>${parseFloat(inv.price).toFixed(2)}</td>
+                <td>${subTotal.toFixed(2)}</td>
+            </tr>
+        `;
+
+        document.getElementById('p-inv-tot-qty').innerText = inv.qty;
+        document.getElementById('p-inv-sub').innerText = subTotal.toFixed(2);
+        document.getElementById('p-inv-disc').innerText = discount.toFixed(2);
+        document.getElementById('p-inv-net').innerText = netTotal.toFixed(2);
+        document.getElementById('p-inv-words').innerText = numberToArabicWords(netTotal, curr);
+        document.getElementById('invoice-print-modal').classList.add('open');
+    }
+
+    function closeInvPrintModal() { document.getElementById('invoice-print-modal').classList.remove('open'); }
+
+    function fillInvoiceParties() {
+        const type = document.getElementById('inv-type').value;
+        const sel = document.getElementById('inv-party');
+        const prev = sel.value;
+        sel.innerHTML = '';
+        const list = (type === 'sale' || type === 'sale_return') ? db.customers : db.suppliers;
+        list.forEach(p => sel.innerHTML += `<option value="${p.id}">${p.name}</option>`);
+        if (prev && list.some(x => x.id === prev)) sel.value = prev;
+        fillInvoicePrice();
+    }
+
+    function fillInvoicePrice() {
+        const type = document.getElementById('inv-type').value;
+        const item = db.items.find(i => i.id === document.getElementById('inv-item').value);
+        if (item) {
+            document.getElementById('inv-price').value = (type === 'sale' || type === 'sale_return') ? item.sellPrice : item.buyPrice;
+            if (item.unit) document.getElementById('inv-unit').value = item.unit;
+        }
+    }
+
+    function updateStockHint() {
+        const item = db.items.find(i => i.id === document.getElementById('inv-item').value);
+        const hint = document.getElementById('inv-stock-hint');
+        if (!item) { hint.innerText = ''; return; }
+        hint.innerText = `الكمية المتوفرة بالمخزن: ${item.qty} ${item.unit || 'لتر'}`;
+    }
+
+    function getStockDelta(type, qty, freeQty) {
+        const total = (parseFloat(qty) || 0) + (parseFloat(freeQty) || 0);
+        if (type === 'sale' || type === 'purchase_return') return -total;
+        return total;
+    }
+
+    function saveInvoice(e) {
+        e.preventDefault();
+        if (!hasPerm('manageInvoices')) { alert('ليس لديك صلاحية حفظ الفواتير.'); return; }
+        const id = document.getElementById('inv-id').value;
+        const type = document.getElementById('inv-type').value;
+        const payType = document.getElementById('inv-paytype').value;
+        const date = document.getElementById('inv-date').value;
+        const ref = document.getElementById('inv-ref').value.trim();
+        const currency = document.getElementById('inv-currency').value;
+        const partyId = document.getElementById('inv-party').value;
+        const whId = document.getElementById('inv-wh').value;
+        const itemId = document.getElementById('inv-item').value;
+        const unit = document.getElementById('inv-unit').value.trim();
+        const qty = parseFloat(document.getElementById('inv-qty').value);
+        const freeQty = parseFloat(document.getElementById('inv-free').value) || 0;
+        const price = parseFloat(document.getElementById('inv-price').value);
+        const discount = parseFloat(document.getElementById('inv-discount').value) || 0;
+        const note = document.getElementById('inv-note').value;
+
+        const item = db.items.find(i => i.id === itemId);
+        let availableAfterRevert = item ? item.qty : 0;
+
+        if (id) {
+            const old = db.invoices.find(x => x.id === id);
+            if (old && old.itemId === itemId) {
+                availableAfterRevert -= getStockDelta(old.type, old.qty, old.freeQty);
+            }
+        }
+
+        const newDelta = getStockDelta(type, qty, freeQty);
+        const projectedQty = availableAfterRevert + newDelta;
+
+        if ((type === 'sale' || type === 'purchase_return') && !db.allowZeroSale && projectedQty < 0) {
+            alert(`الكمية المتوفرة ${Math.max(0, availableAfterRevert)} ${unit || 'لتر'} — لا يمكن إتمام العملية لأن الكمية المطلوبة تتجاوز المتوفر بالمخزون.`);
+            return;
+        }
+
+        if (id) {
+            const old = db.invoices.find(x => x.id === id);
+            const oldItem = db.items.find(i => i.id === old.itemId);
+            if (oldItem) oldItem.qty -= getStockDelta(old.type, old.qty, old.freeQty);
+        }
+
+        if (item) item.qty += newDelta;
+
+        if (id) {
+            const idx = db.invoices.findIndex(x => x.id === id);
+            db.invoices[idx] = { ...db.invoices[idx], type, payType, date, ref, currency, partyId, whId, itemId, unit, qty, freeQty, price, discount, note };
+        } else {
+            db.invoices.push({
+                id: 'inv' + Date.now(),
+                num: db.invoices.length + 1,
+                type, payType, date, ref, currency, partyId, whId, itemId, unit, qty, freeQty, price, discount, note
+            });
+        }
+
+        resetInvoiceForm();
+        persist();
+    }
+
+    function editInvoice(id) {
+        if (!hasPerm('manageInvoices')) return;
+        const inv = db.invoices.find(x => x.id === id);
+        document.getElementById('inv-id').value = inv.id;
+        document.getElementById('inv-type').value = inv.type;
+        fillInvoiceParties();
+        document.getElementById('inv-paytype').value = inv.payType || 'آجل';
+        document.getElementById('inv-date').value = inv.date;
+        document.getElementById('inv-ref').value = inv.ref || '';
+        document.getElementById('inv-currency').value = inv.currency || 'SAR';
+        document.getElementById('inv-party').value = inv.partyId;
+        document.getElementById('inv-wh').value = inv.whId;
+        document.getElementById('inv-item').value = inv.itemId;
+        document.getElementById('inv-unit').value = inv.unit || 'لتر';
+        document.getElementById('inv-qty').value = inv.qty;
+        document.getElementById('inv-free').value = inv.freeQty || 0;
+        document.getElementById('inv-price').value = inv.price;
+        document.getElementById('inv-discount').value = inv.discount || 0;
+        document.getElementById('inv-note').value = inv.note || '';
+        updateStockHint();
+    }
+
+    function deleteInvoice(id) {
+        if (!hasPerm('manageInvoices')) return;
+        if (confirm('حذف الفاتورة؟')) {
+            const inv = db.invoices.find(x => x.id === id);
+            const item = db.items.find(i => i.id === inv.itemId);
+            if (item) item.qty -= getStockDelta(inv.type, inv.qty, inv.freeQty);
+            db.invoices = db.invoices.filter(x => x.id !== id);
+            persist();
+        }
+    }
+
+    function resetInvoiceForm() {
+        document.getElementById('inv-id').value = '';
+        document.getElementById('inv-qty').value = '';
+        document.getElementById('inv-free').value = '0';
+        document.getElementById('inv-discount').value = '0';
+        document.getElementById('inv-ref').value = '';
+        document.getElementById('inv-note').value = '';
+        updateStockHint();
+    }
+
+    function switchWhTab(tabId, btn) {
+        document.querySelectorAll('.wh-panel').forEach(p => p.style.display = 'none');
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById(tabId).style.display = 'block';
+        btn.classList.add('active');
+        if (tabId === 'tab-rep') {
+            fillPartyStatementSelect();
+            renderLiterReports();
+            renderPartyLitersStatement();
+            renderProfitsReport();
+        }
+    }
+
+    function switchSubReport(subId, btn) {
+        document.querySelectorAll('.sub-rep-panel').forEach(p => p.style.display = 'none');
+        document.querySelectorAll('.sub-tab-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById(subId).style.display = 'block';
+        btn.classList.add('active');
+        if (subId === 'sub-liters-summary') renderLiterReports();
+        if (subId === 'sub-party-statement') { fillPartyStatementSelect(); renderPartyLitersStatement(); }
+        if (subId === 'sub-profits-disc') renderProfitsReport();
+    }
+
+    function renderLiterReports() {
+        const fromDate = document.getElementById('lit-from').value || '0000-01-01';
+        const toDate = document.getElementById('lit-to').value || '9999-12-31';
+
+        const salesTbody = document.getElementById('rep-sales-liters-tbody');
+        const purchTbody = document.getElementById('rep-purch-liters-tbody');
+        salesTbody.innerHTML = '';
+        purchTbody.innerHTML = '';
+
+        let totalSalesLiters = 0;
+        let totalPurchLiters = 0;
+
+        db.invoices.filter(inv => (inv.date || '') >= fromDate && (inv.date || '') <= toDate).forEach(inv => {
+            const qty = parseFloat(inv.qty) || 0;
+            const unitLabel = inv.unit || 'لتر';
+            const itemName = db.items.find(i => i.id === inv.itemId)?.name || 'صنف';
+
+            if (inv.type === 'sale' || inv.type === 'sale_return') {
+                const custName = db.customers.find(c => c.id === inv.partyId)?.name || 'عميل';
+                const signedQty = inv.type === 'sale' ? qty : -qty;
+                totalSalesLiters += signedQty;
+                salesTbody.innerHTML += `
+                    <tr>
+                        <td style="font-weight:800;">${custName}</td>
+                        <td>${inv.date.replace(/-/g, '/')}</td>
+                        <td>${getInvoiceTypeLabel(inv.type)} #${inv.num}</td>
+                        <td>${itemName}</td>
+                        <td>${inv.note || ''}</td>
+                        <td><span class="liter-badge">${signedQty} ${unitLabel}</span></td>
+                    </tr>`;
+            } else if (inv.type === 'purchase' || inv.type === 'purchase_return') {
+                const suppName = db.suppliers.find(s => s.id === inv.partyId)?.name || 'مورد';
+                const signedQty = inv.type === 'purchase' ? qty : -qty;
+                totalPurchLiters += signedQty;
+                purchTbody.innerHTML += `
+                    <tr>
+                        <td style="font-weight:800;">${suppName}</td>
+                        <td>${inv.date.replace(/-/g, '/')}</td>
+                        <td>${getInvoiceTypeLabel(inv.type)} #${inv.num}</td>
+                        <td>${itemName}</td>
+                        <td>${inv.note || ''}</td>
+                        <td><span class="liter-badge">${signedQty} ${unitLabel}</span></td>
+                    </tr>`;
+            }
+        });
+
+        if (!salesTbody.innerHTML) salesTbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--muted);">لا توجد فواتير مبيعات في هذه الفترة</td></tr>`;
+        if (!purchTbody.innerHTML) purchTbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--muted);">لا توجد فواتير مشتريات في هذه الفترة</td></tr>`;
+
+        const diff = totalPurchLiters - totalSalesLiters;
+        document.getElementById('rep-sales-liters-total').innerText = `${totalSalesLiters} لتر`;
+        document.getElementById('rep-purch-liters-total').innerText = `${totalPurchLiters} لتر`;
+        document.getElementById('rep-liters-diff').innerText = `${diff} لتر (${diff >= 0 ? 'فائض مشتريات' : 'زيادة مبيعات'})`;
+    }
+
+    function exportLitersCSV() {
+        const fromDate = document.getElementById('lit-from').value || '0000-01-01';
+        const toDate = document.getElementById('lit-to').value || '9999-12-31';
+        let csv = '\uFEFFالفرع,النوع,الحساب المتأثر,التاريخ,رقم الفاتورة,الصنف,البيان,الكمية باللتر\n';
+        const branchName = getActiveBranch().name;
+        db.invoices.filter(inv => inv.date >= fromDate && inv.date <= toDate).forEach(inv => {
+            const isSaleSide = (inv.type === 'sale' || inv.type === 'sale_return');
+            const party = (isSaleSide ? db.customers : db.suppliers).find(p => p.id === inv.partyId)?.name || '-';
+            const item = db.items.find(i => i.id === inv.itemId)?.name || '-';
+            csv += `"${branchName}","${getInvoiceTypeLabel(inv.type)}","${party}","${inv.date}","#${inv.num}","${item}","${(inv.note || '').replace(/"/g, '""')}",${inv.qty}\n`;
+        });
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `تقرير_اللترات_${branchName}_${fromDate}_الى_${toDate}.csv`;
+        a.click();
+        URL.revokeObjectURL(url);
+    }
+
+    function fillPartyStatementSelect() {
+        const type = document.getElementById('ps-type').value;
+        const sel = document.getElementById('ps-party');
+        const prev = sel.value;
+        sel.innerHTML = '';
+        const list = type === 'sale' ? db.customers : db.suppliers;
+        list.forEach(p => sel.innerHTML += `<option value="${p.id}">${p.name}</option>`);
+        if (prev && list.some(x => x.id === prev)) sel.value = prev;
+        renderPartyLitersStatement();
+    }
+
+    function renderPartyLitersStatement() {
+        const type = document.getElementById('ps-type').value;
+        const partyId = document.getElementById('ps-party').value;
+        const fromDate = document.getElementById('ps-from').value || '0000-01-01';
+        const toDate = document.getElementById('ps-to').value || '9999-12-31';
+
+        const list = type === 'sale' ? db.customers : db.suppliers;
+        const party = list.find(p => p.id === partyId);
+        const tbody = document.getElementById('ps-tbody');
+        tbody.innerHTML = '';
+
+        document.getElementById('ps-header-info').innerText = party
+            ? `كشف حركة (${type === 'sale' ? 'العميل' : 'المورد'}: ${party.name}) - ${getActiveBranch().name} من ${fromDate.replace(/-/g, '/')} إلى ${toDate.replace(/-/g, '/')}`
+            : 'اختر حساباً لعرض الكشف';
+
+        if (!partyId) { document.getElementById('ps-total-liters').innerText = '0 لتر'; return; }
+
+        const allowedTypes = type === 'sale' ? ['sale', 'sale_return'] : ['purchase', 'purchase_return'];
+        const matched = db.invoices
+            .filter(inv => allowedTypes.includes(inv.type) && inv.partyId === partyId && inv.date >= fromDate && inv.date <= toDate)
+            .sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+
+        let totalLiters = 0;
+        let currentDay = null;
+        let daySum = 0;
+        let dayUnit = 'لتر';
+
+        function flushDaySubtotal() {
+            if (currentDay !== null) {
+                tbody.innerHTML += `
+                    <tr class="day-subtotal-row">
+                        <td colspan="4" style="text-align:center;">إجمالي يوم ${currentDay.replace(/-/g, '/')}</td>
+                        <td>${daySum} ${dayUnit}</td>
+                    </tr>`;
+            }
+        }
+
+        matched.forEach(inv => {
+            const qty = parseFloat(inv.qty) || 0;
+            const signedQty = (inv.type === 'sale' || inv.type === 'purchase') ? qty : -qty;
+            const unitLabel = inv.unit || 'لتر';
+            const itemName = db.items.find(i => i.id === inv.itemId)?.name || 'صنف';
+
+            if (currentDay !== null && inv.date !== currentDay) {
+                flushDaySubtotal();
+                daySum = 0;
+            }
+            currentDay = inv.date;
+            dayUnit = unitLabel;
+            daySum += signedQty;
+            totalLiters += signedQty;
+
+            tbody.innerHTML += `
+                <tr>
+                    <td>يوم ${inv.date.replace(/-/g, '/')}</td>
+                    <td>${getInvoiceTypeLabel(inv.type)} رقم #${inv.num}</td>
+                    <td>${itemName}</td>
+                    <td>${inv.note || ''}</td>
+                    <td><span class="liter-badge">${signedQty} ${unitLabel}</span></td>
+                </tr>`;
+        });
+
+        flushDaySubtotal();
+
+        if (!matched.length) {
+            tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--muted);">لا توجد فواتير مسجلة لهذا الحساب خلال الفترة المحددة</td></tr>`;
+        }
+
+        document.getElementById('ps-total-liters').innerText = `${totalLiters} لتر`;
+    }
+
+    function renderProfitsReport() {
+        let salesNet = 0, cogs = 0, totalDisc = 0;
+        db.invoices.forEach(inv => {
+            const sub = (inv.qty || 0) * (inv.price || 0);
+            const disc = parseFloat(inv.discount) || 0;
+            const item = db.items.find(i => i.id === inv.itemId);
+            const buyCost = (item ? (parseFloat(item.buyPrice) || 0) : 0) * (inv.qty || 0);
+
+            if (inv.type === 'sale') {
+                salesNet += (sub - disc);
+                cogs += buyCost;
+                totalDisc += disc;
+            } else if (inv.type === 'sale_return') {
+                salesNet -= (sub - disc);
+                cogs -= buyCost;
+                totalDisc -= disc;
+            } else if (inv.type === 'purchase') {
+                totalDisc += disc;
+            }
+        });
+        const netProfit = salesNet - cogs;
+        document.getElementById('rep-prof-sales').innerText = salesNet.toFixed(2);
+        document.getElementById('rep-prof-cogs').innerText = cogs.toFixed(2);
+        document.getElementById('rep-prof-disc').innerText = totalDisc.toFixed(2);
+        const netEl = document.getElementById('rep-prof-net');
+        netEl.innerText = netProfit.toFixed(2);
+        netEl.style.color = netProfit >= 0 ? 'var(--green)' : 'var(--crimson)';
+    }
+
+    function downloadBackupJSON() {
+        const blob = new Blob([JSON.stringify(store, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `نسخة_احتياطية_فروع_نظام_محمد_${new Date().toISOString().slice(0,10)}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+    }
+
+    function restoreBackupJSON(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            try {
+                const parsed = JSON.parse(e.target.result);
+                if (parsed.branches && parsed.activeBranchId) {
+                    const prevUser = store.currentUser;
+                    store = { ...store, ...parsed, currentUser: prevUser };
+                } else {
+                    store.branches[0].data = { ...store.branches[0].data, ...parsed };
+                }
+                syncBranchReference();
+                applyTheme();
+                persist();
+                alert('تمت استعادة النسخة الاحتياطية بنجاح.');
+            } catch (err) {
+                alert('تعذر قراءة ملف النسخة الاحتياطية.');
+            }
+        };
+        reader.readAsText(file);
+    }
+
+    function saveWarehouse(e) {
+        e.preventDefault();
+        if (!hasPerm('manageWarehouses')) return;
+        const id = document.getElementById('wh-id').value;
+        const name = document.getElementById('wh-name').value.trim();
+        const loc = document.getElementById('wh-loc').value.trim();
+        if (id) {
+            const idx = db.warehouses.findIndex(x => x.id === id);
+            db.warehouses[idx] = { id, name, loc };
+        } else db.warehouses.push({ id: 'w' + Date.now(), name, loc });
+        document.getElementById('wh-id').value = '';
+        e.target.reset();
+        persist();
+    }
+
+    function editWarehouse(id) {
+        if (!hasPerm('manageWarehouses')) return;
+        const w = db.warehouses.find(x => x.id === id);
+        document.getElementById('wh-id').value = w.id;
+        document.getElementById('wh-name').value = w.name;
+        document.getElementById('wh-loc').value = w.loc;
+    }
+
+    function deleteWarehouse(id) {
+        if (!hasPerm('manageWarehouses')) return;
+        if (confirm('حذف المخزن؟')) {
+            db.warehouses = db.warehouses.filter(x => x.id !== id);
+            persist();
+        }
+    }
+
+    function saveItem(e) {
+        e.preventDefault();
+        if (!hasPerm('manageWarehouses')) return;
+        const id = document.getElementById('item-id').value;
+        const code = document.getElementById('item-code').value.trim();
+        const name = document.getElementById('item-name').value.trim();
+        const unit = document.getElementById('item-unit').value.trim();
+        const whId = document.getElementById('item-wh').value;
+        const qty = parseFloat(document.getElementById('item-qty').value);
+        const buyPrice = parseFloat(document.getElementById('item-buy').value);
+        const sellPrice = parseFloat(document.getElementById('item-sell').value);
+        if (id) {
+            const idx = db.items.findIndex(x => x.id === id);
+            db.items[idx] = { id, code, name, unit, whId, qty, buyPrice, sellPrice };
+        } else db.items.push({ id: 'i' + Date.now(), code, name, unit, whId, qty, buyPrice, sellPrice });
+        document.getElementById('item-id').value = '';
+        e.target.reset();
+        persist();
+    }
+
+    function editItem(id) {
+        if (!hasPerm('manageWarehouses')) return;
+        const i = db.items.find(x => x.id === id);
+        document.getElementById('item-id').value = i.id;
+        document.getElementById('item-code').value = i.code || '';
+        document.getElementById('item-name').value = i.name;
+        document.getElementById('item-unit').value = i.unit || 'لتر';
+        document.getElementById('item-wh').value = i.whId;
+        document.getElementById('item-qty').value = i.qty;
+        document.getElementById('item-buy').value = i.buyPrice;
+        document.getElementById('item-sell').value = i.sellPrice;
+    }
+
+    function deleteItem(id) {
+        if (!hasPerm('manageWarehouses')) return;
+        if (confirm('حذف الصنف؟')) {
+            db.items = db.items.filter(x => x.id !== id);
+            persist();
+        }
+    }
+
+    function getAllAccounts() {
+        const arr = [
+            { id: 'acc_cash', name: 'الصندوق الرئيسي' },
+            { id: 'acc_bank', name: 'حساب البنك' },
+            { id: 'acc_exp', name: 'الصرفيات / المصروفات' },
+            { id: 'acc_rev', name: 'إيرادات متنوعة' }
+        ];
+        db.customers.forEach(c => arr.push({ id: c.id, name: `عميل: ${c.name}` }));
+        db.suppliers.forEach(s => arr.push({ id: s.id, name: `مورد: ${s.name}` }));
+        db.employees.forEach(e => arr.push({ id: e.id, name: `موظف: ${e.name}` }));
+        db.customIcons.forEach(ic => {
+            (ic.accounts || []).forEach(a => arr.push({ id: a.id, name: `${ic.name}: ${a.name}` }));
+        });
+        return arr;
+    }
+
+    function getAccountLabel(id) {
+        return getAllAccounts().find(a => a.id === id)?.name || id;
+    }
+
+    function saveVoucher(e) {
+        e.preventDefault();
+        if (!hasPerm('manageJournal')) return;
+        const vType = document.getElementById('v-type').value;
+        const date = document.getElementById('v-date').value;
+        const cashbox = document.getElementById('v-cashbox').value;
+        const party = document.getElementById('v-party').value;
+        const amount = parseFloat(document.getElementById('v-amount').value);
+        const note = document.getElementById('v-note').value;
+
+        if (cashbox === party) {
+            alert('يرجى اختيار حساب مقابل مختلف عن الصندوق/البنك.');
+            return;
+        }
+
+        const debit = vType === 'receipt' ? cashbox : party;
+        const credit = vType === 'receipt' ? party : cashbox;
+
+        db.journals.push({
+            id: 'j' + Date.now(),
+            num: db.journals.length + 1,
+            date,
+            debit,
+            credit,
+            amount,
+            note
+        });
+
+        document.getElementById('v-amount').value = '';
+        document.getElementById('v-note').value = '';
+        persist();
+    }
+
+    function saveJournal(e) {
+        e.preventDefault();
+        if (!hasPerm('manageJournal')) return;
+        const id = document.getElementById('j-id').value;
+        const date = document.getElementById('j-date').value;
+        const debit = document.getElementById('j-debit').value;
+        const credit = document.getElementById('j-credit').value;
+        const amount = parseFloat(document.getElementById('j-amount').value);
+        const note = document.getElementById('j-note').value;
+
+        if (debit === credit) {
+            alert('يجب أن يختلف الحساب المدين عن الحساب الدائن.');
+            return;
+        }
+
+        if (id) {
+            const idx = db.journals.findIndex(x => x.id === id);
+            db.journals[idx] = { ...db.journals[idx], date, debit, credit, amount, note };
+        } else {
+            db.journals.push({ id: 'j' + Date.now(), num: db.journals.length + 1, date, debit, credit, amount, note });
+        }
+
+        resetJournalForm();
+        persist();
+    }
+
+    function editJournal(id) {
+        if (!hasPerm('manageJournal')) return;
+        const j = db.journals.find(x => x.id === id);
+        document.getElementById('j-id').value = j.id;
+        document.getElementById('j-date').value = j.date;
+        document.getElementById('j-debit').value = j.debit;
+        document.getElementById('j-credit').value = j.credit;
+        document.getElementById('j-amount').value = j.amount;
+        document.getElementById('j-note').value = j.note;
+    }
+
+    function deleteJournal(id) {
+        if (!hasPerm('manageJournal')) return;
+        if (confirm('حذف القيد؟')) {
+            db.journals = db.journals.filter(x => x.id !== id);
+            persist();
+        }
+    }
+
+    function resetJournalForm() {
+        document.getElementById('j-id').value = '';
+        document.getElementById('j-amount').value = '';
+        document.getElementById('j-note').value = '';
+    }
+
+    function renderEntities(category) {
+        const containerId = category === 'customers' ? 'customers-list' : (category === 'suppliers' ? 'suppliers-list' : 'employees-list');
+        const container = document.getElementById(containerId);
+        container.innerHTML = '';
+
+        let list = [...(db[category] || [])];
+        if (category === 'customers') {
+            const sortBy = document.getElementById('c-sort').value;
+            const dir = document.querySelector('input[name="c-dir"]:checked').value;
+            list.sort((a, b) => {
+                let cmp = sortBy === 'balance'
+                    ? calcAccountBalance(a).net - calcAccountBalance(b).net
+                    : a.name.localeCompare(b.name, 'ar');
+                return dir === 'asc' ? cmp : -cmp;
+            });
+        }
+
+        let totDebit = 0, totCredit = 0;
+
+        list.forEach(acc => {
+            const bal = calcAccountBalance(acc);
+            totDebit += bal.debit;
+            totCredit += bal.credit;
+            const invCount = db.invoices.filter(x => x.partyId === acc.id).length;
+            const jCount = db.journals.filter(x => x.debit === acc.id || x.credit === acc.id).length;
+
+            container.innerHTML += `
+                <div class="entity-card">
+                    <div class="entity-top">
+                        <div class="entity-bal ${bal.net < 0 ? 'pos' : ''}">${bal.net.toFixed(2)}</div>
+                        <div class="entity-title-box">
+                            <div class="entity-name" onclick="printAccountStatement('${category}', '${acc.id}')">${acc.name}</div>
+                            <div class="entity-sub">سقف المديونية: ${acc.creditLimit || 0} ${acc.phone ? ' | ' + acc.phone : ''}</div>
+                        </div>
+                        <a class="phone-circle" href="tel:${acc.phone || ''}">📞</a>
+                    </div>
+                    <div class="entity-actions">
+                        ${hasPerm('manageAccounts') ? `<button class="act-icon" onclick="openAccountModal('${category}', '${acc.id}')">✏️ تعديل</button>` : ''}
+                        ${hasPerm('manageAccounts') ? `<button class="act-icon" onclick="deleteAccount('${category}', '${acc.id}')">🗑️ حذف</button>` : ''}
+                        ${hasPerm('viewStatements') ? `<button class="act-icon" onclick="printAccountStatement('${category}', '${acc.id}')">🖨️ كشف</button>` : ''}
+                        ${hasPerm('manageJournal') ? `<button class="plus-badge" onclick="openSection('sec-journal')" title="قيد / سند جديد">+</button>` : ''}
+                        <span class="count-pill">${invCount + jCount}</span>
+                    </div>
+                </div>`;
+        });
+
+        if (currentSection === `sec-${category}`) {
+            document.getElementById('bottom-summary-text').innerHTML =
+                `عليه : ${totDebit.toFixed(2)} &nbsp; له : ${totCredit.toFixed(2)}<br>الرصيد : ${(totDebit - totCredit).toFixed(2)}`;
+        }
+    }
+
+    function renderCustomIconAccounts() {
+        if (!activeCustomIconId) return;
+        const icon = db.customIcons.find(x => x.id === activeCustomIconId);
+        if (!icon) return;
+
+        const container = document.getElementById('custom-accounts-list');
+        container.innerHTML = '';
+
+        let list = [...(icon.accounts || [])];
+        let totDebit = 0, totCredit = 0;
+
+        list.forEach(acc => {
+            const bal = calcAccountBalance(acc);
+            totDebit += bal.debit;
+            totCredit += bal.credit;
+            const jCount = db.journals.filter(x => x.debit === acc.id || x.credit === acc.id).length;
+
+            container.innerHTML += `
+                <div class="entity-card">
+                    <div class="entity-top">
+                        <div class="entity-bal ${bal.net < 0 ? 'pos' : ''}">${bal.net.toFixed(2)}</div>
+                        <div class="entity-title-box">
+                            <div class="entity-name" onclick="printAccountStatement('custom', '${acc.id}', '${icon.id}')">${acc.name}</div>
+                            <div class="entity-sub">سقف المديونية: ${acc.creditLimit || 0} ${acc.phone ? ' | ' + acc.phone : ''}</div>
+                        </div>
+                        <a class="phone-circle" href="tel:${acc.phone || ''}">📞</a>
+                    </div>
+                    <div class="entity-actions">
+                        ${hasPerm('manageAccounts') ? `<button class="act-icon" onclick="openAccountModal('custom', '${acc.id}', '${icon.id}')">✏️ تعديل</button>` : ''}
+                        ${hasPerm('manageAccounts') ? `<button class="act-icon" onclick="deleteAccount('custom', '${acc.id}', '${icon.id}')">🗑️ حذف</button>` : ''}
+                        ${hasPerm('viewStatements') ? `<button class="act-icon" onclick="printAccountStatement('custom', '${acc.id}', '${icon.id}')">🖨️ كشف</button>` : ''}
+                        <span class="count-pill">${jCount}</span>
+                    </div>
+                </div>`;
+        });
+
+        if (currentSection === 'sec-custom-icon') {
+            document.getElementById('bottom-summary-text').innerHTML =
+                `عليه : ${totDebit.toFixed(2)} &nbsp; له : ${totCredit.toFixed(2)}<br>الرصيد : ${(totDebit - totCredit).toFixed(2)}`;
+        }
+    }
+
+    function renderAll() {
+        applyTheme();
+        ensureUserBranchValid();
+        syncBranchReference();
+        applyPermissionsToUI();
+
+        const activeBranchName = getActiveBranch().name;
+        document.getElementById('top-branch-name').innerText = activeBranchName;
+        document.getElementById('ribbon-branch-pill').innerText = activeBranchName;
+        document.getElementById('sidebar-active-branch-sub').innerText = `الفرع الحالي: ${activeBranchName}`;
+        document.getElementById('sidebar-sync-badge').innerText = (store.firebase && store.firebase.enabled) ? 'متصل' : 'محلي';
+
+        const zeroBtn = document.getElementById('sw-allow-zero-sale');
+        if (zeroBtn) zeroBtn.classList.toggle('on', !!db.allowZeroSale);
+
+        renderEntities('customers');
+        renderEntities('suppliers');
+        renderEntities('employees');
+        renderCustomIconAccounts();
+        renderSidebarHiddenAccounts();
+
+        const sumCat = cat => (db[cat] || []).reduce((acc, item) => acc + calcAccountBalance(item).net, 0);
+        const cBal = sumCat('customers');
+        const sBal = sumCat('suppliers');
+        const eBal = sumCat('employees');
+
+        document.getElementById('home-bal-customers').innerText = cBal.toFixed(2);
+        document.getElementById('home-bal-suppliers').innerText = sBal.toFixed(2);
+        document.getElementById('home-bal-employees').innerText = eBal.toFixed(2);
+
+        let salesSum = 0, purchSum = 0;
+        db.invoices.forEach(inv => {
+            const net = (inv.qty * inv.price) - (inv.discount || 0);
+            if (inv.type === 'sale') salesSum += net;
+            else if (inv.type === 'sale_return') salesSum -= net;
+            else if (inv.type === 'purchase') purchSum += net;
+            else if (inv.type === 'purchase_return') purchSum -= net;
+        });
+
+        const homeGrid = document.getElementById('home-cards-grid');
+        homeGrid.querySelectorAll('.custom-home-card').forEach(el => el.remove());
+        (db.customIcons || []).forEach(icon => {
+            const iconBal = (icon.accounts || []).reduce((sum, a) => sum + calcAccountBalance(a).net, 0);
+            const card = document.createElement('div');
+            card.className = 'acc-card custom-home-card';
+            card.onclick = () => openCustomIconSection(icon.id);
+            card.innerHTML = `
+                <button class="del-custom-icon" onclick="deleteCustomIcon(event, '${icon.id}')" title="حذف الأيقونة">✕</button>
+                <div class="acc-avatar">${icon.emoji}</div>
+                <h3>${icon.name}</h3>
+                <div class="bal ${iconBal < 0 ? 'neg' : ''}">${iconBal.toFixed(2)}</div>
+            `;
+            homeGrid.appendChild(card);
+        });
+
+        if (currentSection === 'sec-home') {
+            const totalAll = cBal - sBal + eBal;
+            document.getElementById('bottom-summary-text').innerHTML =
+                `العملاء : ${cBal.toFixed(2)} &nbsp; الموردين : ${sBal.toFixed(2)}<br>الصافي : ${totalAll.toFixed(2)}`;
+        }
+
+        const whTbody = document.getElementById('wh-tbody');
+        const itemWh = document.getElementById('item-wh');
+        const invWh = document.getElementById('inv-wh');
+        whTbody.innerHTML = ''; itemWh.innerHTML = ''; invWh.innerHTML = '';
+
+        db.warehouses.forEach((w, i) => {
+            whTbody.innerHTML += `
+                <tr>
+                    <td>${i + 1}</td>
+                    <td>${w.name}</td>
+                    <td>${w.loc || '-'}</td>
+                    <td>
+                        <button class="btn btn-teal btn-sm" onclick="editWarehouse('${w.id}')">تعديل</button>
+                        <button class="btn btn-red btn-sm" onclick="deleteWarehouse('${w.id}')">حذف</button>
+                    </td>
+                </tr>`;
+            itemWh.innerHTML += `<option value="${w.id}">${w.name}</option>`;
+            invWh.innerHTML += `<option value="${w.id}">${w.name}</option>`;
+        });
+
+        const itemsTbody = document.getElementById('items-tbody');
+        const whRepTbody = document.getElementById('wh-rep-tbody');
+        const invItem = document.getElementById('inv-item');
+        const prevItemVal = invItem.value;
+        itemsTbody.innerHTML = ''; whRepTbody.innerHTML = ''; invItem.innerHTML = '';
+
+        db.items.forEach(it => {
+            const whName = db.warehouses.find(w => w.id === it.whId)?.name || '-';
+            itemsTbody.innerHTML += `
+                <tr>
+                    <td>${it.code || '-'}</td>
+                    <td>${it.name}</td>
+                    <td>${it.unit || '-'}</td>
+                    <td>${whName}</td>
+                    <td>${it.qty}</td>
+                    <td>${it.buyPrice}</td>
+                    <td>${it.sellPrice}</td>
+                    <td>
+                        <button class="btn btn-teal btn-sm" onclick="editItem('${it.id}')">تعديل</button>
+                        <button class="btn btn-red btn-sm" onclick="deleteItem('${it.id}')">حذف</button>
+                    </td>
+                </tr>`;
+            whRepTbody.innerHTML += `
+                <tr>
+                    <td>${it.code || '-'}</td>
+                    <td>${it.name}</td>
+                    <td>${whName}</td>
+                    <td style="font-weight:800;">${it.qty}</td>
+                    <td>${it.buyPrice}</td>
+                    <td>${(it.qty * it.buyPrice).toFixed(2)}</td>
+                    <td>${(it.qty * it.sellPrice).toFixed(2)}</td>
+                </tr>`;
+            invItem.innerHTML += `<option value="${it.id}">${it.code ? it.code + ' - ' : ''}${it.name}</option>`;
+        });
+        if (prevItemVal && db.items.some(x => x.id === prevItemVal)) invItem.value = prevItemVal;
+        updateStockHint();
+
+        fillInvoiceParties();
+        const invTbody = document.getElementById('invoices-tbody');
+        invTbody.innerHTML = '';
+        db.invoices.forEach(inv => {
+            const isCust = (inv.type === 'sale' || inv.type === 'sale_return');
+            const party = (isCust ? db.customers : db.suppliers).find(p => p.id === inv.partyId)?.name || '-';
+            const itemName = db.items.find(i => i.id === inv.itemId)?.name || '-';
+            const net = (inv.qty * inv.price) - (inv.discount || 0);
+            const isPosColor = (inv.type === 'sale' || inv.type === 'purchase_return');
+            invTbody.innerHTML += `
+                <tr>
+                    <td>#${inv.num}</td>
+                    <td style="font-weight:700; color:${isPosColor ? 'var(--green)' : 'var(--crimson)'};">${getInvoiceTypeLabel(inv.type)}</td>
+                    <td>${inv.date}</td>
+                    <td>${inv.ref || '-'}</td>
+                    <td>${party}</td>
+                    <td>${itemName}</td>
+                    <td>${inv.qty}</td>
+                    <td>${inv.price}</td>
+                    <td>${inv.discount || 0}</td>
+                    <td style="font-weight:800;">${net.toFixed(2)}</td>
+                    <td>${inv.note || ''}</td>
+                    <td>
+                        <button class="btn btn-slate btn-sm" onclick="printOfficialInvoice('${inv.id}')">🖨️ طباعة</button>
+                        <button class="btn btn-teal btn-sm" onclick="editInvoice('${inv.id}')">تعديل</button>
+                        <button class="btn btn-red btn-sm" onclick="deleteInvoice('${inv.id}')">حذف</button>
+                    </td>
+                </tr>`;
+        });
+        document.getElementById('sum-sales').innerText = salesSum.toFixed(2);
+        document.getElementById('sum-purchases').innerText = purchSum.toFixed(2);
+        document.getElementById('sum-net-inv').innerText = (salesSum - purchSum).toFixed(2);
+
+        const allAcc = getAllAccounts();
+        const jDeb = document.getElementById('j-debit');
+        const jCred = document.getElementById('j-credit');
+        const vParty = document.getElementById('v-party');
+        const prevDeb = jDeb.value, prevCred = jCred.value, prevVParty = vParty.value;
+        jDeb.innerHTML = ''; jCred.innerHTML = ''; vParty.innerHTML = '';
+
+        allAcc.forEach(a => {
+            jDeb.innerHTML += `<option value="${a.id}">${a.name}</option>`;
+            jCred.innerHTML += `<option value="${a.id}">${a.name}</option>`;
+            if (a.id !== 'acc_cash' && a.id !== 'acc_bank') {
+                vParty.innerHTML += `<option value="${a.id}">${a.name}</option>`;
+            }
+        });
+        if (prevDeb) jDeb.value = prevDeb;
+        if (prevCred) jCred.value = prevCred;
+        if (prevVParty) vParty.value = prevVParty;
+
+        const jTbody = document.getElementById('journal-tbody');
+        jTbody.innerHTML = '';
+        db.journals.forEach(j => {
+            jTbody.innerHTML += `
+                <tr>
+                    <td>#${j.num}</td>
+                    <td>${j.date}</td>
+                    <td style="color:var(--teal-petrol); font-weight:700;">${getAccountLabel(j.debit)}</td>
+                    <td style="color:var(--crimson); font-weight:700;">${getAccountLabel(j.credit)}</td>
+                    <td style="font-weight:800;">${parseFloat(j.amount).toFixed(2)}</td>
+                    <td>${j.note}</td>
+                    <td>
+                        <button class="btn btn-teal btn-sm" onclick="editJournal('${j.id}')">تعديل</button>
+                        <button class="btn btn-red btn-sm" onclick="deleteJournal('${j.id}')">حذف</button>
+                    </td>
+                </tr>`;
+        });
+
+        renderLiterReports();
+        fillPartyStatementSelect();
+        renderProfitsReport();
+    }
+
+    const todayStr = new Date().toISOString().slice(0, 10);
+    document.getElementById('inv-date').value = todayStr;
+    document.getElementById('j-date').value = todayStr;
+    document.getElementById('v-date').value = todayStr;
+    document.getElementById('ribbon-date').innerText = new Date().toLocaleDateString('ar-YE', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+
+    if (getCurrentUser()) {
+        showAppShell();
+    } else {
+        document.getElementById('login-screen').style.display = 'flex';
+        document.getElementById('app-shell').style.display = 'none';
+    }
+
+    setInterval(() => {
+        if (getCurrentUser() && store.firebase && store.firebase.enabled) {
+            syncFromFirebase(false);
+        }
+    }, 15000);
+</script>
+
 </body>
 </html>
