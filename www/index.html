@@ -1244,30 +1244,20 @@
                         <label>المخزن</label>
                         <select id="inv-wh" required></select>
                     </div>
-                    <div class="field">
-                        <label>الصنف</label>
-                        <select id="inv-item" onchange="fillInvoicePrice(); updateStockHint();" required></select>
-                        <div class="stock-hint" id="inv-stock-hint">الكمية المتوفرة: 0</div>
-                    </div>
-                    <div class="field">
-                        <label>الوحدة</label>
-                        <input type="text" id="inv-unit" value="لتر">
-                    </div>
-                    <div class="field">
-                        <label>الكمية</label>
-                        <input type="number" id="inv-qty" min="0.01" step="any" required>
-                    </div>
-                    <div class="field">
-                        <label>ك. المجاني</label>
-                        <input type="number" id="inv-free" min="0" step="any" value="0">
-                    </div>
-                    <div class="field">
-                        <label>السعر</label>
-                        <input type="number" id="inv-price" min="0" step="any" required>
-                    </div>
-                    <div class="field">
-                        <label>الخصم</label>
-                        <input type="number" id="inv-discount" min="0" step="any" value="0">
+                    <div class="field" style="grid-column:1/-1;">
+                        <label>أصناف الفاتورة</label>
+                        <div style="overflow-x:auto;">
+                            <table style="min-width:850px;">
+                                <thead><tr><th>الصنف</th><th>الوحدة</th><th>الكمية</th><th>مجاني</th><th>السعر</th><th>الخصم</th><th>الصافي</th><th>إجراء</th></tr></thead>
+                                <tbody id="inv-lines-body"></tbody>
+                            </table>
+                        </div>
+                        <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:8px;">
+                            <button type="button" class="btn btn-outline" onclick="addInvoiceLine()">＋ إضافة صنف</button>
+                            <strong>إجمالي الكمية: <span id="inv-lines-qty-total">0</span></strong>
+                            <strong>إجمالي الفاتورة: <span id="inv-lines-net-total">0.00</span></strong>
+                        </div>
+                        <div class="stock-hint" id="inv-stock-hint">أدخل أصناف الفاتورة وكمياتها.</div>
                     </div>
                     <div class="field" style="grid-column: span 2;">
                         <label>البيان</label>
@@ -1408,6 +1398,12 @@
                             <div class="field">
                                 <label>إلى تاريخ</label>
                                 <input type="date" id="lit-to" value="2026-12-31" onchange="renderLiterReports()">
+                            </div>
+                            <div class="field">
+                                <label>تصفية المشتريات حسب المورد</label>
+                                <select id="lit-supplier-filter" onchange="renderLiterReports()">
+                                    <option value="all">جميع الموردين</option>
+                                </select>
                             </div>
                         </div>
                     </div>
@@ -1611,17 +1607,13 @@
                             <option value="acc_bank">حساب البنك</option>
                         </select>
                     </div>
-                    <div class="field">
-                        <label>الحساب المقابل</label>
-                        <select id="v-party" required></select>
-                    </div>
-                    <div class="field">
-                        <label>المبلغ</label>
-                        <input type="number" id="v-amount" step="any" min="0.01" required>
-                    </div>
-                    <div class="field" style="grid-column: span 2;">
-                        <label>البيان</label>
-                        <input type="text" id="v-note" placeholder="اكتب بيان السند..." required>
+                    <div style="grid-column:1/-1;">
+                        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                            <strong>بنود السند (يمكن إضافة عدة حسابات)</strong>
+                            <button type="button" class="btn btn-outline btn-sm" onclick="addVoucherLine()">+ إضافة بند</button>
+                        </div>
+                        <div id="voucher-lines-container"></div>
+                        <div id="voucher-totals" style="font-weight:800;margin:8px 0;"></div>
                     </div>
                     <button type="submit" class="btn btn-green">ترحيل السند</button>
                 </form>
@@ -1637,21 +1629,17 @@
                         <label>التاريخ</label>
                         <input type="date" id="j-date" required>
                     </div>
-                    <div class="field">
-                        <label>من حساب (مدين)</label>
-                        <select id="j-debit" required></select>
-                    </div>
-                    <div class="field">
-                        <label>إلى حساب (دائن)</label>
-                        <select id="j-credit" required></select>
-                    </div>
-                    <div class="field">
-                        <label>المبلغ</label>
-                        <input type="number" id="j-amount" step="any" min="0.01" required>
+                    <div style="grid-column:1/-1;">
+                        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                            <strong>أطراف القيد (يمكن إضافة عدة أزواج مدين ودائن)</strong>
+                            <button type="button" class="btn btn-outline btn-sm" onclick="addJournalPair()">+ إضافة طرفين</button>
+                        </div>
+                        <div id="journal-pairs-container"></div>
+                        <div id="journal-totals" style="font-weight:800;margin:8px 0;"></div>
                     </div>
                     <div class="field" style="grid-column: span 2;">
-                        <label>البيان</label>
-                        <input type="text" id="j-note" placeholder="اكتب البيان كما تريد..." required>
+                        <label>البيان العام (اختياري)</label>
+                        <input type="text" id="j-note" placeholder="بيان عام للقيد، ويمكن كتابة بيان مستقل لكل طرف">
                     </div>
                     <div style="display:flex; gap:6px;">
                         <button type="submit" class="btn btn-teal">حفظ القيد</button>
@@ -1666,8 +1654,8 @@
                         <tr>
                             <th>#</th>
                             <th>التاريخ</th>
-                            <th>من حساب (مدين)</th>
-                            <th>إلى حساب (دائن)</th>
+                            <th>الحسابات المدينة</th>
+                            <th>الحسابات الدائنة</th>
                             <th>المبلغ</th>
                             <th>البيان</th>
                             <th>إجراءات</th>
@@ -2749,7 +2737,7 @@
 
         db.invoices.forEach(inv => {
             if (inv.payType === 'نقدي') {
-                const net = (inv.qty * inv.price) - (inv.discount || 0);
+                const net = getInvoiceTotals(inv).net;
                 if (accId === 'acc_cash') {
                     if (inv.type === 'sale' || inv.type === 'purchase_return') debit += net;
                     if (inv.type === 'purchase' || inv.type === 'sale_return') credit += net;
@@ -2757,10 +2745,10 @@
             }
         });
 
-        db.journals.forEach(j => {
-            if (j.debit === accId) debit += parseFloat(j.amount) || 0;
-            if (j.credit === accId) credit += parseFloat(j.amount) || 0;
-        });
+        db.journals.forEach(j => getJournalEntries(j).forEach(en => {
+            if (en.debit === accId) debit += parseFloat(en.amount) || 0;
+            if (en.credit === accId) credit += parseFloat(en.amount) || 0;
+        }));
 
         return { debit, credit, net: debit - credit };
     }
@@ -2824,7 +2812,7 @@
         if (accId === 'acc_cash') {
             db.invoices.forEach(inv => {
                 if (inv.payType === 'نقدي') {
-                    const net = (inv.qty * inv.price) - (inv.discount || 0);
+                    const net = getInvoiceTotals(inv).net;
                     const isIn = (inv.type === 'sale' || inv.type === 'purchase_return');
                     rows.push({
                         date: inv.date,
@@ -2839,22 +2827,16 @@
             });
         }
         db.journals.forEach(j => {
-            if (j.debit === accId || j.credit === accId) {
-                const isReceipt = (j.debit === 'acc_cash' || j.debit === 'acc_bank');
-                const isPayment = (j.credit === 'acc_cash' || j.credit === 'acc_bank');
-                let docType = 'قيد يومية';
-                if (isReceipt && !isPayment) docType = 'سند قبض';
-                else if (isPayment && !isReceipt) docType = 'سند صرف';
-                rows.push({
-                    date: j.date,
-                    docType,
-                    docNum: j.num,
-                    note: j.note || '',
-                    ref: j.ref || '',
-                    debit: j.debit === accId ? (parseFloat(j.amount) || 0) : 0,
-                    credit: j.credit === accId ? (parseFloat(j.amount) || 0) : 0
-                });
-            }
+            getJournalEntries(j).forEach(en => {
+                if (en.debit !== accId && en.credit !== accId) return;
+                const isReceipt=(en.debit==='acc_cash'||en.debit==='acc_bank');
+                const isPayment=(en.credit==='acc_cash'||en.credit==='acc_bank');
+                let docType='قيد يومية';
+                if(isReceipt&&!isPayment)docType='سند قبض'; else if(isPayment&&!isReceipt)docType='سند صرف';
+                const sideNote=en.debit===accId?en.debitNote:en.creditNote;
+                rows.push({date:j.date,docType,docNum:j.num,note:sideNote||j.note||'',ref:j.ref||'',
+                    debit:en.debit===accId?(parseFloat(en.amount)||0):0,credit:en.credit===accId?(parseFloat(en.amount)||0):0});
+            });
         });
         return rows.sort((a, b) => (a.date || '').localeCompare(b.date || ''));
     }
@@ -2862,8 +2844,10 @@
     function getEntityAccountRawRows(accId) {
         const rows = [];
         db.invoices.forEach(inv => {
-            if (inv.partyId === accId) {
-                const net = (inv.qty * inv.price) - (inv.discount || 0);
+            // الفواتير النقدية تخص الصندوق ولا تُحمّل على حساب العميل/المورد.
+            // الفواتير القديمة التي لا تحتوي payType تبقى محسوبة كآجلة حفاظاً على البيانات.
+            if (inv.partyId === accId && inv.payType !== 'نقدي') {
+                const net = getInvoiceTotals(inv).net;
                 const isDebit = (inv.type === 'sale' || inv.type === 'purchase_return');
                 rows.push({
                     date: inv.date,
@@ -2877,22 +2861,16 @@
             }
         });
         db.journals.forEach(j => {
-            if (j.debit === accId || j.credit === accId) {
-                const isReceipt = (j.debit === 'acc_cash' || j.debit === 'acc_bank');
-                const isPayment = (j.credit === 'acc_cash' || j.credit === 'acc_bank');
-                let docType = 'قيد يومية';
-                if (isReceipt && !isPayment) docType = 'سند قبض';
-                else if (isPayment && !isReceipt) docType = 'سند صرف';
-                rows.push({
-                    date: j.date,
-                    docType,
-                    docNum: j.num,
-                    note: j.note || '',
-                    ref: j.ref || '',
-                    debit: j.debit === accId ? (parseFloat(j.amount) || 0) : 0,
-                    credit: j.credit === accId ? (parseFloat(j.amount) || 0) : 0
-                });
-            }
+            getJournalEntries(j).forEach(en => {
+                if (en.debit !== accId && en.credit !== accId) return;
+                const isReceipt=(en.debit==='acc_cash'||en.debit==='acc_bank');
+                const isPayment=(en.credit==='acc_cash'||en.credit==='acc_bank');
+                let docType='قيد يومية';
+                if(isReceipt&&!isPayment)docType='سند قبض'; else if(isPayment&&!isReceipt)docType='سند صرف';
+                const sideNote=en.debit===accId?en.debitNote:en.creditNote;
+                rows.push({date:j.date,docType,docNum:j.num,note:sideNote||j.note||'',ref:j.ref||'',
+                    debit:en.debit===accId?(parseFloat(en.amount)||0):0,credit:en.credit===accId?(parseFloat(en.amount)||0):0});
+            });
         });
         return rows.sort((a, b) => (a.date || '').localeCompare(b.date || ''));
     }
@@ -2940,7 +2918,8 @@
         periodRows.forEach(r => {
             sumDebit += r.debit;
             sumCredit += r.credit;
-            const noteText = r.note ? `${r.docNum} &nbsp; ${r.note}` : `${r.docNum}`;
+            // البيان يعرض نص المستخدم فقط؛ رقم المستند له عمود مستقل ولا يُضاف إلى البيان.
+            const noteText = r.note || '';
             tbody.innerHTML += `
                 <tr>
                     <td style="text-align:center;">${fmtDateDMY(r.date)}</td>
@@ -3264,17 +3243,19 @@
         let credit = acc.openingSide === 'credit' ? (acc.openingAmt || 0) : 0;
 
         db.invoices.forEach(inv => {
-            if (inv.partyId === acc.id) {
-                const net = (inv.qty * inv.price) - (inv.discount || 0);
+            // استبعاد الفواتير النقدية من رصيد الطرف؛ أثرها المالي يُسجل على الصندوق.
+            // السجلات القديمة التي لا تحتوي payType لا تُستبعد.
+            if (inv.partyId === acc.id && inv.payType !== 'نقدي') {
+                const net = getInvoiceTotals(inv).net;
                 if (inv.type === 'sale' || inv.type === 'purchase_return') debit += net;
                 if (inv.type === 'purchase' || inv.type === 'sale_return') credit += net;
             }
         });
 
-        db.journals.forEach(j => {
-            if (j.debit === acc.id) debit += parseFloat(j.amount);
-            if (j.credit === acc.id) credit += parseFloat(j.amount);
-        });
+        db.journals.forEach(j => getJournalEntries(j).forEach(en => {
+            if (en.debit === acc.id) debit += parseFloat(en.amount)||0;
+            if (en.credit === acc.id) credit += parseFloat(en.amount)||0;
+        }));
 
         return { debit, credit, net: debit - credit };
     }
@@ -3307,11 +3288,11 @@
         const isCustomerSide = (inv.type === 'sale' || inv.type === 'sale_return');
         const party = (isCustomerSide ? db.customers : db.suppliers).find(p => p.id === inv.partyId);
         const wh = db.warehouses.find(w => w.id === inv.whId);
-        const item = db.items.find(i => i.id === inv.itemId);
-
-        const subTotal = inv.qty * inv.price;
-        const discount = parseFloat(inv.discount) || 0;
-        const netTotal = subTotal - discount;
+        const lines = getInvoiceLines(inv);
+        const totals = getInvoiceTotals(inv);
+        const subTotal = totals.subtotal;
+        const discount = totals.discount;
+        const netTotal = totals.net;
         const curr = inv.currency || 'SAR';
 
         document.getElementById('p-inv-branch').innerText = getActiveBranch().name;
@@ -3325,20 +3306,13 @@
         document.getElementById('p-inv-party').innerText = party ? party.name : '-';
         document.getElementById('p-inv-note-line').innerText = inv.note ? `البيان : ${inv.note}` : '';
 
-        document.getElementById('p-inv-tbody').innerHTML = `
-            <tr>
-                <td>${item ? (item.code || '-') : '-'}</td>
-                <td>${item ? item.name : '-'}</td>
-                <td>${inv.unit || (item ? item.unit : 'لتر')}</td>
-                <td>${wh ? wh.name : '1'}</td>
-                <td>${inv.qty}</td>
-                <td>${inv.freeQty || 0}</td>
-                <td>${parseFloat(inv.price).toFixed(2)}</td>
-                <td>${subTotal.toFixed(2)}</td>
-            </tr>
-        `;
+        document.getElementById('p-inv-tbody').innerHTML = lines.map(line => {
+            const item=db.items.find(i=>i.id===line.itemId);
+            const sub=(line.qty||0)*(line.price||0);
+            return `<tr><td>${item?(item.code||'-'):'-'}</td><td>${item?item.name:'-'}</td><td>${line.unit||(item?item.unit:'لتر')}</td><td>${wh?wh.name:'1'}</td><td>${line.qty}</td><td>${line.freeQty||0}</td><td>${Number(line.price||0).toFixed(2)}</td><td>${sub.toFixed(2)}</td></tr>`;
+        }).join('');
 
-        document.getElementById('p-inv-tot-qty').innerText = inv.qty;
+        document.getElementById('p-inv-tot-qty').innerText = totals.qty;
         document.getElementById('p-inv-sub').innerText = subTotal.toFixed(2);
         document.getElementById('p-inv-disc').innerText = discount.toFixed(2);
         document.getElementById('p-inv-net').innerText = netTotal.toFixed(2);
@@ -3350,6 +3324,66 @@
         document.body.classList.remove('printing-modal');
         const m = document.getElementById('invoice-print-modal');
         if (m) { m.classList.remove('open'); m.style.display = ''; }
+    }
+
+    // Invoice line compatibility: old invoices without lines remain fully supported.
+    function getInvoiceLines(inv) {
+        if (Array.isArray(inv.lines) && inv.lines.length) return inv.lines.map((l, index) => ({
+            itemId: l.itemId || inv.itemId || '', unit: l.unit || '', qty: Number(l.qty) || 0,
+            freeQty: Number(l.freeQty) || 0, price: Number(l.price) || 0, discount: Number(l.discount) || 0,
+            id: l.id || `${inv.id || 'line'}_${index}`
+        }));
+        return [{ itemId: inv.itemId || '', unit: inv.unit || '', qty: Number(inv.qty) || 0,
+            freeQty: Number(inv.freeQty) || 0, price: Number(inv.price) || 0, discount: Number(inv.discount) || 0 }];
+    }
+    function getInvoiceTotals(inv) {
+        const lines = getInvoiceLines(inv);
+        return lines.reduce((a,l) => ({
+            qty: a.qty + (Number(l.qty)||0), freeQty: a.freeQty + (Number(l.freeQty)||0),
+            subtotal: a.subtotal + (Number(l.qty)||0)*(Number(l.price)||0),
+            discount: a.discount + (Number(l.discount)||0),
+            net: a.net + (Number(l.qty)||0)*(Number(l.price)||0)-(Number(l.discount)||0)
+        }), {qty:0,freeQty:0,subtotal:0,discount:0,net:0});
+    }
+    function getInvoiceStockDelta(inv) {
+        return getInvoiceLines(inv).reduce((sum,l) => sum + getStockDelta(inv.type,l.qty,l.freeQty),0);
+    }
+    function invoiceLineOptions(selected='') {
+        return db.items.map(it => `<option value="${it.id}" ${it.id===selected?'selected':''}>${(it.code ? it.code+' - ' : '')}${it.name}</option>`).join('');
+    }
+    function addInvoiceLine(line={}) {
+        const body=document.getElementById('inv-lines-body'); if(!body) return;
+        const tr=document.createElement('tr'); tr.className='inv-line-row';
+        const itemId=line.itemId || (db.items[0]?.id || '');
+        tr.innerHTML=`<td><select class="inv-line-item" required onchange="invoiceLineItemChanged(this)">${invoiceLineOptions(itemId)}</select></td>
+        <td><input class="inv-line-unit" type="text" value="${line.unit || (db.items.find(x=>x.id===itemId)?.unit || 'لتر')}" style="width:75px"></td>
+        <td><input class="inv-line-qty" type="number" min="0.01" step="any" value="${line.qty ?? ''}" required oninput="updateInvoiceLineTotals()" style="width:90px"></td>
+        <td><input class="inv-line-free" type="number" min="0" step="any" value="${line.freeQty ?? 0}" oninput="updateInvoiceLineTotals()" style="width:75px"></td>
+        <td><input class="inv-line-price" type="number" min="0" step="any" value="${line.price ?? (db.items.find(x=>x.id===itemId)?.sellPrice || 0)}" required oninput="updateInvoiceLineTotals()" style="width:90px"></td>
+        <td><input class="inv-line-discount" type="number" min="0" step="any" value="${line.discount ?? 0}" oninput="updateInvoiceLineTotals()" style="width:80px"></td>
+        <td class="inv-line-net">0.00</td><td><button type="button" class="btn btn-red btn-sm" onclick="this.closest('tr').remove(); if(!document.querySelector('.inv-line-row')) addInvoiceLine(); updateInvoiceLineTotals();">حذف</button></td>`;
+        body.appendChild(tr); updateInvoiceLineTotals();
+    }
+    function invoiceLineItemChanged(sel) {
+        const row=sel.closest('tr'), item=db.items.find(x=>x.id===sel.value), type=document.getElementById('inv-type').value;
+        if(item){row.querySelector('.inv-line-unit').value=item.unit || 'لتر';row.querySelector('.inv-line-price').value=(type==='sale'||type==='sale_return')?(item.sellPrice||0):(item.buyPrice||0);}
+        updateInvoiceLineTotals(); updateStockHint();
+    }
+    function readInvoiceLineRows() {
+        return Array.from(document.querySelectorAll('.inv-line-row')).map(row=>({
+            itemId:row.querySelector('.inv-line-item').value, unit:row.querySelector('.inv-line-unit').value.trim(),
+            qty:Number(row.querySelector('.inv-line-qty').value), freeQty:Number(row.querySelector('.inv-line-free').value)||0,
+            price:Number(row.querySelector('.inv-line-price').value), discount:Number(row.querySelector('.inv-line-discount').value)||0
+        }));
+    }
+    function updateInvoiceLineTotals() {
+        const rows=Array.from(document.querySelectorAll('.inv-line-row')); let qty=0,net=0;
+        rows.forEach(row=>{const q=Number(row.querySelector('.inv-line-qty').value)||0,p=Number(row.querySelector('.inv-line-price').value)||0,d=Number(row.querySelector('.inv-line-discount').value)||0;qty+=q;net+=q*p-d;row.querySelector('.inv-line-net').textContent=(q*p-d).toFixed(2);});
+        const qel=document.getElementById('inv-lines-qty-total'),nel=document.getElementById('inv-lines-net-total'); if(qel)qel.textContent=qty.toLocaleString();if(nel)nel.textContent=net.toFixed(2);
+    }
+    function renderInvoiceLineEditor(lines) {
+        const body=document.getElementById('inv-lines-body'); if(!body)return;body.innerHTML='';
+        (lines && lines.length ? lines : [{}]).forEach(line=>addInvoiceLine(line)); updateInvoiceLineTotals();
     }
 
     function fillInvoiceParties() {
@@ -3364,19 +3398,18 @@
     }
 
     function fillInvoicePrice() {
-        const type = document.getElementById('inv-type').value;
-        const item = db.items.find(i => i.id === document.getElementById('inv-item').value);
-        if (item) {
-            document.getElementById('inv-price').value = (type === 'sale' || type === 'sale_return') ? item.sellPrice : item.buyPrice;
-            if (item.unit) document.getElementById('inv-unit').value = item.unit;
-        }
+        const type=document.getElementById('inv-type').value;
+        document.querySelectorAll('.inv-line-row').forEach(row=>{
+            const item=db.items.find(i=>i.id===row.querySelector('.inv-line-item')?.value);
+            if(item){row.querySelector('.inv-line-price').value=(type==='sale'||type==='sale_return')?(item.sellPrice||0):(item.buyPrice||0);row.querySelector('.inv-line-unit').value=item.unit||'لتر';}
+        });
+        updateInvoiceLineTotals();
     }
 
     function updateStockHint() {
-        const item = db.items.find(i => i.id === document.getElementById('inv-item').value);
-        const hint = document.getElementById('inv-stock-hint');
-        if (!item) { hint.innerText = ''; return; }
-        hint.innerText = `الكمية المتوفرة بالمخزن: ${item.qty} ${item.unit || 'لتر'}`;
+        const rows=readInvoiceLineRows();
+        const hints=rows.map(l=>{const it=db.items.find(i=>i.id===l.itemId);return it?`${it.name}: المتوفر ${it.qty} ${it.unit||'لتر'}`:'';}).filter(Boolean);
+        const hint=document.getElementById('inv-stock-hint'); if(hint)hint.innerText=hints.join(' | ') || 'أدخل أصناف الفاتورة وكمياتها.';
     }
 
     function getStockDelta(type, qty, freeQty) {
@@ -3385,107 +3418,60 @@
         return total;
     }
 
+    // البيان الحر: نخزن نص المستخدم كما كتبه دون إضافة نوع المستند أو وصف تلقائي.
+    function getFreeNote(elementId) {
+        const field = document.getElementById(elementId);
+        return field ? String(field.value ?? '') : '';
+    }
+
     function saveInvoice(e) {
         e.preventDefault();
         if (!hasPerm('manageInvoices')) { alert('ليس لديك صلاحية حفظ الفواتير.'); return; }
-        const id = document.getElementById('inv-id').value;
-        const type = document.getElementById('inv-type').value;
-        const payType = document.getElementById('inv-paytype').value;
-        const date = document.getElementById('inv-date').value;
-        const ref = document.getElementById('inv-ref').value.trim();
-        const currency = document.getElementById('inv-currency').value;
-        const partyId = document.getElementById('inv-party').value;
-        const whId = document.getElementById('inv-wh').value;
-        const itemId = document.getElementById('inv-item').value;
-        const unit = document.getElementById('inv-unit').value.trim();
-        const qty = parseFloat(document.getElementById('inv-qty').value);
-        const freeQty = parseFloat(document.getElementById('inv-free').value) || 0;
-        const price = parseFloat(document.getElementById('inv-price').value);
-        const discount = parseFloat(document.getElementById('inv-discount').value) || 0;
-        const note = document.getElementById('inv-note').value;
-
-        const item = db.items.find(i => i.id === itemId);
-        let availableAfterRevert = item ? item.qty : 0;
-
-        if (id) {
-            const old = db.invoices.find(x => x.id === id);
-            if (old && old.itemId === itemId) {
-                availableAfterRevert -= getStockDelta(old.type, old.qty, old.freeQty);
-            }
-        }
-
-        const newDelta = getStockDelta(type, qty, freeQty);
-        const projectedQty = availableAfterRevert + newDelta;
-
-        if ((type === 'sale' || type === 'purchase_return') && !db.allowZeroSale && projectedQty < 0) {
-            alert(`الكمية المتوفرة ${Math.max(0, availableAfterRevert)} ${unit || 'لتر'} — لا يمكن إتمام العملية لأن الكمية المطلوبة تتجاوز المتوفر بالمخزون.`);
-            return;
-        }
-
-        if (id) {
-            const old = db.invoices.find(x => x.id === id);
-            const oldItem = db.items.find(i => i.id === old.itemId);
-            if (oldItem) oldItem.qty -= getStockDelta(old.type, old.qty, old.freeQty);
-        }
-
-        if (item) item.qty += newDelta;
-
-        if (id) {
-            const idx = db.invoices.findIndex(x => x.id === id);
-            db.invoices[idx] = { ...db.invoices[idx], type, payType, date, ref, currency, partyId, whId, itemId, unit, qty, freeQty, price, discount, note };
-        } else {
-            db.invoices.push({
-                id: 'inv' + Date.now(),
-                num: db.invoices.length + 1,
-                type, payType, date, ref, currency, partyId, whId, itemId, unit, qty, freeQty, price, discount, note
-            });
-        }
-
-        resetInvoiceForm();
-        persist();
+        const id=document.getElementById('inv-id').value, type=document.getElementById('inv-type').value;
+        const payType=document.getElementById('inv-paytype').value, date=document.getElementById('inv-date').value;
+        const ref=document.getElementById('inv-ref').value.trim(), currency=document.getElementById('inv-currency').value;
+        const partyId=document.getElementById('inv-party').value, whId=document.getElementById('inv-wh').value;
+        const note=getFreeNote('inv-note'), lines=readInvoiceLineRows().filter(l=>l.itemId && l.qty>0);
+        if(!lines.length || lines.some(l=>!Number.isFinite(l.qty)||l.qty<=0||!Number.isFinite(l.price)||l.price<0||l.discount<0||l.discount>(l.qty*l.price))) { alert('أدخل صنفاً واحداً على الأقل مع كمية وسعر صحيحين، وتأكد أن الخصم لا يتجاوز قيمة الصنف.'); return; }
+        const old=id?db.invoices.find(x=>x.id===id):null;
+        const availableByItem=new Map();
+        lines.forEach(l=>{const item=db.items.find(i=>i.id===l.itemId);if(!item)return;
+            if(!availableByItem.has(l.itemId)) availableByItem.set(l.itemId,Number(item.qty)||0);
+        });
+        if(old) getInvoiceLines(old).forEach(l=>{if(availableByItem.has(l.itemId)) availableByItem.set(l.itemId,availableByItem.get(l.itemId)-getStockDelta(old.type,l.qty,l.freeQty));});
+        const deltaByItem=new Map(); lines.forEach(l=>deltaByItem.set(l.itemId,(deltaByItem.get(l.itemId)||0)+getStockDelta(type,l.qty,l.freeQty)));
+        for(const [itemId,delta] of deltaByItem){const projected=(availableByItem.get(itemId)||0)+delta;if((type==='sale'||type==='purchase_return')&&!db.allowZeroSale&&projected<0){const it=db.items.find(x=>x.id===itemId);alert(`الصنف ${it?.name||''}: الكمية المتوفرة ${Math.max(0,availableByItem.get(itemId)||0)} — الكمية المطلوبة تتجاوز المتوفر.`);return;}}
+        if(old) getInvoiceLines(old).forEach(l=>{const it=db.items.find(x=>x.id===l.itemId);if(it)it.qty-=getStockDelta(old.type,l.qty,l.freeQty);});
+        lines.forEach(l=>{const it=db.items.find(x=>x.id===l.itemId);if(it)it.qty+=getStockDelta(type,l.qty,l.freeQty);});
+        const first=lines[0], totals=lines.reduce((a,l)=>({qty:a.qty+l.qty,freeQty:a.freeQty+l.freeQty,net:a.net+l.qty*l.price-l.discount}),{qty:0,freeQty:0,net:0});
+        const record={...(old||{}),type,payType,date,ref,currency,partyId,whId,lines,itemId:first.itemId,unit:first.unit,qty:totals.qty,freeQty:totals.freeQty,price:first.price,discount:lines.reduce((a,l)=>a+l.discount,0),note};
+        if(id){const idx=db.invoices.findIndex(x=>x.id===id);db.invoices[idx]=record;}else{record.id='inv'+Date.now();record.num=db.invoices.length+1;db.invoices.push(record);}
+        resetInvoiceForm();persist();
     }
 
     function editInvoice(id) {
         if (!hasPerm('manageInvoices')) return;
-        const inv = db.invoices.find(x => x.id === id);
-        document.getElementById('inv-id').value = inv.id;
-        document.getElementById('inv-type').value = inv.type;
-        fillInvoiceParties();
-        document.getElementById('inv-paytype').value = inv.payType || 'آجل';
-        document.getElementById('inv-date').value = inv.date;
-        document.getElementById('inv-ref').value = inv.ref || '';
-        document.getElementById('inv-currency').value = inv.currency || 'SAR';
-        document.getElementById('inv-party').value = inv.partyId;
-        document.getElementById('inv-wh').value = inv.whId;
-        document.getElementById('inv-item').value = inv.itemId;
-        document.getElementById('inv-unit').value = inv.unit || 'لتر';
-        document.getElementById('inv-qty').value = inv.qty;
-        document.getElementById('inv-free').value = inv.freeQty || 0;
-        document.getElementById('inv-price').value = inv.price;
-        document.getElementById('inv-discount').value = inv.discount || 0;
-        document.getElementById('inv-note').value = inv.note || '';
-        updateStockHint();
+        const inv=db.invoices.find(x=>x.id===id); if(!inv)return;
+        document.getElementById('inv-id').value=inv.id;document.getElementById('inv-type').value=inv.type;fillInvoiceParties();
+        document.getElementById('inv-paytype').value=inv.payType||'آجل';document.getElementById('inv-date').value=inv.date;
+        document.getElementById('inv-ref').value=inv.ref||'';document.getElementById('inv-currency').value=inv.currency||'SAR';
+        document.getElementById('inv-party').value=inv.partyId;document.getElementById('inv-wh').value=inv.whId;
+        document.getElementById('inv-note').value=inv.note||'';renderInvoiceLineEditor(getInvoiceLines(inv));updateStockHint();
     }
 
     function deleteInvoice(id) {
         if (!hasPerm('manageInvoices')) return;
         if (confirm('حذف الفاتورة؟')) {
             const inv = db.invoices.find(x => x.id === id);
-            const item = db.items.find(i => i.id === inv.itemId);
-            if (item) item.qty -= getStockDelta(inv.type, inv.qty, inv.freeQty);
+            getInvoiceLines(inv).forEach(line => { const item=db.items.find(i=>i.id===line.itemId); if(item) item.qty-=getStockDelta(inv.type,line.qty,line.freeQty); });
             db.invoices = db.invoices.filter(x => x.id !== id);
             persist();
         }
     }
 
     function resetInvoiceForm() {
-        document.getElementById('inv-id').value = '';
-        document.getElementById('inv-qty').value = '';
-        document.getElementById('inv-free').value = '0';
-        document.getElementById('inv-discount').value = '0';
-        document.getElementById('inv-ref').value = '';
-        document.getElementById('inv-note').value = '';
-        updateStockHint();
+        document.getElementById('inv-id').value='';document.getElementById('inv-ref').value='';document.getElementById('inv-note').value='';
+        renderInvoiceLineEditor([{}]);updateStockHint();
     }
 
     function switchWhTab(tabId, btn) {
@@ -3511,59 +3497,39 @@
         if (subId === 'sub-profits-disc') renderProfitsReport();
     }
 
+    function fillLitersSupplierFilter() {
+        const sel = document.getElementById('lit-supplier-filter');
+        if (!sel) return 'all';
+        const selected = sel.value || 'all';
+        const suppliers = (db.suppliers || []).slice().sort((a,b) => (a.name||'').localeCompare(b.name||'', 'ar'));
+        sel.innerHTML = '<option value="all">جميع الموردين</option>' + suppliers.map(s =>
+            `<option value="${String(s.id).replace(/\"/g,'&quot;')}">${String(s.name||'مورد').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</option>`
+        ).join('');
+        if (selected !== 'all' && suppliers.some(s => String(s.id) === selected)) sel.value = selected;
+        else sel.value = 'all';
+        return sel.value;
+    }
+
     function renderLiterReports() {
-        const fromDate = document.getElementById('lit-from').value || '0000-01-01';
-        const toDate = document.getElementById('lit-to').value || '9999-12-31';
-
-        const salesTbody = document.getElementById('rep-sales-liters-tbody');
-        const purchTbody = document.getElementById('rep-purch-liters-tbody');
-        salesTbody.innerHTML = '';
-        purchTbody.innerHTML = '';
-
-        let totalSalesLiters = 0;
-        let totalPurchLiters = 0;
-
-        db.invoices.filter(inv => (inv.date || '') >= fromDate && (inv.date || '') <= toDate).forEach(inv => {
-            const qty = parseFloat(inv.qty) || 0;
-            const unitLabel = inv.unit || 'لتر';
-            const itemName = db.items.find(i => i.id === inv.itemId)?.name || 'صنف';
-
-            if (inv.type === 'sale' || inv.type === 'sale_return') {
-                const custName = db.customers.find(c => c.id === inv.partyId)?.name || 'عميل';
-                const signedQty = inv.type === 'sale' ? qty : -qty;
-                totalSalesLiters += signedQty;
-                salesTbody.innerHTML += `
-                    <tr>
-                        <td style="font-weight:800;">${custName}</td>
-                        <td>${inv.date.replace(/-/g, '/')}</td>
-                        <td>${getInvoiceTypeLabel(inv.type)} #${inv.num}</td>
-                        <td>${itemName}</td>
-                        <td>${inv.note || ''}</td>
-                        <td><span class="liter-badge">${signedQty} ${unitLabel}</span></td>
-                    </tr>`;
-            } else if (inv.type === 'purchase' || inv.type === 'purchase_return') {
-                const suppName = db.suppliers.find(s => s.id === inv.partyId)?.name || 'مورد';
-                const signedQty = inv.type === 'purchase' ? qty : -qty;
-                totalPurchLiters += signedQty;
-                purchTbody.innerHTML += `
-                    <tr>
-                        <td style="font-weight:800;">${suppName}</td>
-                        <td>${inv.date.replace(/-/g, '/')}</td>
-                        <td>${getInvoiceTypeLabel(inv.type)} #${inv.num}</td>
-                        <td>${itemName}</td>
-                        <td>${inv.note || ''}</td>
-                        <td><span class="liter-badge">${signedQty} ${unitLabel}</span></td>
-                    </tr>`;
-            }
+        const fromDate=document.getElementById('lit-from').value||'0000-01-01',toDate=document.getElementById('lit-to').value||'9999-12-31';
+        const selectedSupplierId = fillLitersSupplierFilter();
+        const salesTbody=document.getElementById('rep-sales-liters-tbody'),purchTbody=document.getElementById('rep-purch-liters-tbody');
+        salesTbody.innerHTML='';purchTbody.innerHTML='';let totalSalesLiters=0,totalPurchLiters=0;
+        db.invoices.filter(inv=>(inv.date||'')>=fromDate&&(inv.date||'')<=toDate).forEach(inv=>{
+            getInvoiceLines(inv).forEach(line=>{
+                const qty=(Number(line.qty)||0)+(Number(line.freeQty)||0),unitLabel=line.unit||'لتر',itemName=db.items.find(i=>i.id===line.itemId)?.name||'صنف';
+                if(inv.type==='sale'||inv.type==='sale_return'){
+                    const party=db.customers.find(c=>c.id===inv.partyId)?.name||'عميل',signedQty=inv.type==='sale'?qty:-qty;totalSalesLiters+=signedQty;
+                    salesTbody.innerHTML+=`<tr><td style="font-weight:800;">${party}</td><td>${(inv.date||'').replace(/-/g,'/')}</td><td>${getInvoiceTypeLabel(inv.type)} #${inv.num}</td><td>${itemName}</td><td>${inv.note||''}</td><td><span class="liter-badge">${signedQty} ${unitLabel}</span></td></tr>`;
+                } else if((inv.type==='purchase'||inv.type==='purchase_return') && (selectedSupplierId==='all'||String(inv.partyId)===String(selectedSupplierId))){
+                    const party=db.suppliers.find(x=>x.id===inv.partyId)?.name||'مورد',signedQty=inv.type==='purchase'?qty:-qty;totalPurchLiters+=signedQty;
+                    purchTbody.innerHTML+=`<tr><td style="font-weight:800;">${party}</td><td>${(inv.date||'').replace(/-/g,'/')}</td><td>${getInvoiceTypeLabel(inv.type)} #${inv.num}</td><td>${itemName}</td><td>${inv.note||''}</td><td><span class="liter-badge">${signedQty} ${unitLabel}</span></td></tr>`;
+                }
+            });
         });
-
-        if (!salesTbody.innerHTML) salesTbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--muted);">لا توجد فواتير مبيعات في هذه الفترة</td></tr>`;
-        if (!purchTbody.innerHTML) purchTbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--muted);">لا توجد فواتير مشتريات في هذه الفترة</td></tr>`;
-
-        const diff = totalPurchLiters - totalSalesLiters;
-        document.getElementById('rep-sales-liters-total').innerText = `${totalSalesLiters} لتر`;
-        document.getElementById('rep-purch-liters-total').innerText = `${totalPurchLiters} لتر`;
-        document.getElementById('rep-liters-diff').innerText = `${diff} لتر (${diff >= 0 ? 'فائض مشتريات' : 'زيادة مبيعات'})`;
+        if(!salesTbody.innerHTML)salesTbody.innerHTML='<tr><td colspan="6" style="text-align:center;color:var(--muted);">لا توجد فواتير مبيعات في هذه الفترة</td></tr>';
+        if(!purchTbody.innerHTML)purchTbody.innerHTML='<tr><td colspan="6" style="text-align:center;color:var(--muted);">لا توجد مشتريات لهذا المورد في هذه الفترة</td></tr>';
+        const diff=totalPurchLiters-totalSalesLiters;document.getElementById('rep-sales-liters-total').innerText=`${totalSalesLiters} لتر`;document.getElementById('rep-purch-liters-total').innerText=`${totalPurchLiters} لتر`;document.getElementById('rep-liters-diff').innerText=`${diff} لتر (${diff>=0?'فائض مشتريات':'زيادة مبيعات'})`;
     }
 
     function exportLitersCSV() {
@@ -3571,11 +3537,15 @@
         const toDate = document.getElementById('lit-to').value || '9999-12-31';
         let csv = '\uFEFFالفرع,النوع,الحساب المتأثر,التاريخ,رقم الفاتورة,الصنف,البيان,الكمية باللتر\n';
         const branchName = getActiveBranch().name;
+        const selectedSupplierId = document.getElementById('lit-supplier-filter')?.value || 'all';
         db.invoices.filter(inv => inv.date >= fromDate && inv.date <= toDate).forEach(inv => {
             const isSaleSide = (inv.type === 'sale' || inv.type === 'sale_return');
+            if (!isSaleSide && selectedSupplierId !== 'all' && String(inv.partyId) !== String(selectedSupplierId)) return;
             const party = (isSaleSide ? db.customers : db.suppliers).find(p => p.id === inv.partyId)?.name || '-';
-            const item = db.items.find(i => i.id === inv.itemId)?.name || '-';
-            csv += `"${branchName}","${getInvoiceTypeLabel(inv.type)}","${party}","${inv.date}","#${inv.num}","${item}","${(inv.note || '').replace(/"/g, '""')}",${inv.qty}\n`;
+            getInvoiceLines(inv).forEach(line => {
+                const item=db.items.find(i=>i.id===line.itemId)?.name||'-';
+                csv += `"${branchName}","${getInvoiceTypeLabel(inv.type)}","${party}","${inv.date}","#${inv.num}","${item}","${(inv.note||'').replace(/"/g,'""')}",${(Number(line.qty)||0)+(Number(line.freeQty)||0)}\n`;
+            });
         });
         const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
         const url = URL.createObjectURL(blob);
@@ -3635,28 +3605,13 @@
         }
 
         matched.forEach(inv => {
-            const qty = parseFloat(inv.qty) || 0;
-            const signedQty = (inv.type === 'sale' || inv.type === 'purchase') ? qty : -qty;
-            const unitLabel = inv.unit || 'لتر';
-            const itemName = db.items.find(i => i.id === inv.itemId)?.name || 'صنف';
-
-            if (currentDay !== null && inv.date !== currentDay) {
-                flushDaySubtotal();
-                daySum = 0;
-            }
-            currentDay = inv.date;
-            dayUnit = unitLabel;
-            daySum += signedQty;
-            totalLiters += signedQty;
-
-            tbody.innerHTML += `
-                <tr>
-                    <td>يوم ${inv.date.replace(/-/g, '/')}</td>
-                    <td>${getInvoiceTypeLabel(inv.type)} رقم #${inv.num}</td>
-                    <td>${itemName}</td>
-                    <td>${inv.note || ''}</td>
-                    <td><span class="liter-badge">${signedQty} ${unitLabel}</span></td>
-                </tr>`;
+            getInvoiceLines(inv).forEach(line => {
+                const qty=(Number(line.qty)||0)+(Number(line.freeQty)||0),signedQty=(inv.type==='sale'||inv.type==='purchase')?qty:-qty;
+                const unitLabel=line.unit||'لتر',itemName=db.items.find(i=>i.id===line.itemId)?.name||'صنف';
+                if(currentDay!==null&&inv.date!==currentDay){flushDaySubtotal();daySum=0;}
+                currentDay=inv.date;dayUnit=unitLabel;daySum+=signedQty;totalLiters+=signedQty;
+                tbody.innerHTML+=`<tr><td>يوم ${inv.date.replace(/-/g,'/')}</td><td>${getInvoiceTypeLabel(inv.type)} رقم #${inv.num}</td><td>${itemName}</td><td>${inv.note||''}</td><td><span class="liter-badge">${signedQty} ${unitLabel}</span></td></tr>`;
+            });
         });
 
         flushDaySubtotal();
@@ -3669,32 +3624,17 @@
     }
 
     function renderProfitsReport() {
-        let salesNet = 0, cogs = 0, totalDisc = 0;
-        db.invoices.forEach(inv => {
-            const sub = (inv.qty || 0) * (inv.price || 0);
-            const disc = parseFloat(inv.discount) || 0;
-            const item = db.items.find(i => i.id === inv.itemId);
-            const buyCost = (item ? (parseFloat(item.buyPrice) || 0) : 0) * (inv.qty || 0);
-
-            if (inv.type === 'sale') {
-                salesNet += (sub - disc);
-                cogs += buyCost;
-                totalDisc += disc;
-            } else if (inv.type === 'sale_return') {
-                salesNet -= (sub - disc);
-                cogs -= buyCost;
-                totalDisc -= disc;
-            } else if (inv.type === 'purchase') {
-                totalDisc += disc;
-            }
-        });
-        const netProfit = salesNet - cogs;
-        document.getElementById('rep-prof-sales').innerText = salesNet.toFixed(2);
-        document.getElementById('rep-prof-cogs').innerText = cogs.toFixed(2);
-        document.getElementById('rep-prof-disc').innerText = totalDisc.toFixed(2);
-        const netEl = document.getElementById('rep-prof-net');
-        netEl.innerText = netProfit.toFixed(2);
-        netEl.style.color = netProfit >= 0 ? 'var(--green)' : 'var(--crimson)';
+        let salesNet=0,cogs=0,totalDisc=0;
+        db.invoices.forEach(inv=>getInvoiceLines(inv).forEach(line=>{
+            const sub=(Number(line.qty)||0)*(Number(line.price)||0),disc=Number(line.discount)||0,item=db.items.find(i=>i.id===line.itemId);
+            const buyCost=(Number(item?.buyPrice)||0)*((Number(line.qty)||0)+(Number(line.freeQty)||0));
+            if(inv.type==='sale'){salesNet+=sub-disc;cogs+=buyCost;totalDisc+=disc;}
+            else if(inv.type==='sale_return'){salesNet-=sub-disc;cogs-=buyCost;totalDisc-=disc;}
+            else if(inv.type==='purchase')totalDisc+=disc;
+        }));
+        const netProfit=salesNet-cogs;
+        document.getElementById('rep-prof-sales').innerText=salesNet.toFixed(2);document.getElementById('rep-prof-cogs').innerText=cogs.toFixed(2);document.getElementById('rep-prof-disc').innerText=totalDisc.toFixed(2);
+        const netEl=document.getElementById('rep-prof-net');if(netEl){netEl.innerText=netProfit.toFixed(2);netEl.style.color=netProfit>=0?'var(--green)':'var(--crimson)';}
     }
 
     function downloadBackupJSON() {
@@ -3856,74 +3796,136 @@
         return getAllAccounts().find(a => a.id === id)?.name || id;
     }
 
+    function voucherAccountOptions(selected) {
+        return getAllAccounts()
+            .filter(a => a.id !== 'acc_cash' && a.id !== 'acc_bank')
+            .map(a => `<option value="${a.id}" ${a.id===selected?'selected':''}>${a.name}</option>`).join('');
+    }
+
+    function addVoucherLine(values = {}) {
+        const host=document.getElementById('voucher-lines-container');
+        if(!host) return;
+        const row=document.createElement('div'); row.className='voucher-line-row';
+        row.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:7px;padding:10px;margin:8px 0;border:1px solid var(--erp-border);border-radius:8px;';
+        const amount=Number(values.amount)||'';
+        const safeNote=String(values.note||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+        row.innerHTML=`
+          <div class="field"><label>الحساب المقابل</label><select class="vl-account" required>${voucherAccountOptions(values.account)}</select></div>
+          <div class="field"><label>المبلغ</label><input class="vl-amount" type="number" min="0.01" step="any" required value="${amount}"></div>
+          <div class="field"><label>البيان</label><input class="vl-note" type="text" value="${safeNote}" placeholder="بيان هذا البند"></div>
+          <div style="display:flex;align-items:end"><button type="button" class="btn btn-red btn-sm" onclick="this.closest('.voucher-line-row').remove();updateVoucherTotals();">حذف البند</button></div>`;
+        row.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',updateVoucherTotals));
+        host.appendChild(row); updateVoucherTotals();
+    }
+
+    function updateVoucherTotals() {
+        const rows=[...document.querySelectorAll('.voucher-line-row')];
+        const total=rows.reduce((sum,r)=>sum+(parseFloat(r.querySelector('.vl-amount').value)||0),0);
+        const el=document.getElementById('voucher-totals');
+        if(el) el.textContent=`إجمالي السند: ${total.toFixed(2)} | عدد البنود: ${rows.length}`;
+    }
+
     function saveVoucher(e) {
         e.preventDefault();
         if (!hasPerm('manageJournal')) return;
         const vType = document.getElementById('v-type').value;
         const date = document.getElementById('v-date').value;
         const cashbox = document.getElementById('v-cashbox').value;
-        const party = document.getElementById('v-party').value;
-        const amount = parseFloat(document.getElementById('v-amount').value);
-        const note = document.getElementById('v-note').value;
-
-        if (cashbox === party) {
-            alert('يرجى اختيار حساب مقابل مختلف عن الصندوق/البنك.');
-            return;
+        const lines=[...document.querySelectorAll('.voucher-line-row')].map(r=>({
+            account:r.querySelector('.vl-account').value,
+            amount:parseFloat(r.querySelector('.vl-amount').value)||0,
+            note:r.querySelector('.vl-note').value.trim()
+        }));
+        if(!date || !cashbox || !lines.length || lines.some(x=>!x.account || x.account===cashbox || !(x.amount>0))){
+            alert('أدخل التاريخ وأضف بنداً واحداً على الأقل، وتأكد من اختيار حساب مختلف ومبلغ صحيح لكل بند.'); return;
         }
-
-        const debit = vType === 'receipt' ? cashbox : party;
-        const credit = vType === 'receipt' ? party : cashbox;
-
+        const entries=lines.map(line=>({
+            debit:vType==='receipt'?cashbox:line.account,
+            credit:vType==='receipt'?line.account:cashbox,
+            amount:line.amount,
+            debitNote:vType==='receipt'?'':line.note,
+            creditNote:vType==='receipt'?line.note:''
+        }));
+        const total=lines.reduce((sum,x)=>sum+x.amount,0);
+        if(!(total>0) || !Number.isFinite(total)){alert('إجمالي السند غير صحيح.');return;}
         db.journals.push({
-            id: 'j' + Date.now(),
-            num: db.journals.length + 1,
-            date,
-            debit,
-            credit,
-            amount,
-            note
+            id:'j'+Date.now(), num:db.journals.length+1, date,
+            voucherType:vType, sourceType:'voucher', cashbox,
+            entries, totalDebit:total, totalCredit:total,
+            note:lines.map(x=>x.note).filter(Boolean).join(' | ')
         });
-
-        document.getElementById('v-amount').value = '';
-        document.getElementById('v-note').value = '';
+        document.getElementById('voucher-lines-container').innerHTML='';
+        addVoucherLine();
         persist();
+    }
+
+    function getJournalEntries(j) {
+        if (Array.isArray(j.entries) && j.entries.length) return j.entries;
+        if (j.debit && j.credit) return [{ debit:j.debit, credit:j.credit, amount:parseFloat(j.amount)||0, debitNote:j.note||'', creditNote:j.note||'' }];
+        return [];
+    }
+
+    function journalAccountOptions(selected) {
+        return getAllAccounts().map(a => `<option value="${a.id}" ${a.id===selected?'selected':''}>${a.name}</option>`).join('');
+    }
+
+    function addJournalPair(values = {}) {
+        const host=document.getElementById('journal-pairs-container');
+        const row=document.createElement('div'); row.className='journal-pair-row';
+        row.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:7px;padding:10px;margin:8px 0;border:1px solid var(--erp-border);border-radius:8px;';
+        const amount=Number(values.amount)||'';
+        row.innerHTML=`
+          <div class="field"><label>الحساب المدين</label><select class="jp-debit" required>${journalAccountOptions(values.debit)}</select></div>
+          <div class="field"><label>بيان المدين</label><input class="jp-debit-note" type="text" value="${String(values.debitNote||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;')}" placeholder="بيان المدين"></div>
+          <div class="field"><label>الحساب الدائن</label><select class="jp-credit" required>${journalAccountOptions(values.credit)}</select></div>
+          <div class="field"><label>بيان الدائن</label><input class="jp-credit-note" type="text" value="${String(values.creditNote||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;')}" placeholder="بيان الدائن"></div>
+          <div class="field"><label>المبلغ</label><input class="jp-amount" type="number" min="0.01" step="any" required value="${amount}"></div>
+          <div style="display:flex;align-items:end"><button type="button" class="btn btn-red btn-sm" onclick="this.closest('.journal-pair-row').remove();updateJournalTotals();">حذف الطرفين</button></div>`;
+        row.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',updateJournalTotals));
+        host.appendChild(row); updateJournalTotals();
+    }
+
+    function updateJournalTotals() {
+        const rows=[...document.querySelectorAll('.journal-pair-row')];
+        let debit=0,credit=0; rows.forEach(r=>{const n=parseFloat(r.querySelector('.jp-amount').value)||0;debit+=n;credit+=n;});
+        const el=document.getElementById('journal-totals');
+        if(el) el.innerHTML=`إجمالي المدين: ${debit.toFixed(2)} | إجمالي الدائن: ${credit.toFixed(2)} | عدد الأزواج: ${rows.length}`;
     }
 
     function saveJournal(e) {
         e.preventDefault();
         if (!hasPerm('manageJournal')) return;
-        const id = document.getElementById('j-id').value;
-        const date = document.getElementById('j-date').value;
-        const debit = document.getElementById('j-debit').value;
-        const credit = document.getElementById('j-credit').value;
-        const amount = parseFloat(document.getElementById('j-amount').value);
-        const note = document.getElementById('j-note').value;
-
-        if (debit === credit) {
-            alert('يجب أن يختلف الحساب المدين عن الحساب الدائن.');
-            return;
+        const id=document.getElementById('j-id').value;
+        const date=document.getElementById('j-date').value;
+        const note=getFreeNote('j-note');
+        const entries=[...document.querySelectorAll('.journal-pair-row')].map(r=>({
+            debit:r.querySelector('.jp-debit').value, credit:r.querySelector('.jp-credit').value,
+            amount:parseFloat(r.querySelector('.jp-amount').value)||0,
+            debitNote:r.querySelector('.jp-debit-note').value.trim(),
+            creditNote:r.querySelector('.jp-credit-note').value.trim()
+        }));
+        if(!date || entries.length===0 || entries.some(x=>!x.debit||!x.credit||x.debit===x.credit||!(x.amount>0))){
+            alert('أدخل التاريخ، وأضف زوجاً واحداً على الأقل، وتأكد من اختلاف الحسابين وصحة المبلغ في كل زوج.'); return;
         }
-
-        if (id) {
-            const idx = db.journals.findIndex(x => x.id === id);
-            db.journals[idx] = { ...db.journals[idx], date, debit, credit, amount, note };
-        } else {
-            db.journals.push({ id: 'j' + Date.now(), num: db.journals.length + 1, date, debit, credit, amount, note });
-        }
-
-        resetJournalForm();
-        persist();
+        const totalDebit=entries.reduce((a,x)=>a+x.amount,0);
+        const totalCredit=entries.reduce((a,x)=>a+x.amount,0);
+        if(Math.abs(totalDebit-totalCredit)>0.000001){alert('القيد غير متوازن. يجب تساوي إجمالي المدين والدائن.');return;}
+        const record={date,note,entries,totalDebit,totalCredit};
+        if(id){const idx=db.journals.findIndex(x=>x.id===id);if(idx<0)return;db.journals[idx]={...db.journals[idx],...record};}
+        else db.journals.push({id:'j'+Date.now(),num:db.journals.length+1,...record});
+        resetJournalForm(); persist();
     }
 
     function editJournal(id) {
         if (!hasPerm('manageJournal')) return;
-        const j = db.journals.find(x => x.id === id);
-        document.getElementById('j-id').value = j.id;
-        document.getElementById('j-date').value = j.date;
-        document.getElementById('j-debit').value = j.debit;
-        document.getElementById('j-credit').value = j.credit;
-        document.getElementById('j-amount').value = j.amount;
-        document.getElementById('j-note').value = j.note;
+        const j=db.journals.find(x=>x.id===id); if(!j)return;
+        document.getElementById('j-id').value=j.id;
+        document.getElementById('j-date').value=j.date;
+        document.getElementById('j-note').value=j.note||'';
+        const host=document.getElementById('journal-pairs-container'); host.innerHTML='';
+        getJournalEntries(j).forEach(entry=>addJournalPair(entry));
+        if(!getJournalEntries(j).length)addJournalPair();
+        document.getElementById('journal-form').scrollIntoView({behavior:'smooth',block:'start'});
     }
 
     function deleteJournal(id) {
@@ -3935,9 +3937,10 @@
     }
 
     function resetJournalForm() {
-        document.getElementById('j-id').value = '';
-        document.getElementById('j-amount').value = '';
-        document.getElementById('j-note').value = '';
+        document.getElementById('j-id').value='';
+        document.getElementById('j-note').value='';
+        const host=document.getElementById('journal-pairs-container');
+        if(host){host.innerHTML='';addJournalPair();}
     }
 
     function renderEntities(category) {
@@ -4066,7 +4069,7 @@
 
         let salesSum = 0, purchSum = 0;
         db.invoices.forEach(inv => {
-            const net = (inv.qty * inv.price) - (inv.discount || 0);
+            const net = getInvoiceTotals(inv).net;
             if (inv.type === 'sale') salesSum += net;
             else if (inv.type === 'sale_return') salesSum -= net;
             else if (inv.type === 'purchase') purchSum += net;
@@ -4117,9 +4120,7 @@
 
         const itemsTbody = document.getElementById('items-tbody');
         const whRepTbody = document.getElementById('wh-rep-tbody');
-        const invItem = document.getElementById('inv-item');
-        const prevItemVal = invItem.value;
-        itemsTbody.innerHTML = ''; whRepTbody.innerHTML = ''; invItem.innerHTML = '';
+        itemsTbody.innerHTML = ''; whRepTbody.innerHTML = '';
 
         db.items.forEach(it => {
             const whName = db.warehouses.find(w => w.id === it.whId)?.name || '-';
@@ -4147,9 +4148,8 @@
                     <td>${(it.qty * it.buyPrice).toFixed(2)}</td>
                     <td>${(it.qty * it.sellPrice).toFixed(2)}</td>
                 </tr>`;
-            invItem.innerHTML += `<option value="${it.id}">${it.code ? it.code + ' - ' : ''}${it.name}</option>`;
         });
-        if (prevItemVal && db.items.some(x => x.id === prevItemVal)) invItem.value = prevItemVal;
+        renderInvoiceLineEditor([{}]);
         updateStockHint();
 
         fillInvoiceParties();
@@ -4158,8 +4158,9 @@
         db.invoices.forEach(inv => {
             const isCust = (inv.type === 'sale' || inv.type === 'sale_return');
             const party = (isCust ? db.customers : db.suppliers).find(p => p.id === inv.partyId)?.name || '-';
-            const itemName = db.items.find(i => i.id === inv.itemId)?.name || '-';
-            const net = (inv.qty * inv.price) - (inv.discount || 0);
+            const lines=getInvoiceLines(inv), totals=getInvoiceTotals(inv);
+            const itemName=lines.map(l=>db.items.find(i=>i.id===l.itemId)?.name||'-').join('، ');
+            const net=totals.net;
             const isPosColor = (inv.type === 'sale' || inv.type === 'purchase_return');
             invTbody.innerHTML += `
                 <tr>
@@ -4169,9 +4170,9 @@
                     <td>${inv.ref || '-'}</td>
                     <td>${party}</td>
                     <td>${itemName}</td>
-                    <td>${inv.qty}</td>
-                    <td>${inv.price}</td>
-                    <td>${inv.discount || 0}</td>
+                    <td>${totals.qty}</td>
+                    <td>${lines.length>1?'متعدد':(lines[0]?.price||0)}</td>
+                    <td>${totals.discount}</td>
                     <td style="font-weight:800;">${net.toFixed(2)}</td>
                     <td>${inv.note || ''}</td>
                     <td>
@@ -4186,39 +4187,23 @@
         document.getElementById('sum-net-inv').innerText = (salesSum - purchSum).toFixed(2);
 
         const allAcc = getAllAccounts();
-        const jDeb = document.getElementById('j-debit');
-        const jCred = document.getElementById('j-credit');
-        const vParty = document.getElementById('v-party');
-        const prevDeb = jDeb.value, prevCred = jCred.value, prevVParty = vParty.value;
-        jDeb.innerHTML = ''; jCred.innerHTML = ''; vParty.innerHTML = '';
-
-        allAcc.forEach(a => {
-            jDeb.innerHTML += `<option value="${a.id}">${a.name}</option>`;
-            jCred.innerHTML += `<option value="${a.id}">${a.name}</option>`;
-            if (a.id !== 'acc_cash' && a.id !== 'acc_bank') {
-                vParty.innerHTML += `<option value="${a.id}">${a.name}</option>`;
-            }
-        });
-        if (prevDeb) jDeb.value = prevDeb;
-        if (prevCred) jCred.value = prevCred;
-        if (prevVParty) vParty.value = prevVParty;
+        const voucherHost=document.getElementById('voucher-lines-container');
+        if(voucherHost && !voucherHost.children.length) addVoucherLine();
+        const journalHost=document.getElementById('journal-pairs-container');
+        if(journalHost && !journalHost.children.length) addJournalPair();
 
         const jTbody = document.getElementById('journal-tbody');
         jTbody.innerHTML = '';
         db.journals.forEach(j => {
-            jTbody.innerHTML += `
-                <tr>
-                    <td>#${j.num}</td>
-                    <td>${j.date}</td>
-                    <td style="color:var(--teal-petrol); font-weight:700;">${getAccountLabel(j.debit)}</td>
-                    <td style="color:var(--crimson); font-weight:700;">${getAccountLabel(j.credit)}</td>
-                    <td style="font-weight:800;">${parseFloat(j.amount).toFixed(2)}</td>
-                    <td>${j.note}</td>
-                    <td>
-                        <button class="btn btn-teal btn-sm" onclick="editJournal('${j.id}')">تعديل</button>
-                        <button class="btn btn-red btn-sm" onclick="deleteJournal('${j.id}')">حذف</button>
-                    </td>
-                </tr>`;
+            const ens=getJournalEntries(j);
+            const debits=ens.map(x=>getAccountLabel(x.debit)).join('، ');
+            const credits=ens.map(x=>getAccountLabel(x.credit)).join('، ');
+            const total=ens.reduce((sum,x)=>sum+(parseFloat(x.amount)||0),0);
+            jTbody.innerHTML += `<tr><td>#${j.num}</td><td>${j.date}</td>
+                <td style="color:var(--teal-petrol);font-weight:700;">${debits}</td>
+                <td style="color:var(--crimson);font-weight:700;">${credits}</td>
+                <td style="font-weight:800;">${total.toFixed(2)}</td><td>${j.note||''}</td>
+                <td><button class="btn btn-teal btn-sm" onclick="editJournal('${j.id}')">تعديل</button> <button class="btn btn-red btn-sm" onclick="deleteJournal('${j.id}')">حذف</button></td></tr>`;
         });
 
         renderLiterReports();
